@@ -6,9 +6,9 @@
 
 **当前版本：1.11.0 / 构建18 · Android 8.0+ · Java 原生界面 · 持续更新中**
 
-在 **GPT-6.1 Sol** 辅助下开发，累计开发投入 **25 小时+，开发跨度约两周（作者估算）**。需求、使用反馈和持续迭代由项目作者维护。[开发记录与时间口径](docs/开发记录.md)
+词间在 **Codex** 辅助下开发，累计开发投入 **25 小时+**（作者估算）。项目作者负责确定需求、收集使用反馈并持续改进应用。[开发记录](docs/开发记录.md)
 
-项目首个可核验版本形成于 **2026-10-27**；**1.11.0 更新于 2026-12-14**，持续更新中。
+**1.11.0 更新于 2026-12-14**。
 
 Native Android app for learning Japanese through Chinese meanings. The interface supports 简体中文 / English / 日本語. Interface language changes do not translate the dictionary.
 

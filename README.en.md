@@ -6,7 +6,9 @@ A lightweight Android app for learning Japanese through Chinese meanings, either
 
 **Current release: 1.11.0 / build 18 · Android 8.0+ · Native Java UI · Actively maintained**
 
-Developed with assistance from **GPT-6.1 Sol**, with **25+ hours over roughly two weeks for the initial releases (author estimate)**. The project author maintains the requirements, usage feedback and ongoing iteration. The earliest verifiable release is dated **2026-10-27**; **1.11.0 is dated 2026-12-14**. [Development record, Chinese](docs/开发记录.md)
+The project author developed Cijian with help from **Codex** and estimates spending **25+ hours** on development. The author defines requirements, gathers user feedback and continues to improve the app. [Development notes in Chinese](docs/开发记录.md)
+
+**Version 1.11.0 was released on December 14, 2026.**
 
 **Important language scope:** menus and help support Simplified Chinese, English and Japanese. Dictionary meanings and example translations remain Chinese. Selecting English or Japanese does not translate the dictionary.
 
