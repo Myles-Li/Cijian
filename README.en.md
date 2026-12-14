@@ -6,7 +6,7 @@ A lightweight Android app for learning Japanese through Chinese meanings, either
 
 **Current release: 1.11.0 / build 18 · Android 8.0+ · Native Java UI · Actively maintained**
 
-The project author developed Cijian with help from **Codex** and estimates spending **25+ hours** on development. The author defines requirements, gathers user feedback and continues to improve the app. [Development notes in Chinese](docs/开发记录.md)
+The project author developed Cijian with help from **Codex** and estimates spending **25+ hours** on development. **GPT-6.1 Sol** was the primary model used in Codex. The author defines requirements, gathers user feedback and continues to improve the app. [Development notes in Chinese](docs/开发记录.md)
 
 **Version 1.11.0 was released on December 14, 2026.**
 
