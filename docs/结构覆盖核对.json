@@ -1,10 +1,10 @@
 {
-  "baseline": "1.10.5 / build 17",
+  "baseline": "1.11.0 / build 18",
   "nextVersion": "待定",
-  "structure_nodes": 145,
-  "java_components": 59,
+  "structure_nodes": 146,
+  "java_components": 60,
   "uncovered_java_components": [],
-  "settings_search_entries": 45,
+  "settings_search_entries": 46,
   "settings_entry_to_node": {
     "界面语言": "settings.language",
     "外观模式": "settings.theme",
@@ -50,13 +50,14 @@
     "五十音图": "help.kana",
     "词性标记说明": "help.grammar",
     "音调标记说明": "help.pitch",
+    "词库更新": "settings.deck",
     "关于词间": "about"
   },
-  "backup_preference_keys": 57,
+  "backup_preference_keys": 56,
   "uncovered_backup_keys": [],
   "source_locations_valid": true,
   "production_sources_indexed": true,
-  "historical_release_files_unchanged": 847,
+  "historical_release_files_unchanged": 860,
   "application_version_matches": true,
   "scope": "Source-based documentation coverage; runtime tests and historical browser checks are recorded separately."
 }

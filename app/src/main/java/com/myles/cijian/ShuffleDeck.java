@@ -98,7 +98,15 @@ final class ShuffleDeck {
         recent.remove(identity);recent.addLast(identity);trimRecent();
     }
     private void trimRecent(){while(recent.size()>recentLimit)recent.removeFirst();}
-    String save() {
+    // Snapshot the cursor and order before dispatching serialization to the IO queue.
+    java.util.function.Supplier<String> checkpoint() {
+        int cursor=position,visited=furthest;
+        ArrayList<String> frozen=new ArrayList<>(order);
+        ArrayDeque<String> history=new ArrayDeque<>(recent);
+        return ()->encode(cursor,visited,frozen,history);
+    }
+    String save(){return encode(position,furthest,order,recent);}
+    private String encode(int position,int furthest,List<String> order,Deque<String> recent) {
         try{
             ByteArrayOutputStream bytes=new ByteArrayOutputStream();
             try(DataOutputStream out=new DataOutputStream(bytes)){

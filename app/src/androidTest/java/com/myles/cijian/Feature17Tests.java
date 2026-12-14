@@ -39,7 +39,43 @@ final class Feature17Tests {
             File blocked=new File(files,"blocked");blocked.createNewFile();Context cannotSnapshot=new ContextWrapper(isolated){@Override public File getFilesDir(){return blocked;}};String beforeFailure=store.backup();try{RestoreSafety.apply(cannotSnapshot,store,incoming.toString(),true,true);throw new AssertionError("Import without snapshot accepted");}catch(IOException expected){}check(new JSONObject(store.backup()).getJSONArray("progress").toString().equals(new JSONObject(beforeFailure).getJSONArray("progress").toString())&&p.wordSize()==30,"Unwritable snapshot destination prevents all import changes");
             try{ScopeMemory.validate("{\"scope\":{\"positions\":1}}");throw new AssertionError("Invalid scope history accepted");}catch(JSONException expected){}check(true,"Malformed scoped history is rejected before restoration");
             for(int i=0;i<65;i++)ScopeMemory.group(p,"range-"+i,"group-"+i);JSONObject bounded=new JSONObject(p.data.getString("scopeMemory","{}"));check(bounded.length()<=48&&bounded.has("range-64"),"Group-only history stays bounded and retains the latest range");
-            List<Word> full=store.words("ALL","","all",false,false,0);Map<String,String> pool=new LinkedHashMap<>();for(Word w:full)pool.put(w.id,w.word+w.reading);String queue=new ShuffleDeck(pool,"","full-deck").save(),group=new StudyGroup(pool.keySet(),"","full-deck",10641).save();p.put("customWords",String.join("\n",pool.keySet()));p.put("group.state",group);for(int i=0;i<8;i++)ScopeMemory.save(p,"large-"+i,"full-deck",true,a.id,queue);BackupSettings.validate(BackupSettings.export(p.data));check(p.data.getString("scopeMemory","").length()<=2000000,"Multiple full-deck histories still produce a restorable backup within the settings limit");
+            List<Word> full=store.words("ALL","","all",false,false,0);Map<String,String> pool=new LinkedHashMap<>();for(Word w:full)pool.put(w.id,w.word+w.reading);String queue=new ShuffleDeck(pool,"","full-deck").save(),group=new StudyGroup(pool.keySet(),"","full-deck",10654).save();p.put("customWords",String.join("\n",pool.keySet()));p.put("group.state",group);for(int i=0;i<8;i++)ScopeMemory.save(p,"large-"+i,"full-deck",true,a.id,queue);BackupSettings.validate(BackupSettings.export(p.data));check(p.data.getString("scopeMemory","").length()<=2000000,"Multiple full-deck histories still produce a restorable backup within the settings limit");
+            // Use the same isolated store and real migration / transaction code as the app.
+            p.data.edit().clear().putString("level","N5").commit();
+            String reset=store.localSnapshot();
+            long now=System.currentTimeMillis();
+            store.rate(a,2,now-2*ReviewPlan.DAY);
+            String scope="N5|ALL|all";
+            ReviewDraft task=new ReviewDraft(scope,"TASK",false,Arrays.asList(a.id,b.id));
+            task.revealed=true;store.startDraft(task);
+            ReviewDraft light=new ReviewDraft(scope,"LIGHT",false,Collections.singletonList(a.id));
+            store.startDraft(light);ReviewDraft answered=light.copy();
+            answered.session.answer(2,false);answered.remembered++;
+            store.saveDraft(light,answered,a,2);
+            ReviewDraft trimmed=store.draft("TASK");
+            check(b.id.equals(trimmed.session.current())&&!trimmed.revealed,"Other queue advances and hides the new answer");
+            int previousAttempts=store.scalar("SELECT sum(attempts) FROM review_days");
+            store.saveDraft(task,task.copy(),a,2);
+            check(previousAttempts==store.scalar("SELECT sum(attempts) FROM review_days"),"Stale cross-mode tap cannot grade twice");
+            store.exactRestore(reset);
+            p.put("studyMode","favorites");store.favorite(b,false);
+            store.startDraft(new ReviewDraft("fav","TASK",false,Collections.singletonList(b.id)));
+            check(store.resumeDraft("TASK","fav",p)==null,"Removed favorite leaves pending queue");
+            p.put("studyMode","all");
+            ReviewDraft yesterday=new ReviewDraft(scope,"DUE",false,Collections.singletonList(a.id));
+            yesterday.day=LocalDate.now().minusDays(1).toString();store.startDraft(yesterday);
+            check(store.resumeDraft("DUE",scope,p)==null,"Yesterday's task cannot displace the new day");
+            store.exactRestore(reset);
+            Word x=store.words("N5","","all",false,false,40).get(35);
+            store.rate(x,0,now);String missed=store.backup();store.exactRestore(reset);
+            store.rate(x,2,now+10);store.restore(missed,false,false);store.restore(missed,false,false);
+            check(store.scalar("SELECT attempts FROM review_days WHERE id=?",x.id)==2,"Merging conflicting records preserves coherent totals without multiplying imports");
+            p.put("voiceEngine","old.unavailable");
+            check(!BackupSettings.export(p.data).has("voiceEngine"),"Hardware-specific engine stays local");
+            BackupSettings.restore(p.data,new JSONObject().put("voiceEngine","remote.engine"));
+            check("old.unavailable".equals(p.data.getString("voiceEngine","")),"Old backup cannot override the local voice");
+            check(store.words("ALL","濡れる","all",false,false,0).stream().anyMatch(w->w.word.equals("濡れる")),"Inline kana does not break standard spelling");
+            check(Grammar.describe("副助・接助").equals("副助词・接续助词"),"Particle labels translate intact");
             return checks;
         }finally{db.close();SQLiteDatabase.deleteDatabase(file);isolated.getSharedPreferences("preferences",0).edit().clear().commit();for(File f:files.listFiles())f.delete();files.delete();}
     }

@@ -18,6 +18,12 @@ def clean(value):
     return html.unescape(value).replace('\xa0', ' ').strip()
 
 
+def headword(value):
+    # Remove only Anki's kana annotation. Keep the separate reading and source UUID.
+    text = clean(value)
+    return re.sub(r' *([一-龯々﨑]+)\[[ぁ-んー]+\]', r'\1', text) if '[' in text else text
+
+
 def convert(source, output):
     output.parent.mkdir(parents=True, exist_ok=True)
     db = sqlite3.connect(output)
@@ -45,7 +51,7 @@ def convert(source, output):
                 rank = float(row[35])
             except ValueError:
                 rank = 999999.0
-            values = [row[2], clean(row[3]), clean(row[6]), clean(row[7]), clean(row[8]),
+            values = [row[2], headword(row[3]), clean(row[6]), clean(row[7]), clean(row[8]),
                       clean(row[12]), clean(row[14]), clean(row[9]), clean(row[4]), clean(row[5]), level,
                       rank, clean(row[38])]
             if not values[1] or not values[3]:
@@ -53,9 +59,9 @@ def convert(source, output):
             db.execute('INSERT INTO words VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)', values)
             counts[level] += 1
     provenance = json.loads((source.parent / 'source.json').read_text(encoding='utf-8'))
-    provenance.update({'format_revision': 1, 'counts': dict(sorted(counts.items())), 'total': sum(counts.values()),
+    provenance.update({'format_revision': 2, 'counts': dict(sorted(counts.items())), 'total': sum(counts.values()),
                        'source_sha256': hashlib.sha256(source.read_bytes()).hexdigest(),
-                       'changes': 'Converted Anki fields to SQLite, stripped display HTML and sound markers; uses system Japanese TTS instead of deck audio; keeps first example.'})
+                       'changes': 'Converted Anki fields to SQLite, removed inline kana annotations from headwords, stripped display HTML and sound markers; uses system Japanese TTS instead of deck audio; keeps first example.'})
     db.execute('INSERT OR REPLACE INTO meta VALUES (?,?)', ('provenance', json.dumps(provenance, ensure_ascii=False)))
     db.commit()
     assert db.execute('PRAGMA integrity_check').fetchone()[0] == 'ok'

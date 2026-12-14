@@ -1,14 +1,14 @@
 {
-  "baseline": "1.10.5",
-  "build": 17,
+  "baseline": "1.11.0",
+  "build": 18,
   "nextVersion": "待定",
-  "updated": "2026-11-06",
+  "updated": "2026-12-14",
   "nodes": [
     {
       "id": "app",
       "parent": null,
-      "title": "词间 1.10.5 · 实际代码结构",
-      "description": "本地日语学习，三语界面、日语及中文词库。1.10.5改进整页横滑、按钮间距、简短语音状态和发音设置往返。沿用1.10.1的com.myles.cijian标识，可覆盖更新；1.10.0及更早需导出／导入迁移。",
+      "title": "词间 1.11.0 · 实际代码结构",
+      "description": "离线日语学习，支持三语界面。可选从 egg rolls 更新词库。1.10.1 及以上官方版本可覆盖安装，旧安装标识需用 JSON 迁移。",
       "route": "",
       "rules": [],
       "related": [],
@@ -21,7 +21,7 @@
       ],
       "keys": [],
       "status": "existing",
-      "path": "词间 1.10.5 · 实际代码结构"
+      "path": "词间 1.11.0 · 实际代码结构"
     },
     {
       "id": "home",
@@ -34,13 +34,13 @@
       "sources": [
         {
           "file": "app/src/main/java/com/myles/cijian/MainActivity.java",
-          "line": 123,
+          "line": 126,
           "anchor": "private void home()"
         }
       ],
       "keys": [],
       "status": "existing",
-      "path": "词间 1.10.5 · 实际代码结构 / 学习首页"
+      "path": "词间 1.11.0 · 实际代码结构 / 学习首页"
     },
     {
       "id": "home.styles",
@@ -67,7 +67,7 @@
         },
         {
           "file": "app/src/main/java/com/myles/cijian/MainActivity.java",
-          "line": 123,
+          "line": 126,
           "anchor": "private void home()"
         }
       ],
@@ -75,7 +75,7 @@
         "learningStyle"
       ],
       "status": "existing",
-      "path": "词间 1.10.5 · 实际代码结构 / 学习首页 / 浏览一遍 / 认真记忆"
+      "path": "词间 1.11.0 · 实际代码结构 / 学习首页 / 浏览一遍 / 认真记忆"
     },
     {
       "id": "home.stats",
@@ -92,18 +92,18 @@
       "sources": [
         {
           "file": "app/src/main/java/com/myles/cijian/MainActivity.java",
-          "line": 565,
+          "line": 651,
           "anchor": "private void refreshHome"
         },
         {
           "file": "app/src/main/java/com/myles/cijian/WordStore.java",
-          "line": 125,
+          "line": 127,
           "anchor": "HomeProgress"
         }
       ],
       "keys": [],
       "status": "existing",
-      "path": "词间 1.10.5 · 实际代码结构 / 学习首页 / 全库今日遇见 / 手动熟悉 / 收藏"
+      "path": "词间 1.11.0 · 实际代码结构 / 学习首页 / 全库今日遇见 / 手动熟悉 / 收藏"
     },
     {
       "id": "home.progress",
@@ -112,7 +112,7 @@
       "description": "统计所选等级／词频、来源或自选范围；分组和跳过熟悉词不会缩小这个目标范围。",
       "route": "首页「浏览进度」",
       "rules": [
-        "默认显示；默认每天初见 20 词，可设 1～10641。",
+        "默认显示；默认每天初见 20 词，可设 1 至本机词库总数。",
         "预计学习日 = 尚未接触词数 ÷ 每日目标，向上取整；不是掌握保证。",
         "隐藏后，首页「显示学习进度」或设置→学习内容可恢复。"
       ],
@@ -129,7 +129,7 @@
         },
         {
           "file": "app/src/main/java/com/myles/cijian/MainActivity.java",
-          "line": 576,
+          "line": 662,
           "anchor": "firstPassCard(){"
         }
       ],
@@ -138,7 +138,7 @@
         "showFirstPass"
       ],
       "status": "existing",
-      "path": "词间 1.10.5 · 实际代码结构 / 学习首页 / 浏览进度、今日初见和预计天数"
+      "path": "词间 1.11.0 · 实际代码结构 / 学习首页 / 浏览进度、今日初见和预计天数"
     },
     {
       "id": "home.overlay",
@@ -155,13 +155,13 @@
       "sources": [
         {
           "file": "app/src/main/java/com/myles/cijian/MainActivity.java",
-          "line": 145,
+          "line": 148,
           "anchor": "private void beginOverlay"
         }
       ],
       "keys": [],
       "status": "existing",
-      "path": "词间 1.10.5 · 实际代码结构 / 学习首页 / 开启 / 关闭悬浮学习"
+      "path": "词间 1.11.0 · 实际代码结构 / 学习首页 / 开启 / 关闭悬浮学习"
     },
     {
       "id": "home.preview",
@@ -177,13 +177,13 @@
       "sources": [
         {
           "file": "app/src/main/java/com/myles/cijian/MainActivity.java",
-          "line": 135,
+          "line": 138,
           "anchor": "private void overlayPreview()"
         }
       ],
       "keys": [],
       "status": "existing",
-      "path": "词间 1.10.5 · 实际代码结构 / 学习首页 / 悬浮窗外观预览"
+      "path": "词间 1.11.0 · 实际代码结构 / 学习首页 / 悬浮窗外观预览"
     },
     {
       "id": "home.shortcuts",
@@ -201,13 +201,13 @@
       "sources": [
         {
           "file": "app/src/main/java/com/myles/cijian/MainActivity.java",
-          "line": 123,
+          "line": 126,
           "anchor": "private void home()"
         }
       ],
       "keys": [],
       "status": "existing",
-      "path": "词间 1.10.5 · 实际代码结构 / 学习首页 / 范围、换组、复习、发音和五十音快捷入口"
+      "path": "词间 1.11.0 · 实际代码结构 / 学习首页 / 范围、换组、复习、发音和五十音快捷入口"
     },
     {
       "id": "library",
@@ -220,19 +220,19 @@
       "sources": [
         {
           "file": "app/src/main/java/com/myles/cijian/MainActivity.java",
-          "line": 170,
+          "line": 173,
           "anchor": "private void library()"
         }
       ],
       "keys": [],
       "status": "existing",
-      "path": "词间 1.10.5 · 实际代码结构 / 词库与单词详情"
+      "path": "词间 1.11.0 · 实际代码结构 / 词库与单词详情"
     },
     {
       "id": "library.search",
       "parent": "library",
       "title": "日语 / 假名 / 罗马字 / 中文搜索",
-      "description": "支持平片假名和半角归一、罗马字辅助检索。最多显示前 100 个匹配结果，需缩小关键词。",
+      "description": "按日语、假名、罗马字或中文查词，每页 100 条。词头已去掉夹在汉字中的注音，读音独立显示。",
       "route": "",
       "rules": [],
       "related": [],
@@ -244,13 +244,13 @@
         },
         {
           "file": "app/src/main/java/com/myles/cijian/MainActivity.java",
-          "line": 216,
+          "line": 219,
           "anchor": "private void loadLibrary"
         }
       ],
       "keys": [],
       "status": "existing",
-      "path": "词间 1.10.5 · 实际代码结构 / 词库与单词详情 / 日语 / 假名 / 罗马字 / 中文搜索"
+      "path": "词间 1.11.0 · 实际代码结构 / 词库与单词详情 / 日语 / 假名 / 罗马字 / 中文搜索"
     },
     {
       "id": "library.filters",
@@ -266,13 +266,13 @@
       "sources": [
         {
           "file": "app/src/main/java/com/myles/cijian/MainActivity.java",
-          "line": 170,
+          "line": 173,
           "anchor": "private void library()"
         }
       ],
       "keys": [],
       "status": "existing",
-      "path": "词间 1.10.5 · 实际代码结构 / 词库与单词详情 / 词库自己的等级、词频和来源筛选"
+      "path": "词间 1.11.0 · 实际代码结构 / 词库与单词详情 / 词库自己的等级、词频和来源筛选"
     },
     {
       "id": "library.detail",
@@ -293,13 +293,13 @@
       "sources": [
         {
           "file": "app/src/main/java/com/myles/cijian/MainActivity.java",
-          "line": 235,
+          "line": 250,
           "anchor": "private void wordDialog"
         }
       ],
       "keys": [],
       "status": "existing",
-      "path": "词间 1.10.5 · 实际代码结构 / 词库与单词详情 / 单词详情"
+      "path": "词间 1.11.0 · 实际代码结构 / 词库与单词详情 / 单词详情"
     },
     {
       "id": "library.marks",
@@ -315,13 +315,13 @@
       "sources": [
         {
           "file": "app/src/main/java/com/myles/cijian/MainActivity.java",
-          "line": 235,
+          "line": 250,
           "anchor": "private void wordDialog"
         }
       ],
       "keys": [],
       "status": "existing",
-      "path": "词间 1.10.5 · 实际代码结构 / 词库与单词详情 / 收藏 / 熟悉 / 移回学习列表 / 撤销"
+      "path": "词间 1.11.0 · 实际代码结构 / 词库与单词详情 / 收藏 / 熟悉 / 移回学习列表 / 撤销"
     },
     {
       "id": "review",
@@ -339,13 +339,13 @@
         },
         {
           "file": "app/src/main/java/com/myles/cijian/MainActivity.java",
-          "line": 616,
+          "line": 702,
           "anchor": "private void reviewPage()"
         }
       ],
       "keys": [],
       "status": "existing",
-      "path": "词间 1.10.5 · 实际代码结构 / App 内回忆与复习"
+      "path": "词间 1.11.0 · 实际代码结构 / App 内回忆与复习"
     },
     {
       "id": "review.task",
@@ -371,7 +371,7 @@
         },
         {
           "file": "app/src/main/java/com/myles/cijian/ReviewFlow.java",
-          "line": 51,
+          "line": 53,
           "anchor": "private void load()"
         }
       ],
@@ -379,7 +379,7 @@
         "focusNewTarget"
       ],
       "status": "existing",
-      "path": "词间 1.10.5 · 实际代码结构 / App 内回忆与复习 / 每日记忆任务"
+      "path": "词间 1.11.0 · 实际代码结构 / App 内回忆与复习 / 每日记忆任务"
     },
     {
       "id": "review.scope",
@@ -411,7 +411,7 @@
       ],
       "keys": [],
       "status": "existing",
-      "path": "词间 1.10.5 · 实际代码结构 / App 内回忆与复习 / 正式任务使用的范围"
+      "path": "词间 1.11.0 · 实际代码结构 / App 内回忆与复习 / 正式任务使用的范围"
     },
     {
       "id": "review.light",
@@ -424,18 +424,18 @@
       "sources": [
         {
           "file": "app/src/main/java/com/myles/cijian/MainActivity.java",
-          "line": 604,
+          "line": 690,
           "anchor": "taskCard(boolean full)"
         },
         {
           "file": "app/src/main/java/com/myles/cijian/ReviewFlow.java",
-          "line": 51,
+          "line": 53,
           "anchor": "private void load()"
         }
       ],
       "keys": [],
       "status": "existing",
-      "path": "词间 1.10.5 · 实际代码结构 / App 内回忆与复习 / 先复习 10 个"
+      "path": "词间 1.11.0 · 实际代码结构 / App 内回忆与复习 / 先复习 10 个"
     },
     {
       "id": "review.due",
@@ -448,7 +448,7 @@
       "sources": [
         {
           "file": "app/src/main/java/com/myles/cijian/MainActivity.java",
-          "line": 604,
+          "line": 690,
           "anchor": "taskCard(boolean full)"
         },
         {
@@ -459,7 +459,7 @@
       ],
       "keys": [],
       "status": "existing",
-      "path": "词间 1.10.5 · 实际代码结构 / App 内回忆与复习 / 只复习到期词"
+      "path": "词间 1.11.0 · 实际代码结构 / App 内回忆与复习 / 只复习到期词"
     },
     {
       "id": "review.practice",
@@ -474,18 +474,18 @@
       "sources": [
         {
           "file": "app/src/main/java/com/myles/cijian/WordStore.java",
-          "line": 183,
+          "line": 227,
           "anchor": "practice("
         },
         {
           "file": "app/src/main/java/com/myles/cijian/WordStore.java",
-          "line": 166,
+          "line": 207,
           "anchor": "synchronized ReviewDraft saveDraft"
         }
       ],
       "keys": [],
       "status": "existing",
-      "path": "词间 1.10.5 · 实际代码结构 / App 内回忆与复习 / 自由练习"
+      "path": "词间 1.11.0 · 实际代码结构 / App 内回忆与复习 / 自由练习"
     },
     {
       "id": "review.weak",
@@ -506,13 +506,13 @@
         },
         {
           "file": "app/src/main/java/com/myles/cijian/MainActivity.java",
-          "line": 612,
+          "line": 698,
           "anchor": "private void weakCard"
         }
       ],
       "keys": [],
       "status": "existing",
-      "path": "词间 1.10.5 · 实际代码结构 / App 内回忆与复习 / 易忘词练习"
+      "path": "词间 1.11.0 · 实际代码结构 / App 内回忆与复习 / 易忘词练习"
     },
     {
       "id": "review.direction",
@@ -536,7 +536,7 @@
         "reverseRecall"
       ],
       "status": "existing",
-      "path": "词间 1.10.5 · 实际代码结构 / App 内回忆与复习 / 看日语想中文 / 看中文想日语"
+      "path": "词间 1.11.0 · 实际代码结构 / App 内回忆与复习 / 看日语想中文 / 看中文想日语"
     },
     {
       "id": "review.card",
@@ -551,13 +551,13 @@
       "sources": [
         {
           "file": "app/src/main/java/com/myles/cijian/ReviewFlow.java",
-          "line": 73,
+          "line": 75,
           "anchor": "private void show("
         }
       ],
       "keys": [],
       "status": "existing",
-      "path": "词间 1.10.5 · 实际代码结构 / App 内回忆与复习 / 回忆 → 揭晓 → 评分 / 朗读 / 跳过"
+      "path": "词间 1.11.0 · 实际代码结构 / App 内回忆与复习 / 回忆 → 揭晓 → 评分 / 朗读 / 跳过"
     },
     {
       "id": "review.ratings",
@@ -568,7 +568,8 @@
       "rules": [
         "是透明的简单间隔规则，不是 FSRS。",
         "普通任务在后面至少还有两张卡时可追加一次没想起的词；最多再来一次。十词／易忘词批次不追加。",
-        "短时间重答与首次遗忘有专门保护规则；以 WordStore.rate 实作为准。"
+        "短时间重答与首次遗忘有专门保护规则；以 WordStore.rate 实作为准。",
+        "正式回忆揭晓后提示当前词的来源及本次选记得后的预计间隔。"
       ],
       "related": [],
       "sources": [
@@ -584,13 +585,13 @@
         },
         {
           "file": "app/src/main/java/com/myles/cijian/WordStore.java",
-          "line": 194,
+          "line": 246,
           "anchor": "synchronized void rate("
         }
       ],
       "keys": [],
       "status": "existing",
-      "path": "词间 1.10.5 · 实际代码结构 / App 内回忆与复习 / 没想起 / 模糊 / 记得"
+      "path": "词间 1.11.0 · 实际代码结构 / App 内回忆与复习 / 没想起 / 模糊 / 记得"
     },
     {
       "id": "review.resume",
@@ -599,9 +600,9 @@
       "description": "每种练习保存最近一轮的位置、揭晓和本轮计数；评分与推进同事务提交，旧请求不重复计分。",
       "route": "",
       "rules": [
-        "同一种练习最近一批在两界面间共用，可保留当前位置和揭晓。",
-        "切换期间保存操作完成前不能再次转移；旧修订重复提交不再评分。",
-        "普通备份不包含未完成批次；导入后重排，已提交评分保留。"
+        "同日继续前复核范围、到期状态和新学额度。跨日重新安排。",
+        "正式评分会在同一事务移除其他正式批次里的待答副本。保留当前批次中规则允许的重试。",
+        "普通备份不包含未完成批次。导入后重新安排，保留已提交的评分。"
       ],
       "related": [
         "data.drafts",
@@ -621,7 +622,7 @@
       ],
       "keys": [],
       "status": "existing",
-      "path": "词间 1.10.5 · 实际代码结构 / App 内回忆与复习 / 退出、旋转、继续上轮、放弃重排"
+      "path": "词间 1.11.0 · 实际代码结构 / App 内回忆与复习 / 退出、旋转、继续上轮、放弃重排"
     },
     {
       "id": "review.results",
@@ -634,13 +635,13 @@
       "sources": [
         {
           "file": "app/src/main/java/com/myles/cijian/ReviewFlow.java",
-          "line": 98,
+          "line": 114,
           "anchor": "private void complete()"
         }
       ],
       "keys": [],
       "status": "existing",
-      "path": "词间 1.10.5 · 实际代码结构 / App 内回忆与复习 / 本轮结果 / 下一轮 / 剩余任务"
+      "path": "词间 1.11.0 · 实际代码结构 / App 内回忆与复习 / 本轮结果 / 下一轮 / 剩余任务"
     },
     {
       "id": "review.evidence",
@@ -660,13 +661,13 @@
         },
         {
           "file": "app/src/main/java/com/myles/cijian/MainActivity.java",
-          "line": 597,
+          "line": 683,
           "anchor": "private void evidenceCard()"
         }
       ],
       "keys": [],
       "status": "existing",
-      "path": "词间 1.10.5 · 实际代码结构 / App 内回忆与复习 / 已接触 / 手动熟悉 / 间隔回忆较稳"
+      "path": "词间 1.11.0 · 实际代码结构 / App 内回忆与复习 / 已接触 / 手动熟悉 / 间隔回忆较稳"
     },
     {
       "id": "review.week",
@@ -681,13 +682,13 @@
       "sources": [
         {
           "file": "app/src/main/java/com/myles/cijian/MainActivity.java",
-          "line": 616,
+          "line": 702,
           "anchor": "private void reviewPage()"
         }
       ],
       "keys": [],
       "status": "boundary",
-      "path": "词间 1.10.5 · 实际代码结构 / App 内回忆与复习 / 七日回顾 · 1.9.5已移除"
+      "path": "词间 1.11.0 · 实际代码结构 / App 内回忆与复习 / 七日回顾 · 1.9.5已移除"
     },
     {
       "id": "float",
@@ -713,7 +714,7 @@
       ],
       "keys": [],
       "status": "existing",
-      "path": "词间 1.10.5 · 实际代码结构 / 悬浮窗与悬浮球"
+      "path": "词间 1.11.0 · 实际代码结构 / 悬浮窗与悬浮球"
     },
     {
       "id": "float.compact",
@@ -732,7 +733,7 @@
       ],
       "keys": [],
       "status": "existing",
-      "path": "词间 1.10.5 · 实际代码结构 / 悬浮窗与悬浮球 / 简洁卡片"
+      "path": "词间 1.11.0 · 实际代码结构 / 悬浮窗与悬浮球 / 简洁卡片"
     },
     {
       "id": "float.navigation",
@@ -760,7 +761,7 @@
       ],
       "keys": [],
       "status": "existing",
-      "path": "词间 1.10.5 · 实际代码结构 / 悬浮窗与悬浮球 / 上一词 / 下一词 / 暂停 / 继续"
+      "path": "词间 1.11.0 · 实际代码结构 / 悬浮窗与悬浮球 / 上一词 / 下一词 / 暂停 / 继续"
     },
     {
       "id": "float.marks",
@@ -779,18 +780,18 @@
       "sources": [
         {
           "file": "app/src/main/java/com/myles/cijian/FloatService.java",
-          "line": 451,
+          "line": 454,
           "anchor": "private void markFamiliar()"
         },
         {
           "file": "app/src/main/java/com/myles/cijian/FloatService.java",
-          "line": 444,
+          "line": 447,
           "anchor": "private void undoMark()"
         }
       ],
       "keys": [],
       "status": "existing",
-      "path": "词间 1.10.5 · 实际代码结构 / 悬浮窗与悬浮球 / 收藏 / 熟悉并切词 / 取消 / 撤销"
+      "path": "词间 1.11.0 · 实际代码结构 / 悬浮窗与悬浮球 / 收藏 / 熟悉并切词 / 取消 / 撤销"
     },
     {
       "id": "float.detail",
@@ -817,7 +818,7 @@
       ],
       "keys": [],
       "status": "existing",
-      "path": "词间 1.10.5 · 实际代码结构 / 悬浮窗与悬浮球 / 详情与返回 App"
+      "path": "词间 1.11.0 · 实际代码结构 / 悬浮窗与悬浮球 / 详情与返回 App"
     },
     {
       "id": "float.ball",
@@ -839,7 +840,7 @@
       ],
       "keys": [],
       "status": "existing",
-      "path": "词间 1.10.5 · 实际代码结构 / 悬浮窗与悬浮球 / 收成悬浮球 / 点球展开"
+      "path": "词间 1.11.0 · 实际代码结构 / 悬浮窗与悬浮球 / 收成悬浮球 / 点球展开"
     },
     {
       "id": "float.drag",
@@ -860,13 +861,13 @@
         },
         {
           "file": "app/src/main/java/com/myles/cijian/FloatService.java",
-          "line": 483,
+          "line": 486,
           "anchor": "private void clampCoordinates"
         }
       ],
       "keys": [],
       "status": "existing",
-      "path": "词间 1.10.5 · 实际代码结构 / 悬浮窗与悬浮球 / 拖动 / 限定屏幕内 / 自动贴边 / 锁定"
+      "path": "词间 1.11.0 · 实际代码结构 / 悬浮窗与悬浮球 / 拖动 / 限定屏幕内 / 自动贴边 / 锁定"
     },
     {
       "id": "float.empty",
@@ -885,7 +886,7 @@
       ],
       "keys": [],
       "status": "existing",
-      "path": "词间 1.10.5 · 实际代码结构 / 悬浮窗与悬浮球 / 空范围、空组和加载失败"
+      "path": "词间 1.11.0 · 实际代码结构 / 悬浮窗与悬浮球 / 空范围、空组和加载失败"
     },
     {
       "id": "float.notification",
@@ -907,7 +908,7 @@
       ],
       "keys": [],
       "status": "existing",
-      "path": "词间 1.10.5 · 实际代码结构 / 悬浮窗与悬浮球 / 持续通知：返回 App / 暂停继续 / 关闭"
+      "path": "词间 1.11.0 · 实际代码结构 / 悬浮窗与悬浮球 / 持续通知：返回 App / 暂停继续 / 关闭"
     },
     {
       "id": "settings",
@@ -926,7 +927,7 @@
       ],
       "keys": [],
       "status": "existing",
-      "path": "词间 1.10.5 · 实际代码结构 / 设置总入口"
+      "path": "词间 1.11.0 · 实际代码结构 / 设置总入口"
     },
     {
       "id": "settings.search",
@@ -944,13 +945,13 @@
         },
         {
           "file": "app/src/main/java/com/myles/cijian/MainActivity.java",
-          "line": 291,
+          "line": 307,
           "anchor": "private void scrollToSetting"
         }
       ],
       "keys": [],
       "status": "existing",
-      "path": "词间 1.10.5 · 实际代码结构 / 设置总入口 / 搜索设置 / 教程直达"
+      "path": "词间 1.11.0 · 实际代码结构 / 设置总入口 / 搜索设置 / 教程直达"
     },
     {
       "id": "settings.reset",
@@ -971,13 +972,13 @@
         },
         {
           "file": "app/src/main/java/com/myles/cijian/MainActivity.java",
-          "line": 287,
+          "line": 303,
           "anchor": "恢复本页默认设置？"
         }
       ],
       "keys": [],
       "status": "existing",
-      "path": "词间 1.10.5 · 实际代码结构 / 设置总入口 / 恢复本页默认设置"
+      "path": "词间 1.11.0 · 实际代码结构 / 设置总入口 / 恢复本页默认设置"
     },
     {
       "id": "settings.appearance",
@@ -996,7 +997,7 @@
       ],
       "keys": [],
       "status": "existing",
-      "path": "词间 1.10.5 · 实际代码结构 / 设置总入口 / 语言与外观"
+      "path": "词间 1.11.0 · 实际代码结构 / 设置总入口 / 语言与外观"
     },
     {
       "id": "settings.content",
@@ -1015,7 +1016,7 @@
       ],
       "keys": [],
       "status": "existing",
-      "path": "词间 1.10.5 · 实际代码结构 / 设置总入口 / 学习内容"
+      "path": "词间 1.11.0 · 实际代码结构 / 设置总入口 / 学习内容"
     },
     {
       "id": "settings.window",
@@ -1034,7 +1035,7 @@
       ],
       "keys": [],
       "status": "existing",
-      "path": "词间 1.10.5 · 实际代码结构 / 设置总入口 / 悬浮窗"
+      "path": "词间 1.11.0 · 实际代码结构 / 设置总入口 / 悬浮窗"
     },
     {
       "id": "settings.background",
@@ -1053,7 +1054,7 @@
       ],
       "keys": [],
       "status": "existing",
-      "path": "词间 1.10.5 · 实际代码结构 / 设置总入口 / 开机与后台"
+      "path": "词间 1.11.0 · 实际代码结构 / 设置总入口 / 开机与后台"
     },
     {
       "id": "settings.voice",
@@ -1072,7 +1073,7 @@
       ],
       "keys": [],
       "status": "existing",
-      "path": "词间 1.10.5 · 实际代码结构 / 设置总入口 / 语音与朗读"
+      "path": "词间 1.11.0 · 实际代码结构 / 设置总入口 / 语音与朗读"
     },
     {
       "id": "settings.records",
@@ -1091,7 +1092,7 @@
       ],
       "keys": [],
       "status": "existing",
-      "path": "词间 1.10.5 · 实际代码结构 / 设置总入口 / 备份与帮助"
+      "path": "词间 1.11.0 · 实际代码结构 / 设置总入口 / 备份与帮助"
     },
     {
       "id": "settings.about",
@@ -1110,7 +1111,7 @@
       ],
       "keys": [],
       "status": "existing",
-      "path": "词间 1.10.5 · 实际代码结构 / 设置总入口 / 关于词间"
+      "path": "词间 1.11.0 · 实际代码结构 / 设置总入口 / 关于词间"
     },
     {
       "id": "settings.theme",
@@ -1138,7 +1139,7 @@
         "theme"
       ],
       "status": "existing",
-      "path": "词间 1.10.5 · 实际代码结构 / 设置总入口 / 语言与外观 / 跟随系统 / 浅色 / 深色"
+      "path": "词间 1.11.0 · 实际代码结构 / 设置总入口 / 语言与外观 / 跟随系统 / 浅色 / 深色"
     },
     {
       "id": "settings.color",
@@ -1168,7 +1169,7 @@
         "customColor"
       ],
       "status": "existing",
-      "path": "词间 1.10.5 · 实际代码结构 / 设置总入口 / 语言与外观 / 12 种主题色 / 自定义色号"
+      "path": "词间 1.11.0 · 实际代码结构 / 设置总入口 / 语言与外观 / 12 种主题色 / 自定义色号"
     },
     {
       "id": "settings.level",
@@ -1199,7 +1200,7 @@
         "level"
       ],
       "status": "existing",
-      "path": "词间 1.10.5 · 实际代码结构 / 设置总入口 / 学习内容 / 学习等级"
+      "path": "词间 1.11.0 · 实际代码结构 / 设置总入口 / 学习内容 / 学习等级"
     },
     {
       "id": "settings.frequency",
@@ -1222,7 +1223,7 @@
         "frequency"
       ],
       "status": "existing",
-      "path": "词间 1.10.5 · 实际代码结构 / 设置总入口 / 学习内容 / 词频范围"
+      "path": "词间 1.11.0 · 实际代码结构 / 设置总入口 / 学习内容 / 词频范围"
     },
     {
       "id": "settings.source",
@@ -1254,7 +1255,7 @@
         "favoritesOnly"
       ],
       "status": "existing",
-      "path": "词间 1.10.5 · 实际代码结构 / 设置总入口 / 学习内容 / 全部词 / 只看收藏 / 只复习熟悉词"
+      "path": "词间 1.11.0 · 实际代码结构 / 设置总入口 / 学习内容 / 全部词 / 只看收藏 / 只复习熟悉词"
     },
     {
       "id": "settings.goal",
@@ -1263,7 +1264,7 @@
       "description": "浏览目标，不限制轮换，不等于正式新学。",
       "route": "",
       "rules": [
-        "默认 20，可设 1～10641。"
+        "默认 20，可设 1 至本机词库总数。"
       ],
       "related": [
         "review.task",
@@ -1285,7 +1286,7 @@
         "dailyNewTarget"
       ],
       "status": "existing",
-      "path": "词间 1.10.5 · 实际代码结构 / 设置总入口 / 学习内容 / 每日新接触目标"
+      "path": "词间 1.11.0 · 实际代码结构 / 设置总入口 / 学习内容 / 每日新接触目标"
     },
     {
       "id": "settings.progress",
@@ -1315,7 +1316,7 @@
         "showFirstPass"
       ],
       "status": "existing",
-      "path": "词间 1.10.5 · 实际代码结构 / 设置总入口 / 学习内容 / 显示学习进度"
+      "path": "词间 1.11.0 · 实际代码结构 / 设置总入口 / 学习内容 / 显示学习进度"
     },
     {
       "id": "settings.shuffle",
@@ -1343,7 +1344,7 @@
         "shuffle"
       ],
       "status": "existing",
-      "path": "词间 1.10.5 · 实际代码结构 / 设置总入口 / 学习内容 / 随机顺序"
+      "path": "词间 1.11.0 · 实际代码结构 / 设置总入口 / 学习内容 / 随机顺序"
     },
     {
       "id": "settings.hide",
@@ -1374,7 +1375,7 @@
         "hideFamiliar"
       ],
       "status": "existing",
-      "path": "词间 1.10.5 · 实际代码结构 / 设置总入口 / 学习内容 / 跳过熟悉词"
+      "path": "词间 1.11.0 · 实际代码结构 / 设置总入口 / 学习内容 / 跳过熟悉词"
     },
     {
       "id": "settings.conceal",
@@ -1405,7 +1406,7 @@
         "conceal"
       ],
       "status": "existing",
-      "path": "词间 1.10.5 · 实际代码结构 / 设置总入口 / 学习内容 / 先回忆，再看答案"
+      "path": "词间 1.11.0 · 实际代码结构 / 设置总入口 / 学习内容 / 先回忆，再看答案"
     },
     {
       "id": "settings.traditional",
@@ -1433,13 +1434,13 @@
         "traditional"
       ],
       "status": "existing",
-      "path": "词间 1.10.5 · 实际代码结构 / 设置总入口 / 学习内容 / 繁体中文释义"
+      "path": "词间 1.11.0 · 实际代码结构 / 设置总入口 / 学习内容 / 繁体中文释义"
     },
     {
       "id": "settings.groups",
       "parent": "settings.content",
       "title": "不分组 / 固定词数 / 自选词循环",
-      "description": "默认不分组；固定组 1～10641 词（默认 20），当前组反复循环，手动换下一组；可按当前筛选重新分组。",
+      "description": "默认不分组；固定组 1 至本机词库总数 词（默认 20），当前组反复循环，手动换下一组；可按当前筛选重新分组。",
       "route": "",
       "rules": [
         "标熟悉排除后不从下一组自动补词；最后一组可较少。",
@@ -1463,7 +1464,7 @@
         },
         {
           "file": "app/src/main/java/com/myles/cijian/MainActivity.java",
-          "line": 481,
+          "line": 567,
           "anchor": "private void groupSettings()"
         }
       ],
@@ -1474,7 +1475,7 @@
         "groupRevision"
       ],
       "status": "existing",
-      "path": "词间 1.10.5 · 实际代码结构 / 设置总入口 / 学习内容 / 不分组 / 固定词数 / 自选词循环"
+      "path": "词间 1.11.0 · 实际代码结构 / 设置总入口 / 学习内容 / 不分组 / 固定词数 / 自选词循环"
     },
     {
       "id": "settings.custom",
@@ -1492,7 +1493,7 @@
       "sources": [
         {
           "file": "app/src/main/java/com/myles/cijian/MainActivity.java",
-          "line": 508,
+          "line": 594,
           "anchor": "private void customGroupPicker()"
         }
       ],
@@ -1500,7 +1501,7 @@
         "customWords"
       ],
       "status": "existing",
-      "path": "词间 1.10.5 · 实际代码结构 / 设置总入口 / 学习内容 / 编辑跨等级自选组"
+      "path": "词间 1.11.0 · 实际代码结构 / 设置总入口 / 学习内容 / 编辑跨等级自选组"
     },
     {
       "id": "settings.interval",
@@ -1529,7 +1530,7 @@
         "seconds"
       ],
       "status": "existing",
-      "path": "词间 1.10.5 · 实际代码结构 / 设置总入口 / 悬浮窗 / 自动切词间隔"
+      "path": "词间 1.11.0 · 实际代码结构 / 设置总入口 / 悬浮窗 / 自动切词间隔"
     },
     {
       "id": "settings.font",
@@ -1554,7 +1555,7 @@
         "meaningSize"
       ],
       "status": "existing",
-      "path": "词间 1.10.5 · 实际代码结构 / 设置总入口 / 悬浮窗 / 词头 / 读音词性 / 释义字号"
+      "path": "词间 1.11.0 · 实际代码结构 / 设置总入口 / 悬浮窗 / 词头 / 读音词性 / 释义字号"
     },
     {
       "id": "settings.width",
@@ -1582,7 +1583,7 @@
         "width"
       ],
       "status": "existing",
-      "path": "词间 1.10.5 · 实际代码结构 / 设置总入口 / 悬浮窗 / 窗口宽度"
+      "path": "词间 1.11.0 · 实际代码结构 / 设置总入口 / 悬浮窗 / 窗口宽度"
     },
     {
       "id": "settings.lines",
@@ -1610,7 +1611,7 @@
         "meaningLines"
       ],
       "status": "existing",
-      "path": "词间 1.10.5 · 实际代码结构 / 设置总入口 / 悬浮窗 / 简洁模式释义行数"
+      "path": "词间 1.11.0 · 实际代码结构 / 设置总入口 / 悬浮窗 / 简洁模式释义行数"
     },
     {
       "id": "settings.alpha",
@@ -1638,7 +1639,7 @@
         "alpha"
       ],
       "status": "existing",
-      "path": "词间 1.10.5 · 实际代码结构 / 设置总入口 / 悬浮窗 / 窗口不透明度"
+      "path": "词间 1.11.0 · 实际代码结构 / 设置总入口 / 悬浮窗 / 窗口不透明度"
     },
     {
       "id": "settings.lock",
@@ -1673,7 +1674,7 @@
         "positionLocked"
       ],
       "status": "existing",
-      "path": "词间 1.10.5 · 实际代码结构 / 设置总入口 / 悬浮窗 / 锁定悬浮窗位置"
+      "path": "词间 1.11.0 · 实际代码结构 / 设置总入口 / 悬浮窗 / 锁定悬浮窗位置"
     },
     {
       "id": "settings.snap",
@@ -1707,7 +1708,7 @@
         "ballY"
       ],
       "status": "existing",
-      "path": "词间 1.10.5 · 实际代码结构 / 设置总入口 / 悬浮窗 / 松手后自动贴边"
+      "path": "词间 1.11.0 · 实际代码结构 / 设置总入口 / 悬浮窗 / 松手后自动贴边"
     },
     {
       "id": "settings.boot",
@@ -1738,7 +1739,7 @@
         "autoStart"
       ],
       "status": "existing",
-      "path": "词间 1.10.5 · 实际代码结构 / 设置总入口 / 开机与后台 / 开机自动开启悬浮窗"
+      "path": "词间 1.11.0 · 实际代码结构 / 设置总入口 / 开机与后台 / 开机自动开启悬浮窗"
     },
     {
       "id": "settings.diagnostics",
@@ -1762,7 +1763,7 @@
       ],
       "keys": [],
       "status": "existing",
-      "path": "词间 1.10.5 · 实际代码结构 / 设置总入口 / 开机与后台 / 运行状态检查 / 系统设置入口"
+      "path": "词间 1.11.0 · 实际代码结构 / 设置总入口 / 开机与后台 / 运行状态检查 / 系统设置入口"
     },
     {
       "id": "speech.flip",
@@ -1792,7 +1793,7 @@
         "speakOnFlip"
       ],
       "status": "existing",
-      "path": "词间 1.10.5 · 实际代码结构 / 设置总入口 / 语音与朗读 / 手动翻词时朗读"
+      "path": "词间 1.11.0 · 实际代码结构 / 设置总入口 / 语音与朗读 / 手动翻词时朗读"
     },
     {
       "id": "speech.auto",
@@ -1824,7 +1825,7 @@
         "autoSpeak"
       ],
       "status": "existing",
-      "path": "词间 1.10.5 · 实际代码结构 / 设置总入口 / 语音与朗读 / 自动轮换时朗读"
+      "path": "词间 1.11.0 · 实际代码结构 / 设置总入口 / 语音与朗读 / 自动轮换时朗读"
     },
     {
       "id": "speech.ball",
@@ -1855,7 +1856,7 @@
         "ballAudio"
       ],
       "status": "existing",
-      "path": "词间 1.10.5 · 实际代码结构 / 设置总入口 / 语音与朗读 / 收球后继续听"
+      "path": "词间 1.11.0 · 实际代码结构 / 设置总入口 / 语音与朗读 / 收球后继续听"
     },
     {
       "id": "speech.lock",
@@ -1886,7 +1887,7 @@
         "lockAudio"
       ],
       "status": "existing",
-      "path": "词间 1.10.5 · 实际代码结构 / 设置总入口 / 语音与朗读 / 锁屏后继续听"
+      "path": "词间 1.11.0 · 实际代码结构 / 设置总入口 / 语音与朗读 / 锁屏后继续听"
     },
     {
       "id": "speech.wordRepeats",
@@ -1909,7 +1910,7 @@
         "wordRepeats"
       ],
       "status": "existing",
-      "path": "词间 1.10.5 · 实际代码结构 / 设置总入口 / 语音与朗读 / 单词朗读次数"
+      "path": "词间 1.11.0 · 实际代码结构 / 设置总入口 / 语音与朗读 / 单词朗读次数"
     },
     {
       "id": "speech.example",
@@ -1935,7 +1936,7 @@
         "exampleRepeats"
       ],
       "status": "existing",
-      "path": "词间 1.10.5 · 实际代码结构 / 设置总入口 / 语音与朗读 / 单词后连读例句 / 例句次数"
+      "path": "词间 1.11.0 · 实际代码结构 / 设置总入口 / 语音与朗读 / 单词后连读例句 / 例句次数"
     },
     {
       "id": "speech.chinese",
@@ -1965,7 +1966,7 @@
         "readChinese"
       ],
       "status": "existing",
-      "path": "词间 1.10.5 · 实际代码结构 / 设置总入口 / 语音与朗读 / 朗读中文译文"
+      "path": "词间 1.11.0 · 实际代码结构 / 设置总入口 / 语音与朗读 / 朗读中文译文"
     },
     {
       "id": "speech.rate",
@@ -1989,7 +1990,7 @@
         "speechGap"
       ],
       "status": "existing",
-      "path": "词间 1.10.5 · 实际代码结构 / 设置总入口 / 语音与朗读 / 朗读语速 / 每段停顿"
+      "path": "词间 1.11.0 · 实际代码结构 / 设置总入口 / 语音与朗读 / 朗读语速 / 每段停顿"
     },
     {
       "id": "speech.sequence",
@@ -2012,7 +2013,7 @@
       ],
       "keys": [],
       "status": "existing",
-      "path": "词间 1.10.5 · 实际代码结构 / 设置总入口 / 语音与朗读 / 完整连读顺序"
+      "path": "词间 1.11.0 · 实际代码结构 / 设置总入口 / 语音与朗读 / 完整连读顺序"
     },
     {
       "id": "speech.engine",
@@ -2021,7 +2022,8 @@
       "description": "高级部分可折叠，支持自动选择或指定已安装引擎，不改变手机的全局默认。",
       "route": "",
       "rules": [
-        "默认自动选择；在本应用中尝试 Google／系统及其他兼容引擎。"
+        "默认自动选择；在本应用中尝试 Google／系统及其他兼容引擎。",
+        "找不到之前指定的引擎时自动选择可用引擎。备份不迁移设备专用的语音引擎选择。"
       ],
       "related": [
         "speech.guide"
@@ -2034,7 +2036,7 @@
         },
         {
           "file": "app/src/main/java/com/myles/cijian/MainActivity.java",
-          "line": 413,
+          "line": 429,
           "anchor": "private void settings4()"
         }
       ],
@@ -2042,7 +2044,7 @@
         "voiceEngine"
       ],
       "status": "existing",
-      "path": "词间 1.10.5 · 实际代码结构 / 设置总入口 / 语音与朗读 / 高级发音：选择引擎 / 重新检测"
+      "path": "词间 1.11.0 · 实际代码结构 / 设置总入口 / 语音与朗读 / 高级发音：选择引擎 / 重新检测"
     },
     {
       "id": "speech.tests",
@@ -2062,13 +2064,13 @@
         },
         {
           "file": "app/src/main/java/com/myles/cijian/MainActivity.java",
-          "line": 431,
+          "line": 447,
           "anchor": "试读日语"
         }
       ],
       "keys": [],
       "status": "existing",
-      "path": "词间 1.10.5 · 实际代码结构 / 设置总入口 / 语音与朗读 / 日语试读 / 中文试读 / 离线能力"
+      "path": "词间 1.11.0 · 实际代码结构 / 设置总入口 / 语音与朗读 / 日语试读 / 中文试读 / 离线能力"
     },
     {
       "id": "speech.guide",
@@ -2084,13 +2086,13 @@
       "sources": [
         {
           "file": "app/src/main/java/com/myles/cijian/MainActivity.java",
-          "line": 721,
+          "line": 811,
           "anchor": "private void voiceGuide()"
         }
       ],
       "keys": [],
       "status": "existing",
-      "path": "词间 1.10.5 · 实际代码结构 / 设置总入口 / 语音与朗读 / 无 Google Play 的配置指引"
+      "path": "词间 1.11.0 · 实际代码结构 / 设置总入口 / 语音与朗读 / 无 Google Play 的配置指引"
     },
     {
       "id": "backup",
@@ -2114,7 +2116,7 @@
       ],
       "keys": [],
       "status": "existing",
-      "path": "词间 1.10.5 · 实际代码结构 / 设置总入口 / 备份与帮助 / 备份、恢复与撤回"
+      "path": "词间 1.11.0 · 实际代码结构 / 设置总入口 / 备份与帮助 / 备份、恢复与撤回"
     },
     {
       "id": "backup.export",
@@ -2145,13 +2147,13 @@
         },
         {
           "file": "app/src/main/java/com/myles/cijian/MainActivity.java",
-          "line": 645,
+          "line": 735,
           "anchor": "private void backupOptions()"
         }
       ],
       "keys": [],
       "status": "existing",
-      "path": "词间 1.10.5 · 实际代码结构 / 设置总入口 / 备份与帮助 / 备份、恢复与撤回 / 分享 / 保存下载 / 自选保存位置"
+      "path": "词间 1.11.0 · 实际代码结构 / 设置总入口 / 备份与帮助 / 备份、恢复与撤回 / 分享 / 保存下载 / 自选保存位置"
     },
     {
       "id": "backup.content",
@@ -2175,13 +2177,13 @@
         },
         {
           "file": "app/src/main/java/com/myles/cijian/WordStore.java",
-          "line": 209,
+          "line": 268,
           "anchor": "synchronized String backup()"
         }
       ],
       "keys": [],
       "status": "existing",
-      "path": "词间 1.10.5 · 实际代码结构 / 设置总入口 / 备份与帮助 / 备份、恢复与撤回 / 文件包含什么、不包含什么"
+      "path": "词间 1.11.0 · 实际代码结构 / 设置总入口 / 备份与帮助 / 备份、恢复与撤回 / 文件包含什么、不包含什么"
     },
     {
       "id": "backup.restore",
@@ -2213,7 +2215,7 @@
         },
         {
           "file": "app/src/main/java/com/myles/cijian/MainActivity.java",
-          "line": 690,
+          "line": 780,
           "anchor": "private void previewRestore"
         },
         {
@@ -2224,7 +2226,7 @@
       ],
       "keys": [],
       "status": "existing",
-      "path": "词间 1.10.5 · 实际代码结构 / 设置总入口 / 备份与帮助 / 备份、恢复与撤回 / 选择文件 → 验证 → 只读预览 → 确认合并"
+      "path": "词间 1.11.0 · 实际代码结构 / 设置总入口 / 备份与帮助 / 备份、恢复与撤回 / 选择文件 → 验证 → 只读预览 → 确认合并"
     },
     {
       "id": "backup.undo",
@@ -2245,13 +2247,13 @@
         },
         {
           "file": "app/src/main/java/com/myles/cijian/WordStore.java",
-          "line": 288,
+          "line": 347,
           "anchor": "localSnapshot"
         }
       ],
       "keys": [],
       "status": "existing",
-      "path": "词间 1.10.5 · 实际代码结构 / 设置总入口 / 备份与帮助 / 备份、恢复与撤回 / 撤回上次导入 / 中断恢复"
+      "path": "词间 1.11.0 · 实际代码结构 / 设置总入口 / 备份与帮助 / 备份、恢复与撤回 / 撤回上次导入 / 中断恢复"
     },
     {
       "id": "help",
@@ -2270,7 +2272,7 @@
       ],
       "keys": [],
       "status": "existing",
-      "path": "词间 1.10.5 · 实际代码结构 / 设置总入口 / 备份与帮助 / 离线教程与日语基础说明"
+      "path": "词间 1.11.0 · 实际代码结构 / 设置总入口 / 备份与帮助 / 离线教程与日语基础说明"
     },
     {
       "id": "help.kana",
@@ -2291,7 +2293,7 @@
       ],
       "keys": [],
       "status": "existing",
-      "path": "词间 1.10.5 · 实际代码结构 / 设置总入口 / 备份与帮助 / 离线教程与日语基础说明 / 五十音图与入门读音"
+      "path": "词间 1.11.0 · 实际代码结构 / 设置总入口 / 备份与帮助 / 离线教程与日语基础说明 / 五十音图与入门读音"
     },
     {
       "id": "help.grammar",
@@ -2311,13 +2313,13 @@
         },
         {
           "file": "app/src/main/java/com/myles/cijian/MainActivity.java",
-          "line": 671,
+          "line": 761,
           "anchor": "private void grammarGuide()"
         }
       ],
       "keys": [],
       "status": "existing",
-      "path": "词间 1.10.5 · 实际代码结构 / 设置总入口 / 备份与帮助 / 离线教程与日语基础说明 / 词性标记说明"
+      "path": "词间 1.11.0 · 实际代码结构 / 设置总入口 / 备份与帮助 / 离线教程与日语基础说明 / 词性标记说明"
     },
     {
       "id": "help.pitch",
@@ -2350,7 +2352,7 @@
       ],
       "keys": [],
       "status": "existing",
-      "path": "词间 1.10.5 · 实际代码结构 / 设置总入口 / 备份与帮助 / 离线教程与日语基础说明 / 音调标记说明与按词高低图"
+      "path": "词间 1.11.0 · 实际代码结构 / 设置总入口 / 备份与帮助 / 离线教程与日语基础说明 / 音调标记说明与按词高低图"
     },
     {
       "id": "help.tutorial",
@@ -2369,7 +2371,7 @@
       ],
       "keys": [],
       "status": "existing",
-      "path": "词间 1.10.5 · 实际代码结构 / 设置总入口 / 备份与帮助 / 离线教程与日语基础说明 / 九个按场景组织的教程"
+      "path": "词间 1.11.0 · 实际代码结构 / 设置总入口 / 备份与帮助 / 离线教程与日语基础说明 / 九个按场景组织的教程"
     },
     {
       "id": "help.topic1",
@@ -2388,7 +2390,7 @@
       ],
       "keys": [],
       "status": "existing",
-      "path": "词间 1.10.5 · 实际代码结构 / 设置总入口 / 备份与帮助 / 离线教程与日语基础说明 / 九个按场景组织的教程 / 第一次使用 · 三步开始"
+      "path": "词间 1.11.0 · 实际代码结构 / 设置总入口 / 备份与帮助 / 离线教程与日语基础说明 / 九个按场景组织的教程 / 第一次使用 · 三步开始"
     },
     {
       "id": "help.topic2",
@@ -2407,7 +2409,7 @@
       ],
       "keys": [],
       "status": "existing",
-      "path": "词间 1.10.5 · 实际代码结构 / 设置总入口 / 备份与帮助 / 离线教程与日语基础说明 / 九个按场景组织的教程 / 悬浮窗 · 移动、翻词与暂停"
+      "path": "词间 1.11.0 · 实际代码结构 / 设置总入口 / 备份与帮助 / 离线教程与日语基础说明 / 九个按场景组织的教程 / 悬浮窗 · 移动、翻词与暂停"
     },
     {
       "id": "help.topic3",
@@ -2426,7 +2428,7 @@
       ],
       "keys": [],
       "status": "existing",
-      "path": "词间 1.10.5 · 实际代码结构 / 设置总入口 / 备份与帮助 / 离线教程与日语基础说明 / 九个按场景组织的教程 / 浏览一遍与认真记忆怎么选"
+      "path": "词间 1.11.0 · 实际代码结构 / 设置总入口 / 备份与帮助 / 离线教程与日语基础说明 / 九个按场景组织的教程 / 浏览一遍与认真记忆怎么选"
     },
     {
       "id": "help.topic4",
@@ -2445,7 +2447,7 @@
       ],
       "keys": [],
       "status": "existing",
-      "path": "词间 1.10.5 · 实际代码结构 / 设置总入口 / 备份与帮助 / 离线教程与日语基础说明 / 九个按场景组织的教程 / 易忘词 · 为什么会进出名单"
+      "path": "词间 1.11.0 · 实际代码结构 / 设置总入口 / 备份与帮助 / 离线教程与日语基础说明 / 九个按场景组织的教程 / 易忘词 · 为什么会进出名单"
     },
     {
       "id": "help.topic5",
@@ -2464,7 +2466,7 @@
       ],
       "keys": [],
       "status": "existing",
-      "path": "词间 1.10.5 · 实际代码结构 / 设置总入口 / 备份与帮助 / 离线教程与日语基础说明 / 九个按场景组织的教程 / 搜索、词频与分组"
+      "path": "词间 1.11.0 · 实际代码结构 / 设置总入口 / 备份与帮助 / 离线教程与日语基础说明 / 九个按场景组织的教程 / 搜索、词频与分组"
     },
     {
       "id": "help.topic6",
@@ -2483,7 +2485,7 @@
       ],
       "keys": [],
       "status": "existing",
-      "path": "词间 1.10.5 · 实际代码结构 / 设置总入口 / 备份与帮助 / 离线教程与日语基础说明 / 九个按场景组织的教程 / 朗读与没有 Google Play 的手机"
+      "path": "词间 1.11.0 · 实际代码结构 / 设置总入口 / 备份与帮助 / 离线教程与日语基础说明 / 九个按场景组织的教程 / 朗读与没有 Google Play 的手机"
     },
     {
       "id": "help.topic7",
@@ -2502,7 +2504,7 @@
       ],
       "keys": [],
       "status": "existing",
-      "path": "词间 1.10.5 · 实际代码结构 / 设置总入口 / 备份与帮助 / 离线教程与日语基础说明 / 九个按场景组织的教程 / 锁屏、后台与运行状态"
+      "path": "词间 1.11.0 · 实际代码结构 / 设置总入口 / 备份与帮助 / 离线教程与日语基础说明 / 九个按场景组织的教程 / 锁屏、后台与运行状态"
     },
     {
       "id": "help.topic8",
@@ -2521,7 +2523,7 @@
       ],
       "keys": [],
       "status": "existing",
-      "path": "词间 1.10.5 · 实际代码结构 / 设置总入口 / 备份与帮助 / 离线教程与日语基础说明 / 九个按场景组织的教程 / 备份、换手机与恢复"
+      "path": "词间 1.11.0 · 实际代码结构 / 设置总入口 / 备份与帮助 / 离线教程与日语基础说明 / 九个按场景组织的教程 / 备份、换手机与恢复"
     },
     {
       "id": "help.topic9",
@@ -2540,26 +2542,60 @@
       ],
       "keys": [],
       "status": "existing",
-      "path": "词间 1.10.5 · 实际代码结构 / 设置总入口 / 备份与帮助 / 离线教程与日语基础说明 / 九个按场景组织的教程 / 外观与常见疑问"
+      "path": "词间 1.11.0 · 实际代码结构 / 设置总入口 / 备份与帮助 / 离线教程与日语基础说明 / 九个按场景组织的教程 / 外观与常见疑问"
     },
     {
       "id": "about",
       "parent": "settings.about",
       "title": "版本 / 词库版本 / 更新状态 / 来源授权",
-      "description": "显示当前版本和词库固定来源。保留 egg rolls 原分级、词性、音型及第一条例句，未包含原始音频。",
+      "description": "查看应用版本、词库版本和来源许可，选择手动检查、提醒或自动更新。",
       "route": "",
       "rules": [],
       "related": [],
       "sources": [
         {
           "file": "app/src/main/java/com/myles/cijian/MainActivity.java",
-          "line": 470,
+          "line": 555,
           "anchor": "private void settings6()"
         }
       ],
       "keys": [],
       "status": "existing",
-      "path": "词间 1.10.5 · 实际代码结构 / 设置总入口 / 关于词间 / 版本 / 词库版本 / 更新状态 / 来源授权"
+      "path": "词间 1.11.0 · 实际代码结构 / 设置总入口 / 关于词间 / 版本 / 词库版本 / 更新状态 / 来源授权"
+    },
+    {
+      "id": "settings.deck",
+      "parent": "settings.about",
+      "title": "词库更新",
+      "description": "默认仅手动检查。可选更新提醒，或非计费网络自动更新。",
+      "route": "设置 → 关于词间 → 词库更新",
+      "rules": [
+        "自动检查在打开应用时进行，间隔至少 24 小时。只向 GitHub 获取公开版本和文本词表。",
+        "学习中暂缓更新。网络中断或校验失败时继续使用本机词库。"
+      ],
+      "related": [
+        "data.update",
+        "backup.export"
+      ],
+      "sources": [
+        {
+          "file": "app/src/main/java/com/myles/cijian/DeckNetwork.java",
+          "line": 21,
+          "anchor": "final class DeckNetwork"
+        },
+        {
+          "file": "app/src/main/java/com/myles/cijian/MainActivity.java",
+          "line": 525,
+          "anchor": "private void deckControls()"
+        }
+      ],
+      "keys": [
+        "deck.policy",
+        "deck.last",
+        "deck.available"
+      ],
+      "status": "existing",
+      "path": "词间 1.11.0 · 实际代码结构 / 设置总入口 / 关于词间 / 词库更新"
     },
     {
       "id": "runtime",
@@ -2578,7 +2614,7 @@
       ],
       "keys": [],
       "status": "existing",
-      "path": "词间 1.10.5 · 实际代码结构 / 跨页面的运行规则"
+      "path": "词间 1.11.0 · 实际代码结构 / 跨页面的运行规则"
     },
     {
       "id": "runtime.permissions",
@@ -2602,7 +2638,7 @@
       ],
       "keys": [],
       "status": "existing",
-      "path": "词间 1.10.5 · 实际代码结构 / 跨页面的运行规则 / 悬浮显示 / 通知 / 系统后台权限"
+      "path": "词间 1.11.0 · 实际代码结构 / 跨页面的运行规则 / 悬浮显示 / 通知 / 系统后台权限"
     },
     {
       "id": "runtime.boot",
@@ -2632,7 +2668,7 @@
       ],
       "keys": [],
       "status": "existing",
-      "path": "词间 1.10.5 · 实际代码结构 / 跨页面的运行规则 / 自动启动：先显示并暂停"
+      "path": "词间 1.11.0 · 实际代码结构 / 跨页面的运行规则 / 自动启动：先显示并暂停"
     },
     {
       "id": "runtime.rules",
@@ -2663,7 +2699,7 @@
       ],
       "keys": [],
       "status": "existing",
-      "path": "词间 1.10.5 · 实际代码结构 / 跨页面的运行规则 / 自动切词的条件交集"
+      "path": "词间 1.11.0 · 实际代码结构 / 跨页面的运行规则 / 自动切词的条件交集"
     },
     {
       "id": "runtime.interrupt",
@@ -2687,7 +2723,7 @@
       ],
       "keys": [],
       "status": "existing",
-      "path": "词间 1.10.5 · 实际代码结构 / 跨页面的运行规则 / 耳机断开 / 音频抢占 / 合成失败 / 超时"
+      "path": "词间 1.11.0 · 实际代码结构 / 跨页面的运行规则 / 耳机断开 / 音频抢占 / 合成失败 / 超时"
     },
     {
       "id": "runtime.recovery",
@@ -2711,7 +2747,7 @@
       ],
       "keys": [],
       "status": "existing",
-      "path": "词间 1.10.5 · 实际代码结构 / 跨页面的运行规则 / 进程重建 / 解锁 / 旋转 / 用户停止"
+      "path": "词间 1.11.0 · 实际代码结构 / 跨页面的运行规则 / 进程重建 / 解锁 / 旋转 / 用户停止"
     },
     {
       "id": "data",
@@ -2745,13 +2781,13 @@
       ],
       "keys": [],
       "status": "existing",
-      "path": "词间 1.10.5 · 实际代码结构 / 共用数据与统计口径"
+      "path": "词间 1.11.0 · 实际代码结构 / 共用数据与统计口径"
     },
     {
       "id": "data.deck",
       "parent": "data",
       "title": "内置 SQLite 词库",
-      "description": "10,641 词，N5 807、N4 757、N3 1817、N2 3215、N1 4045。包含词义、简繁、词性、音型、词频、第一条例句和备注。",
+      "description": "内置 10,654 词，N5 807、N4 757、N3 1818、N2 3214、N1 4058。包含词义、简繁、词性、音型、词频、第一条例句和备注。",
       "route": "",
       "rules": [],
       "related": [],
@@ -2769,7 +2805,7 @@
       ],
       "keys": [],
       "status": "existing",
-      "path": "词间 1.10.5 · 实际代码结构 / 共用数据与统计口径 / 内置 SQLite 词库"
+      "path": "词间 1.11.0 · 实际代码结构 / 共用数据与统计口径 / 内置 SQLite 词库"
     },
     {
       "id": "data.evidence",
@@ -2790,18 +2826,18 @@
       "sources": [
         {
           "file": "app/src/main/java/com/myles/cijian/WordStore.java",
-          "line": 93,
+          "line": 95,
           "anchor": "synchronized void seen("
         },
         {
           "file": "app/src/main/java/com/myles/cijian/WordStore.java",
-          "line": 194,
+          "line": 246,
           "anchor": "synchronized void rate("
         }
       ],
       "keys": [],
       "status": "existing",
-      "path": "词间 1.10.5 · 实际代码结构 / 共用数据与统计口径 / 遇见、初见、正式新学和评分分别记录"
+      "path": "词间 1.11.0 · 实际代码结构 / 共用数据与统计口径 / 遇见、初见、正式新学和评分分别记录"
     },
     {
       "id": "data.marks",
@@ -2827,7 +2863,7 @@
         "mark_changes"
       ],
       "status": "existing",
-      "path": "词间 1.10.5 · 实际代码结构 / 共用数据与统计口径 / 收藏 / 手动熟悉及各自修改时间"
+      "path": "词间 1.11.0 · 实际代码结构 / 共用数据与统计口径 / 收藏 / 手动熟悉及各自修改时间"
     },
     {
       "id": "data.weak",
@@ -2851,7 +2887,7 @@
       ],
       "keys": [],
       "status": "existing",
-      "path": "词间 1.10.5 · 实际代码结构 / 共用数据与统计口径 / 易忘词的独立跨日证据"
+      "path": "词间 1.11.0 · 实际代码结构 / 共用数据与统计口径 / 易忘词的独立跨日证据"
     },
     {
       "id": "data.drafts",
@@ -2869,13 +2905,13 @@
         },
         {
           "file": "app/src/main/java/com/myles/cijian/WordStore.java",
-          "line": 166,
+          "line": 207,
           "anchor": "saveDraft"
         }
       ],
       "keys": [],
       "status": "existing",
-      "path": "词间 1.10.5 · 实际代码结构 / 共用数据与统计口径 / 复习批次与原子评分"
+      "path": "词间 1.11.0 · 实际代码结构 / 共用数据与统计口径 / 复习批次与原子评分"
     },
     {
       "id": "data.scope",
@@ -2909,7 +2945,7 @@
         "currentId"
       ],
       "status": "existing",
-      "path": "词间 1.10.5 · 实际代码结构 / 共用数据与统计口径 / 按范围保存组号、顺序和随机位置"
+      "path": "词间 1.11.0 · 实际代码结构 / 共用数据与统计口径 / 按范围保存组号、顺序和随机位置"
     },
     {
       "id": "data.session",
@@ -2939,16 +2975,16 @@
         "session.collapsed"
       ],
       "status": "existing",
-      "path": "词间 1.10.5 · 实际代码结构 / 共用数据与统计口径 / 本地偏好与会话状态"
+      "path": "词间 1.11.0 · 实际代码结构 / 共用数据与统计口径 / 本地偏好与会话状态"
     },
     {
       "id": "data.update",
       "parent": "data",
-      "title": "安装包内词库更新及历史保留",
-      "description": "维护者随新版更换词库；固定来源，验证完整性、格式及 ID 重合，事务合并。失败保留旧库；不盲目合并同形词。",
+      "title": "词库校验与历史保留",
+      "description": "词间随安装包提供基础库，也支持用户主动从 egg rolls 官方发布更新。用稳定 ID 匹配，在事务中只更换词条和来源。",
       "route": "",
       "rules": [
-        "不是用户在线更新或从 CSV 导入。"
+        "拒绝未通过校验、格式未知或旧 ID 缺失的下载。学习记录不随下载覆盖。"
       ],
       "related": [],
       "sources": [
@@ -2960,7 +2996,7 @@
       ],
       "keys": [],
       "status": "existing",
-      "path": "词间 1.10.5 · 实际代码结构 / 共用数据与统计口径 / 安装包内词库更新及历史保留"
+      "path": "词间 1.11.0 · 实际代码结构 / 共用数据与统计口径 / 词库校验与历史保留"
     },
     {
       "id": "bounds",
@@ -2979,7 +3015,7 @@
       ],
       "keys": [],
       "status": "boundary",
-      "path": "词间 1.10.5 · 实际代码结构 / 当前未提供的能力"
+      "path": "词间 1.11.0 · 实际代码结构 / 当前未提供的能力"
     },
     {
       "id": "bounds.import",
@@ -3006,7 +3042,7 @@
       ],
       "keys": [],
       "status": "missing",
-      "path": "词间 1.10.5 · 实际代码结构 / 当前未提供的能力 / 用户导入 CSV / TSV 自建词库"
+      "path": "词间 1.11.0 · 实际代码结构 / 当前未提供的能力 / 用户导入 CSV / TSV 自建词库"
     },
     {
       "id": "bounds.grammar",
@@ -3030,7 +3066,7 @@
       ],
       "keys": [],
       "status": "missing",
-      "path": "词间 1.10.5 · 实际代码结构 / 当前未提供的能力 / 完整语法课程 / 活用练习"
+      "path": "词间 1.11.0 · 实际代码结构 / 当前未提供的能力 / 完整语法课程 / 活用练习"
     },
     {
       "id": "bounds.english",
@@ -3054,7 +3090,7 @@
       ],
       "keys": [],
       "status": "boundary",
-      "path": "词间 1.10.5 · 实际代码结构 / 当前未提供的能力 / 英文释义与英文学习词库"
+      "path": "词间 1.11.0 · 实际代码结构 / 当前未提供的能力 / 英文释义与英文学习词库"
     },
     {
       "id": "bounds.offline",
@@ -3078,7 +3114,7 @@
       ],
       "keys": [],
       "status": "boundary",
-      "path": "词间 1.10.5 · 实际代码结构 / 当前未提供的能力 / 内置真人录音 / 离线语音包"
+      "path": "词间 1.11.0 · 实际代码结构 / 当前未提供的能力 / 内置真人录音 / 离线语音包"
     },
     {
       "id": "bounds.sync",
@@ -3102,7 +3138,7 @@
       ],
       "keys": [],
       "status": "boundary",
-      "path": "词间 1.10.5 · 实际代码结构 / 当前未提供的能力 / 账号 / 自动云同步 / 社区"
+      "path": "词间 1.11.0 · 实际代码结构 / 当前未提供的能力 / 账号 / 自动云同步 / 社区"
     },
     {
       "id": "inspect",
@@ -3121,7 +3157,7 @@
       ],
       "keys": [],
       "status": "inspect",
-      "path": "词间 1.10.5 · 实际代码结构 / 需要一起审阅的结构问题"
+      "path": "词间 1.11.0 · 实际代码结构 / 需要一起审阅的结构问题"
     },
     {
       "id": "inspect.scope",
@@ -3148,7 +3184,7 @@
       ],
       "keys": [],
       "status": "inspect",
-      "path": "词间 1.10.5 · 实际代码结构 / 需要一起审阅的结构问题 / 浏览当前组与正式任务范围不一致"
+      "path": "词间 1.11.0 · 实际代码结构 / 需要一起审阅的结构问题 / 浏览当前组与正式任务范围不一致"
     },
     {
       "id": "inspect.evidence",
@@ -3180,7 +3216,7 @@
       ],
       "keys": [],
       "status": "inspect",
-      "path": "词间 1.10.5 · 实际代码结构 / 需要一起审阅的结构问题 / “看过一个词”在不同入口的统计不同"
+      "path": "词间 1.11.0 · 实际代码结构 / 需要一起审阅的结构问题 / “看过一个词”在不同入口的统计不同"
     },
     {
       "id": "inspect.import",
@@ -3206,7 +3242,7 @@
       ],
       "keys": [],
       "status": "inspect",
-      "path": "词间 1.10.5 · 实际代码结构 / 需要一起审阅的结构问题 / 历史讨论与实际交付边界需要对照"
+      "path": "词间 1.11.0 · 实际代码结构 / 需要一起审阅的结构问题 / 历史讨论与实际交付边界需要对照"
     },
     {
       "id": "plan",
@@ -3219,7 +3255,7 @@
       "sources": [],
       "keys": [],
       "status": "existing",
-      "path": "词间 1.10.5 · 实际代码结构 / 1.7.5 本轮实施"
+      "path": "词间 1.11.0 · 实际代码结构 / 1.7.5 本轮实施"
     },
     {
       "id": "plan.dual",
@@ -3243,7 +3279,7 @@
       "sources": [],
       "keys": [],
       "status": "existing",
-      "path": "词间 1.10.5 · 实际代码结构 / 1.7.5 本轮实施 / 两种节奏 × 两种界面"
+      "path": "词间 1.11.0 · 实际代码结构 / 1.7.5 本轮实施 / 两种节奏 × 两种界面"
     },
     {
       "id": "data.helpers",
@@ -3267,7 +3303,7 @@
       ],
       "keys": [],
       "status": "existing",
-      "path": "词间 1.10.5 · 实际代码结构 / 共用数据与统计口径 / 公共布局、基础组件与兼容实现"
+      "path": "词间 1.11.0 · 实际代码结构 / 共用数据与统计口径 / 公共布局、基础组件与兼容实现"
     },
     {
       "id": "browse.play",
@@ -3297,7 +3333,7 @@
       ],
       "keys": [],
       "status": "existing",
-      "path": "词间 1.10.5 · 实际代码结构 / 学习首页 / App 内连续浏览"
+      "path": "词间 1.11.0 · 实际代码结构 / 学习首页 / App 内连续浏览"
     },
     {
       "id": "review.overlay",
@@ -3321,7 +3357,7 @@
       ],
       "keys": [],
       "status": "existing",
-      "path": "词间 1.10.5 · 实际代码结构 / App 内回忆与复习 / 悬浮窗认真记忆"
+      "path": "词间 1.11.0 · 实际代码结构 / App 内回忆与复习 / 悬浮窗认真记忆"
     },
     {
       "id": "review.batch",
@@ -3349,7 +3385,7 @@
         },
         {
           "file": "app/src/main/java/com/myles/cijian/MainActivity.java",
-          "line": 634,
+          "line": 724,
           "anchor": "private void batchDialog()"
         }
       ],
@@ -3357,7 +3393,7 @@
         "reviewBatch"
       ],
       "status": "existing",
-      "path": "词间 1.10.5 · 实际代码结构 / App 内回忆与复习 / 每批词数"
+      "path": "词间 1.11.0 · 实际代码结构 / App 内回忆与复习 / 每批词数"
     },
     {
       "id": "review.quiz",
@@ -3365,7 +3401,9 @@
       "title": "四选一识义练习",
       "description": "选项使用同等级已有释义，排除同词头／同读音及明显重复；不足四个不强凑，结果不改正式排程。",
       "route": "复习 → 其他练习 → 四选一识义练习",
-      "rules": [],
+      "rules": [
+        "重开一轮会更换选项，同一轮旋转屏幕时保持顺序。"
+      ],
       "related": [
         "review.practice",
         "data.evidence"
@@ -3384,7 +3422,7 @@
       ],
       "keys": [],
       "status": "existing",
-      "path": "词间 1.10.5 · 实际代码结构 / App 内回忆与复习 / 四选一识义练习"
+      "path": "词间 1.11.0 · 实际代码结构 / App 内回忆与复习 / 四选一识义练习"
     },
     {
       "id": "speech.recall",
@@ -3405,7 +3443,7 @@
         "reviewAutoSpeak"
       ],
       "status": "existing",
-      "path": "词间 1.10.5 · 实际代码结构 / 设置总入口 / 语音与朗读 / 复习自动朗读"
+      "path": "词间 1.11.0 · 实际代码结构 / 设置总入口 / 语音与朗读 / 复习自动朗读"
     },
     {
       "id": "runtime.surface",
@@ -3429,7 +3467,7 @@
       ],
       "keys": [],
       "status": "existing",
-      "path": "词间 1.10.5 · 实际代码结构 / 跨页面的运行规则 / 交互学习界面互斥与状态更新"
+      "path": "词间 1.11.0 · 实际代码结构 / 跨页面的运行规则 / 交互学习界面互斥与状态更新"
     },
     {
       "id": "settings.language",
@@ -3459,7 +3497,7 @@
         "uiLanguage"
       ],
       "status": "existing",
-      "path": "词间 1.10.5 · 实际代码结构 / 设置总入口 / 界面语言"
+      "path": "词间 1.11.0 · 实际代码结构 / 设置总入口 / 界面语言"
     },
     {
       "id": "home.tools",
@@ -3472,13 +3510,13 @@
       "sources": [
         {
           "file": "app/src/main/java/com/myles/cijian/MainActivity.java",
-          "line": 106,
+          "line": 109,
           "anchor": "private void fold("
         }
       ],
       "keys": [],
       "status": "existing",
-      "path": "词间 1.10.5 · 实际代码结构 / 学习首页 / 学习工具折叠区"
+      "path": "词间 1.11.0 · 实际代码结构 / 学习首页 / 学习工具折叠区"
     },
     {
       "id": "review.sections",
@@ -3491,13 +3529,13 @@
       "sources": [
         {
           "file": "app/src/main/java/com/myles/cijian/MainActivity.java",
-          "line": 616,
+          "line": 702,
           "anchor": "private void reviewPage()"
         }
       ],
       "keys": [],
       "status": "existing",
-      "path": "词间 1.10.5 · 实际代码结构 / App 内回忆与复习 / 复习页面分层"
+      "path": "词间 1.11.0 · 实际代码结构 / App 内回忆与复习 / 复习页面分层"
     },
     {
       "id": "browse.timer",
@@ -3523,7 +3561,7 @@
       ],
       "keys": [],
       "status": "existing",
-      "path": "词间 1.10.5 · 实际代码结构 / 学习首页 / App 内连续浏览 / 倒计时与内容卡片"
+      "path": "词间 1.11.0 · 实际代码结构 / 学习首页 / App 内连续浏览 / 倒计时与内容卡片"
     },
     {
       "id": "runtime.loading",
@@ -3542,7 +3580,7 @@
       ],
       "keys": [],
       "status": "existing",
-      "path": "词间 1.10.5 · 实际代码结构 / 跨页面的运行规则 / 异步加载取消与重试"
+      "path": "词间 1.11.0 · 实际代码结构 / 跨页面的运行规则 / 异步加载取消与重试"
     },
     {
       "id": "data.markhistory",
@@ -3561,7 +3599,7 @@
       ],
       "keys": [],
       "status": "existing",
-      "path": "词间 1.10.5 · 实际代码结构 / 共用数据与统计口径 / 短期连续撤销历史"
+      "path": "词间 1.11.0 · 实际代码结构 / 共用数据与统计口径 / 短期连续撤销历史"
     },
     {
       "rules": [
@@ -3588,7 +3626,7 @@
           "anchor": "final class ReviewGuide"
         }
       ],
-      "path": "词间 1.10.5 · 实际代码结构 / App 内回忆与复习 / 复习怎么用？"
+      "path": "词间 1.11.0 · 实际代码结构 / App 内回忆与复习 / 复习怎么用？"
     },
     {
       "rules": [
@@ -3605,16 +3643,16 @@
       "sources": [
         {
           "file": "app/src/main/java/com/myles/cijian/MainActivity.java",
-          "line": 736,
+          "line": 826,
           "anchor": "private void prepareLanguagePrompt()"
         },
         {
           "file": "app/src/main/java/com/myles/cijian/MainActivity.java",
-          "line": 741,
+          "line": 831,
           "anchor": "private void showLanguagePrompt()"
         }
       ],
-      "path": "词间 1.10.5 · 实际代码结构 / 设置总入口 / 界面语言 / 新用户首次选择语言"
+      "path": "词间 1.11.0 · 实际代码结构 / 设置总入口 / 界面语言 / 新用户首次选择语言"
     },
     {
       "id": "settings.appfont",
@@ -3651,7 +3689,7 @@
         "appMeaningSize"
       ],
       "status": "existing",
-      "path": "词间 1.10.5 · 实际代码结构 / 设置总入口 / 语言与外观 / App 内学习字号"
+      "path": "词间 1.11.0 · 实际代码结构 / 设置总入口 / 语言与外观 / App 内学习字号"
     },
     {
       "id": "settings.detailHeight",
@@ -3682,7 +3720,7 @@
         "detailHeight"
       ],
       "status": "existing",
-      "path": "词间 1.10.5 · 实际代码结构 / 设置总入口 / 悬浮窗 / 详情内容高度"
+      "path": "词间 1.11.0 · 实际代码结构 / 设置总入口 / 悬浮窗 / 详情内容高度"
     },
     {
       "id": "browse.swipe",
@@ -3713,7 +3751,7 @@
       ],
       "keys": [],
       "status": "existing",
-      "path": "词间 1.10.5 · 实际代码结构 / 学习首页 / App 内连续浏览 / 整页左右滑动翻词"
+      "path": "词间 1.11.0 · 实际代码结构 / 学习首页 / App 内连续浏览 / 整页左右滑动翻词"
     }
   ],
   "edges": [

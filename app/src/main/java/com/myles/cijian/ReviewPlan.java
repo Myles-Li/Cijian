@@ -4,6 +4,13 @@ package com.myles.cijian;
 final class ReviewPlan {
     static final long DAY=86400000L;
     static int nextStage(int stage,int rating){return rating==0?0:rating==1?Math.max(0,stage-1):Math.min(5,stage+1);}
+    static int stageAfter(int stage,int previousRating,long previous,int rating,long now){
+        if(rating==2&&previous>0&&(stage==0||previousRating<2))return now-previous<600000L?0:1;
+        return nextStage(stage,rating);
+    }
+    static long scheduledDelay(int next,int rating){
+        return next==0&&rating==2?600000L:delay(next,rating);
+    }
     static long delay(int stage,int rating){
         if(rating==0)return 60000L;
         if(rating==1)return 10*60000L;

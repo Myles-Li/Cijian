@@ -21,7 +21,7 @@ final class Prefs {
     float speechRate(){return Math.max(50,Math.min(150,data.getInt("speechRate",85)))/100f;}
     int speechGap(){return Math.max(0,Math.min(3000,data.getInt("speechGap",300)));}
     String level() { return data.getString("level", "N5"); }
-    int dailyNewTarget(){return Math.max(1,Math.min(10641,data.getInt("dailyNewTarget",20)));}
+    int dailyNewTarget(){return Math.max(1,Math.min(50000,data.getInt("dailyNewTarget",20)));}
     boolean showFirstPass(){return data.getBoolean("showFirstPass",true);}
     String accent(){return data.getString("accent","BLACK");}
     String customColor(){return data.getString("customColor","#32715F");}
@@ -47,7 +47,7 @@ final class Prefs {
     String studyMode() { return data.getString("studyMode", favoritesOnly()?"favorites":"all"); }
     boolean effectiveHideFamiliar() { return !studyMode().equals("familiar")&&hideFamiliar(); }
     String groupMode() { return data.getString("groupMode","OFF"); }
-    int groupSize() { return Math.max(1,Math.min(10641,data.getInt("groupSize",20))); }
+    int groupSize() { return Math.max(1,Math.min(50000,data.getInt("groupSize",20))); }
     java.util.List<String> customWords() {
         java.util.LinkedHashSet<String> ids=new java.util.LinkedHashSet<>();
         for(String id:data.getString("customWords","").split("\n"))if(!id.isEmpty())ids.add(id);

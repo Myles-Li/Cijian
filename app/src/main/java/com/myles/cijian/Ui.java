@@ -63,7 +63,7 @@ final class Ui {
         Runnable[] pulse={null};pulse[0]=()->{if(t.isAttachedToWindow()){exampleActionState(t,speaking.getAsBoolean());t.postDelayed(pulse[0],250);}};
         t.addOnAttachStateChangeListener(new View.OnAttachStateChangeListener(){public void onViewAttachedToWindow(View v){t.post(pulse[0]);}public void onViewDetachedFromWindow(View v){t.removeCallbacks(pulse[0]);}});return t;
     }
-    static void exampleActionState(TextView view,boolean speaking){if(view==null)return;view.setText((speaking?"■  ":"▷  ")+L.t(speaking?"停止朗读":"朗读例句"));view.setContentDescription(L.t(speaking?"停止朗读":"朗读例句"));}
+    static void exampleActionState(TextView view,boolean speaking){if(view==null)return;String label=L.t(speaking?"停止朗读":"朗读例句");String text=(speaking?"■  ":"▷  ")+label;if(!text.contentEquals(view.getText()))view.setText(text);view.setContentDescription(label);}
     static LinearLayout column(Context c){LinearLayout l=new LinearLayout(c);l.setOrientation(LinearLayout.VERTICAL);return l;}
     static LinearLayout row(Context c){LinearLayout l=new LinearLayout(c);l.setOrientation(LinearLayout.HORIZONTAL);l.setGravity(Gravity.CENTER_VERTICAL);return l;}
     // 并排操作保留4dp空隙，原有权重平分剩余宽度。 / Keep a 4dp gap between actions and share the remaining width.

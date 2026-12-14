@@ -37,7 +37,7 @@ final class MigrationTests {
             next.execSQL("UPDATE words SET word='追加' WHERE id='fixture-added'");
             next.execSQL("ALTER TABLE words RENAME TO complete_words");next.execSQL("CREATE TABLE words AS SELECT id,word,reading,meaning,traditional,example,example_meaning,note,pitch,pos,level,rank FROM complete_words");
             try{DeckUpdater.apply(live,nextFile,version.toString());throw new AssertionError("Missing column accepted");}catch(android.database.sqlite.SQLiteException expected){}
-            check(scalar(live,"SELECT count(*) FROM words").equals("10641")&&scalar(live,"SELECT value FROM meta WHERE key='provenance'").equals(before),"Failed dictionary transaction rolls back words and version");
+            check(scalar(live,"SELECT count(*) FROM words").equals("10654")&&scalar(live,"SELECT value FROM meta WHERE key='provenance'").equals(before),"Failed dictionary transaction rolls back words and version");
         }finally{liveFile.delete();nextFile.delete();}
         return checks;
     }

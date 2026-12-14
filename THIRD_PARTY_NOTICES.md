@@ -3,10 +3,12 @@
 ## Dictionary
 
 - Author: **egg rolls / 5mdld**. Source: [anki-jlpt-decks](https://github.com/5mdld/anki-jlpt-decks).
-- Pinned commit: `06a3cb26c06efe1fa37ae68687120c30a4f190bd`. Metadata: data/upstream/source.json.
+- Pinned commit: `bfcaf2f3829b6aef38bf4eff967f974bf32b2dc2`. Metadata: data/upstream/source.json.
 - Licence: **CC BY-NC 4.0**. Full text: [data/upstream/LICENSE](data/upstream/LICENSE). This applies to the source TSV and derived vocabulary database.
-- Changes: Anki TSV fields converted to SQLite; display HTML and sound markers removed; the first example retained; original POS, pitch, Chinese meanings and traditional meanings preserved. Deck audio is not bundled; speech uses the user's Android TTS engine. No new English learning translations are supplied.
+- Changes: Anki TSV fields converted to SQLite; inline kana annotations, display HTML and sound markers removed; the first example retained; original POS, pitch, Chinese meanings and traditional meanings preserved. Deck audio is not bundled; speech uses the user's Android TTS engine. No new English learning translations are supplied.
 - Preserve attribution and the original licence, indicate modifications, and observe its noncommercial restriction. Application code licensing does not replace dictionary licensing.
+
+Optional updates fetch text from the same project after checking its license and release metadata. The installed revision is recorded locally.
 
 ## Gradle Wrapper
 

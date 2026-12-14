@@ -26,7 +26,7 @@ public final class Feature175Instrumentation extends Instrumentation {
             List<Word> words=store.words("N5","ALL","","all",false,false,60);List<String> ids=new ArrayList<>();for(int i=0;i<50;i++)ids.add(words.get(i).id);ReviewDraft d=new ReviewDraft("scope","TASK",false,ids);store.startDraft(d);
             ReviewDraft reveal=d.copy();reveal.revealed=true;d=store.saveDraft(d,reveal,null,-1);check(store.draft("TASK").revealed,"Reveal checkpoint for both surfaces");ReviewDraft next=d.copy();next.session.answer(2);next.remembered++;next.revealed=false;store.saveDraft(d,next,words.get(0),2);String first=new JSONObject(store.backup()).getJSONArray("review_days").toString();store.saveDraft(d,next,words.get(0),2);check(first.equals(new JSONObject(store.backup()).getJSONArray("review_days").toString()),"Double click after surface transfer scores once");
             check(ReviewDraft.parse(store.draft("TASK").json()).session.queue.size()==50,"Maximum batch survives serialization");
-            check(store.scalar("SELECT count(*) FROM words")==10641,"Dictionary untouched");
+            check(store.scalar("SELECT count(*) FROM words")==10654,"Dictionary untouched");
         }finally{db.close();SQLiteDatabase.deleteDatabase(file);prefs.data.edit().clear().commit();}
         result.putString("stream","PASS: "+checks+" isolated 1.7.5 checks\n");finish(Activity.RESULT_OK,result);
     }catch(Throwable error){result.putString("stream","FAIL: "+android.util.Log.getStackTraceString(error));finish(Activity.RESULT_CANCELED,result);}}

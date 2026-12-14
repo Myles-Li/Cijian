@@ -21,6 +21,7 @@ public final class MainActivity extends Activity {
     private WordStore store;
     private LinearLayout root, body, nav;
     private ScrollView scroll;
+    private volatile int deckLimit=50000;
     private int tab, settingsCategory=-1;private volatile int searchGeneration;
     private volatile boolean alive=true;private boolean pendingStart, foreground;
     private String query="",libraryMode="all",libraryLevel="ALL",libraryFrequency="ALL";
@@ -57,7 +58,7 @@ public final class MainActivity extends Activity {
         root.requestApplyInsets();
         root.addView(Ui.text(this,L.t("正在准备你的本地词库…"),16,Ui.GREEN));
         Async.IO.execute(()->{
-            try {store=WordStore.get(this);ScopeMemory.migrate(prefs);handler.post(()->{if(alive){if(Ui.themeResource(this)!=launchTheme){recreate();return;}Ui.applyTheme(this);root.setBackgroundColor(Ui.BG);if(!launchEngine.equals(prefs.data.getString("voiceEngine","AUTO")))speech.refresh();render();openPendingPitch();if(voiceGuidePending){voiceGuidePending=false;voiceGuide();}}});}
+            try {store=WordStore.get(this);deckLimit=store.scalar("SELECT COUNT(*) FROM words");ScopeMemory.migrate(prefs);handler.post(()->{if(alive){if(Ui.themeResource(this)!=launchTheme){recreate();return;}Ui.applyTheme(this);root.setBackgroundColor(Ui.BG);if(!launchEngine.equals(prefs.data.getString("voiceEngine","AUTO")))speech.refresh();render();openPendingPitch();checkDeck(true,null);if(voiceGuidePending){voiceGuidePending=false;voiceGuide();}}});}
             catch(Exception error) {handler.post(()->{if(alive){root.removeAllViews();Ui.pad(root,24);root.addView(Ui.text(this,L.t("词库加载失败。请关闭应用后重试。"),16,Ui.INK));}});}
         });
     }
@@ -65,7 +66,7 @@ public final class MainActivity extends Activity {
         super.onResume();foreground=true;
         if(pendingStart && Settings.canDrawOverlays(this)) {pendingStart=false;requestNotificationsThenStart();}
         if(resumedOnce)speech.refresh();resumedOnce=true;
-        if(store!=null)render();
+        if(store!=null){deckLimit=store.scalar("SELECT COUNT(*) FROM words");render();checkDeck(true,null);}
     }
     @Override protected void onPause(){foreground=false;speech.stop();super.onPause();}
     @Override protected void onSaveInstanceState(Bundle state) {
@@ -88,7 +89,9 @@ public final class MainActivity extends Activity {
         String[] names={L.t("学习"),L.t("词库"),L.t("复习"),L.t("设置")};
         for(int i=0;i<names.length;i++) {
             final int selected=i;
-            TextView item=Ui.button(this,names[i],tab==i,v->{tab=selected;render();});
+            TextView item=Ui.button(this,names[i],false,v->{tab=selected;render();});
+            item.setSelected(tab==i);item.setTextColor(tab==i?Ui.GREEN:Ui.MUTED);
+            item.setBackground(Ui.shape(tab==i?Ui.PALE:Ui.BG,16,this));item.setPadding(d(3),d(10),d(3),d(10));
             LinearLayout.LayoutParams p=new LinearLayout.LayoutParams(0,-2,1);p.setMargins(d(4),0,d(4),0);nav.addView(item,p);
         }
         root.addView(nav);
@@ -128,7 +131,7 @@ public final class MainActivity extends Activity {
         LinearLayout stats=Ui.row(this);String[] labels={L.t("今日遇见 · 全库"),L.t("手动熟悉"),L.t("已收藏")};TextView[] counts=new TextView[3];
         for(int i=0;i<3;i++){LinearLayout stat=Ui.column(this);counts[i]=Ui.bold(this,"—",21,Ui.INK);stat.addView(counts[i]);Ui.gap(stat,3);stat.addView(Ui.text(this,labels[i],10,Ui.MUTED));Ui.weighted(stats,stat);}body.addView(stats);stats.setOnClickListener(v->statisticsGuide());stats.setContentDescription(L.t("学习统计说明"));Ui.gap(body,12);
         java.util.function.Consumer<WordStore.HomeProgress> update=progress->{};java.util.function.Consumer<StudyTasks> taskUpdate=tasks->{};if(prefs.learningStyle().equals("FOCUS"))taskUpdate=taskCard(false);else if(prefs.showFirstPass())update=firstPassCard();else body.addView(Ui.button(this,L.t("显示学习进度"),false,v->{prefs.put("showFirstPass",true);render();}));refreshHome(counts,update,taskUpdate);Ui.gap(body,12);
-        overlayButton();Ui.gap(body,8);body.addView(Ui.button(this,prefs.learningStyle().equals("FOCUS")?L.t("App 内认真记忆"):L.t("App 内连续浏览"),true,v->{if(prefs.learningStyle().equals("FOCUS"))startReview("TASK");else startActivity(new Intent(this,BrowseActivity.class));}));Ui.gap(body,12);
+        overlayButton();Ui.gap(body,8);body.addView(Ui.button(this,prefs.learningStyle().equals("FOCUS")?L.t("App 内认真记忆"):L.t("App 内连续浏览"),false,v->{if(prefs.learningStyle().equals("FOCUS"))startReview("TASK");else startActivity(new Intent(this,BrowseActivity.class));}));Ui.gap(body,12);
         fold(L.t("学习工具"),()->{body.addView(Ui.button(this,L.t("学习范围与分组"),false,v->{tab=3;settingsCategory=1;render();}));if(prefs.groupMode().equals("SIZE")){Ui.gap(body,8);body.addView(Ui.button(this,L.t("换下一组"),false,v->nextGroup()));}Ui.gap(body,8);body.addView(Ui.button(this,L.t("进入复习"),false,v->{tab=2;render();}));Ui.gap(body,12);overlayPreview();Ui.gap(body,10);body.addView(Ui.button(this,L.t("日语发音 · 检测与设置"),false,v->voiceGuide()));Ui.gap(body,8);body.addView(Ui.button(this,L.t("零基础 · 五十音图"),false,v->KanaGuide.show(this,speech)));});
     }
 
@@ -214,14 +217,18 @@ public final class MainActivity extends Activity {
         spinner.setSelection(selection,false);spinner.setEnabled(Frequency.supported(level));
     }
     private void loadLibrary(LinearLayout results,TextView hint) {
+        loadLibrary(results,hint,0);
+    }
+    private void loadLibrary(LinearLayout results,TextView hint,int offset) {
         final int request=++searchGeneration;String requestedQuery=query,mode=libraryMode,level=libraryLevel,frequency=libraryFrequency;
         Async.IO.execute(()->{
-            List<Word> matches=store.words(level,frequency,requestedQuery,mode,false,false,101);
+            List<Word> matches=store.words(level,frequency,requestedQuery,mode,false,false,offset+101);
             handler.post(()->{
                 if(!alive||tab!=1||request!=searchGeneration)return;
                 results.removeAllViews();
-                hint.setText(matches.isEmpty()?L.t("还没有符合条件的词。"):matches.size()>100?L.t("显示前 100 个结果，请输入关键词缩小范围。"):L.t("找到 ")+matches.size()+L.t(" 个词"));
-                for(int i=0;i<Math.min(100,matches.size());i++){
+                hint.setText(matches.isEmpty()?L.t("还没有符合条件的词。"):offset>0||matches.size()>100?(offset+1)+" – "+Math.min(offset+100,matches.size())+(matches.size()>offset+100?"  ·  …":""):L.t("找到 ")+matches.size()+L.t(" 个词"));
+                if(offset>0||matches.size()>100)libraryControls(results,hint,offset,matches.size()>offset+100);
+                for(int i=offset;i<Math.min(offset+100,matches.size());i++){
                     Word w=matches.get(i);
                     LinearLayout row=Ui.column(this);Ui.pad(row,14);row.setBackground(Ui.shape(Ui.SURFACE,14,this));
                     LinearLayout top=Ui.row(this);Ui.weighted(top,Ui.bold(this,w.word,prefs.appSize(19,0),Ui.INK));top.addView(Ui.text(this,Frequency.badge(w)+(w.favorite?" ★":""),11,Ui.GREEN));row.addView(top);
@@ -229,8 +236,16 @@ public final class MainActivity extends Activity {
                     TextView meaning=Ui.text(this,Ui.meaning(w,prefs),prefs.appSize(13,2),Ui.MUTED);meaning.setMaxLines(2);row.addView(meaning);
                     row.setOnClickListener(v->wordDialog(w));results.addView(row);Ui.gap(results,8);
                 }
+                if(offset>0||matches.size()>100)libraryControls(results,hint,offset,matches.size()>offset+100);
+                if(offset>0)scroll.post(()->{if(alive&&tab==1&&request==searchGeneration)scroll.scrollTo(0,hint.getTop());});
             });
         });
+    }
+    private void libraryControls(LinearLayout results,TextView hint,int offset,boolean more){
+        LinearLayout row=Ui.row(this);
+        if(offset>0)Ui.weighted(row,Ui.button(this,L.t("上一页"),false,v->loadLibrary(results,hint,offset-100)));
+        if(more)Ui.weighted(row,Ui.button(this,L.t("下一页"),false,v->loadLibrary(results,hint,offset+100)));
+        results.addView(row);Ui.gap(results,12);
     }
     private void wordDialog(Word w) {
         LinearLayout content=Ui.column(this);Ui.pad(content,22);ScrollView scroller=new ScrollView(this);scroller.addView(content);
@@ -274,7 +289,8 @@ public final class MainActivity extends Activity {
             return;
         }
         boolean returnToStudy=getIntent().getBooleanExtra("openVoiceSettings",false)&&settingsCategory==4;TextView back=Ui.text(this,L.t(returnToStudy?"‹ 返回学习":"‹ 全部设置"),14,Ui.GREEN);back.setPadding(0,d(8),0,d(8));back.setMinHeight(d(36));back.setFocusable(true);back.setOnClickListener(v->{if(returnToStudy)finish();else{settingsCategory=-1;render();}});body.addView(back);Ui.gap(body,8);
-        title(L.t("设置"),L.t(SETTING_NAMES[settingsCategory]),L.t(SETTING_HINTS[settingsCategory]));
+        body.addView(Ui.heading(this,L.t(SETTING_NAMES[settingsCategory]),24,Ui.INK));Ui.gap(body,8);
+        body.addView(Ui.prose(this,L.t(SETTING_HINTS[settingsCategory]),13,Ui.MUTED));Ui.gap(body,20);
         switch(settingsCategory){
             case 0:settings0();break;
             case 1:settings1();break;
@@ -467,8 +483,78 @@ public final class MainActivity extends Activity {
         }));Ui.gap(body,8);
         body.addView(Ui.prose(this,L.t("若悬浮窗被系统关闭，可在应用信息中允许后台运行、取消电池限制。若自动启动受系统限制，可手动打开词间恢复；也可在「开机与后台」中检查设置。"),12,Ui.MUTED));
     }
+    private String deckMessage="";
+    private void watchDeck(LinearLayout panel){
+        panel.postDelayed(()->{
+            if(!alive||!panel.isAttachedToWindow()||tab!=3||settingsCategory!=6)return;
+            if(DeckNetwork.busy())watchDeck(panel);
+            else{deckMessage="";render();}
+        },900);
+    }
+    private void checkDeck(boolean scheduled,String selected){
+        if(store==null||DeckNetwork.busy())return;
+        if(!scheduled){
+            deckMessage=L.t(selected==null?"正在检查词库…":"正在下载并校验词库…");
+        }
+        DeckNetwork.request(this,store,scheduled,selected,(status,version)->{
+            if(!alive||isFinishing())return;
+            boolean updated=status.equals("updated");
+            if(updated){
+                cachedHome=null;cachedTasks=null;
+                deckLimit=store.scalar("SELECT COUNT(*) FROM words");
+            }
+            boolean available=status.equals("available");
+            String message=available?"发现新词库":updated?"词库已更新，学习记录已保留":
+                status.equals("current")?"当前已是最新版":status.equals("active")?"请先结束学习，再下载词库":
+                status.equals("network")?"暂时无法连接 GitHub，请稍后重试":"校验未通过，继续使用原词库";
+            deckMessage=status.equals("cancel")?"":L.t(message)+(version.isEmpty()?"":" · "+version);
+            if(!foreground)return;
+            if(updated&&tab==0||tab==3&&settingsCategory==6)render();
+            if(available&&(!scheduled||!"manual".equals(prefs.data.getString("deck.policy","manual")))){
+                if(languagePrompt==null||!languagePrompt.isShowing())offerDownload(version);
+            }else if(updated||!scheduled&&!status.equals("cancel"))toast(deckMessage);
+        });
+        if(!scheduled&&tab==3&&settingsCategory==6)render();
+    }
+    private void offerDownload(String tag){
+        new ThemedDialog.Builder(this).setTitle(L.t("发现新词库")+" · "+tag)
+            .setMessage(L.t("从 GitHub 下载 egg rolls 文字词库，约 7 MB，不含音频。会保留学习记录。"))
+            .setPositiveButton(L.t("下载更新"),(dialog,which)->checkDeck(false,tag))
+            .setNegativeButton(L.t("稍后"),null).show();
+    }
+    private void deckControls(){
+        LinearLayout panel=card(Ui.SURFACE);
+        panel.addView(Ui.heading(this,L.t("词库更新"),17,Ui.INK));Ui.gap(panel,6);
+        String installed=DeckNetwork.installed(store);
+        panel.addView(Ui.text(this,"egg rolls  ·  "+installed+"  ·  "+deckLimit,13,Ui.GREEN));Ui.gap(panel,10);
+        String[] ids={DeckNetwork.MANUAL,DeckNetwork.ASK,DeckNetwork.AUTO};
+        String[] names={L.t("仅手动检查"),L.t("有新版时提醒"),L.t("非计费网络自动更新")};
+        String policy=prefs.data.getString("deck.policy",DeckNetwork.MANUAL);
+        int chosen=java.util.Arrays.asList(ids).indexOf(policy);
+        panel.addView(Ui.prose(this,L.t("默认离线。开启提醒或自动更新后，打开 App 时每天最多自动检查一次。只访问 GitHub 获取词库，不上传学习记录。"),12,Ui.MUTED));
+        Ui.gap(panel,12);
+        panel.addView(Ui.button(this,names[Math.max(0,chosen)]+"  ›",false,v->{
+            new ThemedDialog.Builder(this).setTitle(L.t("词库更新")).setItems(names,(dialog,i)->{
+                prefs.put("deck.policy",ids[i]);deckMessage="";render();
+            }).setNegativeButton(L.t("取消"),null).show();
+        }));
+        Ui.gap(panel,10);
+        boolean busy=DeckNetwork.busy();
+        String tag=prefs.data.getString("deck.available","");
+        if(!busy&&DeckNetwork.validTag(tag)&&tag.compareTo(installed)>0){
+            panel.addView(Ui.button(this,L.t("下载更新")+" · "+tag,true,v->offerDownload(tag)));Ui.gap(panel,10);
+        }
+        TextView check=Ui.button(this,L.t("检查词库更新"),false,v->checkDeck(false,null));
+        check.setEnabled(!busy);panel.addView(check);
+        if(!deckMessage.isEmpty()||busy){
+            Ui.gap(panel,8);panel.addView(Ui.prose(this,deckMessage.isEmpty()?L.t("正在检查词库…"):deckMessage,12,Ui.GREEN));
+        }
+        if(busy)watchDeck(panel);
+        Ui.gap(body,14);
+    }
     private void settings6() {
-        body.addView(Ui.prose(this,Ui.version(this)+L.t(" · 个人使用\n无账号、无广告、无联网权限。\n学习记录仅保存在本机；卸载前请先备份。"),12,Ui.MUTED));Ui.gap(body,12);
+        deckControls();
+        body.addView(Ui.prose(this,Ui.version(this)+L.t(" · 个人使用\n无账号、无广告。仅词库更新需要联网。\n学习记录仅保存在本机；卸载前请先备份。"),12,Ui.MUTED));Ui.gap(body,12);
         String version=store.provenance();try{org.json.JSONObject meta=new org.json.JSONObject(version);body.addView(Ui.text(this,L.t("词库版本 · ")+meta.optString("commit","").substring(0,Math.min(8,meta.optString("commit","").length())),12,Ui.MUTED));}catch(org.json.JSONException ignored){}
         String deckStatus=L.status(prefs.status("deck.status"));if(!deckStatus.isEmpty())body.addView(Ui.text(this,deckStatus,12,Ui.MUTED));Ui.gap(body,8);
         body.addView(Ui.button(this,L.t("词库来源与授权"),false,v->{
@@ -491,8 +577,8 @@ public final class MainActivity extends Activity {
         if(prefs.groupMode().equals("SIZE")){
             EditText count=new EditText(this);count.setSingleLine(true);count.setInputType(android.text.InputType.TYPE_CLASS_NUMBER);count.setText(String.valueOf(prefs.groupSize()));count.setContentDescription(L.t("每组词数"));body.addView(count,Ui.inputSize(count,48));
             body.addView(Ui.button(this,L.t("保存每组词数"),false,v->{
-                try{int n=Integer.parseInt(count.getText().toString().trim());if(n<1||n>10641)throw new NumberFormatException();prefs.put("groupSize",n);count.clearFocus();render();toast(L.t("每组 ")+n+L.t(" 词"));}
-                catch(NumberFormatException invalid){count.setError(L.t("请输入 1～10641 的整数"));}
+                try{int n=Integer.parseInt(count.getText().toString().trim());if(n<1||n>deckLimit)throw new NumberFormatException();prefs.put("groupSize",n);count.clearFocus();render();toast(L.t("每组 ")+n+L.t(" 词"));}
+                catch(NumberFormatException invalid){count.setError(getString(R.string.deck_limit,deckLimit));}
             }));Ui.gap(body,8);
             TextView status=Ui.text(this,L.t("正在读取分组…"),12,Ui.GREEN);body.addView(status);
             Async.IO.execute(()->{StudySession session=StudySession.load(store,prefs);handler.post(()->{if(alive)status.setText(session.label);});});
@@ -589,8 +675,8 @@ public final class MainActivity extends Activity {
         content.addView(Ui.prose(this,L.t("同一个词首次显示或进入音频学习计一次，之后复习不再算新词。「过一遍」表示接触过，不能证明已记住。进度按所选等级／词频、学习来源或自选范围计算，忽略分组和跳过熟悉词，避免总数随学习缩小。预计天数按每日目标计算，未计休息日。"),12,Ui.MUTED));
         AlertDialog dialog=new ThemedDialog.Builder(this).setTitle(L.t("每日新词目标")).setView(content).setPositiveButton(L.t("保存"),null).setNeutralButton(L.t("隐藏首页进度"),(d,w)->{prefs.put("showFirstPass",false);render();}).setNegativeButton(L.t("取消"),null).create();
         dialog.setOnShowListener(d->dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(v->{
-            try{int value=Integer.parseInt(count.getText().toString().trim());if(value<1||value>10641)throw new NumberFormatException();prefs.data.edit().putInt("dailyNewTarget",value).apply();dialog.dismiss();render();}
-            catch(NumberFormatException invalid){count.setError(L.t("请输入 1～10641 的整数"));}
+            try{int value=Integer.parseInt(count.getText().toString().trim());if(value<1||value>deckLimit)throw new NumberFormatException();prefs.data.edit().putInt("dailyNewTarget",value).apply();dialog.dismiss();render();}
+            catch(NumberFormatException invalid){count.setError(getString(R.string.deck_limit,deckLimit));}
         }));dialog.show();
     }
     private void startReview(String mode){speech.stop();startActivity(new Intent(this,ReviewActivity.class).putExtra("mode",mode));}
@@ -615,7 +701,11 @@ public final class MainActivity extends Activity {
     }
     private void reviewPage(){
 
-        body.addView(Ui.heading(this,L.t("复习"),26,Ui.INK));Ui.gap(body,8);body.addView(Ui.prose(this,L.t("先完成今日任务，其他练习按需选择。"),13,Ui.MUTED));Ui.gap(body,8);body.addView(Ui.button(this,L.t("复习怎么用？"),false,v->ReviewGuide.show(this)));Ui.gap(body,12);
+        LinearLayout heading=Ui.row(this);
+        Ui.weighted(heading,Ui.heading(this,L.t("复习"),25,Ui.INK));
+        TextView guide=Ui.button(this,L.t("复习怎么用？"),false,v->ReviewGuide.show(this));
+        guide.setTextSize(12);guide.setBackground(Ui.shape(Ui.BG,10,this));heading.addView(guide);
+        body.addView(heading);Ui.gap(body,10);
         String scope=prefs.groupMode().equals("CUSTOM")?L.t("自选范围"):(prefs.level().equals("ALL")?L.t("全部等级"):prefs.level())+" · "+L.t(Frequency.label(Frequency.effective(prefs.level(),prefs.frequency())));body.addView(Ui.text(this,L.t("当前范围：")+scope+" · "+(prefs.studyMode().equals("all")?L.t("全部词"):prefs.studyMode().equals("favorites")?L.t("收藏词"):L.t("熟悉词")),12,Ui.GREEN));Ui.gap(body,14);taskCard(true);Ui.gap(body,16);fold(L.t("其他练习"),()->{body.addView(Ui.button(this,L.t("只复习到期词"),false,v->startReview("DUE")));Ui.gap(body,8);body.addView(Ui.button(this,L.t("自由练习 · 不改正式计划"),false,v->startReview("PRACTICE")));Ui.gap(body,8);body.addView(Ui.button(this,L.t("四选一识义练习 · 不改正式计划"),false,v->startActivity(new Intent(this,QuizActivity.class))));Ui.gap(body,12);weakCard();});Ui.gap(body,14);fold(L.t("学习记录"),()->evidenceCard());Ui.gap(body,14);fold(L.t("复习选项"),()->{
         body.addView(Ui.button(this,L.t("每日新学目标 · ")+prefs.focusNewTarget()+L.t(" 词"),false,v->focusTargetDialog()));Ui.gap(body,10);
         body.addView(Ui.text(this,L.t("回忆方向"),14,Ui.INK));Spinner direction=new ChoiceSpinner(this);direction.setContentDescription(L.t("回忆方向"));direction.setAdapter(new ArrayAdapter<>(this,android.R.layout.simple_spinner_dropdown_item,new String[]{L.t("看日语，回忆中文"),L.t("看中文，回忆日语与读音")}));direction.setSelection(prefs.reverseRecall()?1:0,false);body.addView(direction,new LinearLayout.LayoutParams(-1,-2));direction.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener(){public void onItemSelected(AdapterView<?> p,View v,int pos,long id){if(prefs.reverseRecall()!=(pos==1))prefs.put("reverseRecall",pos==1);}public void onNothingSelected(AdapterView<?> p){}});
@@ -650,7 +740,7 @@ public final class MainActivity extends Activity {
         try{startActivityForResult(intent,EXPORT);}catch(ActivityNotFoundException e){toast(L.t("未找到文件选择器，请使用分享备份"));}
     }
     private void generateBackup(boolean share){
-        toast(L.t("正在生成完整备份…"));Async.IO.execute(()->{try{String json=store.backup();File file=BackupFiles.create(this,json);if(!share)BackupFiles.downloads(this,json);handler.post(()->{if(!alive)return;recordBackup(!share,share?"上次生成分享备份：":"上次保存到下载：");if(share)shareBackup(file);else new ThemedDialog.Builder(this).setTitle(L.t("备份已保存")).setMessage(L.t("位置：下载 / Cijian\n在手机文件管理器中打开「下载」，找到 Cijian 文件夹。\n也可以把这份备份分享给微信文件传输助手、QQ、邮件或云盘。最终发送由你在对应应用里完成。")).setPositiveButton(L.t("分享这份备份"),(d,w)->shareBackup(file)).setNegativeButton(L.t("完成"),(d,w)->render()).show();});}catch(Exception e){handler.post(()->{if(alive)new ThemedDialog.Builder(this).setTitle(L.t("备份未完成")).setMessage(L.t("请换一个保存方式，现有记录不会受影响。")).setPositiveButton(L.t("选择方式"),(d,w)->backupOptions()).setNegativeButton(L.t("关闭"),null).show();});}});
+        toast(L.t("正在生成完整备份…"));Async.IO.execute(()->{try{String json=store.portableBackup();File file=BackupFiles.create(this,json);if(!share)BackupFiles.downloads(this,json);handler.post(()->{if(!alive)return;recordBackup(!share,share?"上次生成分享备份：":"上次保存到下载：");if(share)shareBackup(file);else new ThemedDialog.Builder(this).setTitle(L.t("备份已保存")).setMessage(L.t("位置：下载 / Cijian\n在手机文件管理器中打开「下载」，找到 Cijian 文件夹。\n也可以把这份备份分享给微信文件传输助手、QQ、邮件或云盘。最终发送由你在对应应用里完成。")).setPositiveButton(L.t("分享这份备份"),(d,w)->shareBackup(file)).setNegativeButton(L.t("完成"),(d,w)->render()).show();});}catch(Exception e){handler.post(()->{if(alive)new ThemedDialog.Builder(this).setTitle(L.t("备份未完成")).setMessage(L.t("请换一个保存方式，现有记录不会受影响。")).setPositiveButton(L.t("选择方式"),(d,w)->backupOptions()).setNegativeButton(L.t("关闭"),null).show();});}});
     }
     private void shareBackup(File file){try{startActivity(Intent.createChooser(BackupFiles.share(this,file),L.t("分享词间完整备份")));}catch(ActivityNotFoundException e){toast(L.t("没有可接收文件的应用，可改为保存到下载"));}}
     private Switch toggle(String title,String subtitle,String key,boolean checked) {
@@ -680,7 +770,7 @@ public final class MainActivity extends Activity {
         Uri uri=data.getData();
         if(request==EXPORT)Async.IO.execute(()->{
             try{
-                try(OutputStream output=getContentResolver().openOutputStream(uri,"wt")){if(output==null)throw new IOException();output.write(store.backup().getBytes(StandardCharsets.UTF_8));}
+                String readyBackup=store.portableBackup();try(OutputStream output=getContentResolver().openOutputStream(uri,"wt")){if(output==null)throw new IOException();output.write(readyBackup.getBytes(StandardCharsets.UTF_8));}
                 handler.post(()->{recordBackup(true,"上次保存文件：");toast(L.t("完整备份已保存到你选择的位置"));});
             }catch(Exception e){handler.post(()->toast(L.t("备份失败，请换一个保存位置")));}
         });
@@ -692,7 +782,7 @@ public final class MainActivity extends Activity {
         Async.IO.execute(()->{
             try(InputStream input=getContentResolver().openInputStream(uri)){
                 if(input==null)throw new IOException();ByteArrayOutputStream bytes=new ByteArrayOutputStream();byte[] buffer=new byte[8192];int count;
-                while((count=input.read(buffer))!=-1){if(bytes.size()+count>32*1024*1024)throw new IOException();bytes.write(buffer,0,count);}
+                while((count=input.read(buffer))!=-1){if(bytes.size()+count>BackupFiles.MAX_BYTES)throw new IOException();bytes.write(buffer,0,count);}
                 String json=bytes.toString(StandardCharsets.UTF_8.name());BackupPreview preview=BackupPreview.inspect(json);
                 handler.post(()->{if(!alive||isFinishing())return;
                     LinearLayout panel=Ui.column(this);Ui.pad(panel,20);TextView copy=Ui.prose(this,preview.summary(),14,Ui.INK);copy.setTextIsSelectable(true);panel.addView(copy);Ui.gap(panel,14);

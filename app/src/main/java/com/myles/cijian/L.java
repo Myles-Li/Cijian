@@ -37,9 +37,9 @@ final class L {
     static String group(String value){if(language.equals("ZH"))return value;if(value.equals("全部范围"))return t(value);if(value.startsWith("自选组 · "))return t("自选组 · ")+value.substring("自选组 · ".length()).replace(" 词",t(" 词"));return value.replace("第 ",t("第 ")).replace(" 组 · ",t(" 组 · ")).replace(" 词",t(" 词"));}
     static String grammar(String value){
         if(language.equals("ZH"))return value;
-        String[] raw={"自他动词／不规则","自他动词／五段","自他动词／一段","自动词／不规则","他动词／不规则","自动词／五段","他动词／五段","自动词／一段","他动词／一段","原词库未标注","形容动词","い形容词","な形容词","连体词","接续词","感叹词","名词","副词"};
-        String[] en={"intransitive/transitive · irregular","intransitive/transitive · godan","intransitive/transitive · ichidan","intransitive · irregular","transitive · irregular","intransitive · godan","transitive · godan","intransitive · ichidan","transitive · ichidan","Not provided by source","na-adjective","i-adjective","na-adjective","prenominal","conjunction","interjection","noun","adverb"};
-        String[] ja={"自他動詞／不規則","自他動詞／五段","自他動詞／一段","自動詞／不規則","他動詞／不規則","自動詞／五段","他動詞／五段","自動詞／一段","他動詞／一段","元データに記載なし","形容動詞","い形容詞","な形容詞","連体詞","接続詞","感動詞","名詞","副詞"};
+        String[] raw={"副助词","接续助词","格助词","终助词","自他动词／不规则","自他动词／五段","自他动词／一段","自动词／不规则","他动词／不规则","自动词／五段","他动词／五段","自动词／一段","他动词／一段","原词库未标注","形容动词","い形容词","な形容词","连体词","接续词","感叹词","名词","副词"};
+        String[] en={"adverbial particle","conjunctive particle","case particle","sentence-final particle","intransitive/transitive · irregular","intransitive/transitive · godan","intransitive/transitive · ichidan","intransitive · irregular","transitive · irregular","intransitive · godan","transitive · godan","intransitive · ichidan","transitive · ichidan","Not provided by source","na-adjective","i-adjective","na-adjective","prenominal","conjunction","interjection","noun","adverb"};
+        String[] ja={"副助詞","接続助詞","格助詞","終助詞","自他動詞／不規則","自他動詞／五段","自他動詞／一段","自動詞／不規則","他動詞／不規則","自動詞／五段","他動詞／五段","自動詞／一段","他動詞／一段","元データに記載なし","形容動詞","い形容詞","な形容詞","連体詞","接続詞","感動詞","名詞","副詞"};
         for(int i=0;i<raw.length;i++)value=value.replace(raw[i],language.equals("JA")?ja[i]:en[i]);return value;
     }
     private L(){}

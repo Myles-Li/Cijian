@@ -92,7 +92,7 @@ public final class FloatService extends Service implements android.content.Share
         if(unlocked!=activeScreen){
             if(focused&&reviewFlow!=null)reviewFlow.setVisible(unlocked&&!collapsed);
             activeScreen=unlocked;dragging=false;
-            if(!unlocked&&!audioOption())speech.stop();
+            if((!unlocked||collapsed)&&!audioOption()){pendingAutoId="";speech.stop();}
             if(!audioOption())resetTimer();
             if(unlocked)encounter(false);
             if(!focused&&!paused&&canPresent()&&(!activeScreen||collapsed)&&!speech.isSpeakingSequence()&&current()!=null)readWord(current(),false);
@@ -145,7 +145,7 @@ public final class FloatService extends Service implements android.content.Share
         if(focusRequest||!running&&prefs.data.getBoolean("session.focused",false)){
             focusQuiet=intent==null||intent.getBooleanExtra("fromAutoStart",false);if(reviewFlow!=null){reviewFlow.close();reviewFlow=null;reviewPanel=null;}focused=true;generation++;words=new ArrayList<>();shuffleDeck=null;reviewMode=focusRequest?intent.getStringExtra("mode"):prefs.data.getString("session.reviewMode","TASK");if(reviewMode==null)reviewMode="TASK";
             prefs.put("session.focused",true);prefs.put("session.reviewMode",reviewMode);running=true;loading=false;paused=true;pendingAutoId="";speech.stop();
-            collapsed=!focusRequest&&prefs.data.getBoolean("session.collapsed",false);StudySurface.claim(relinquish);rebuild();handler.removeCallbacks(tick);handler.post(tick);publishState();return START_STICKY;
+            collapsed=!focusRequest&&prefs.data.getBoolean("session.collapsed",false);StudySurface.claim(relinquish);rebuild();handler.removeCallbacks(tick);handler.post(tick);notifyState();return START_STICKY;
         }
         if(!running) {
             running=true;StudySurface.claim(relinquish);publishState();
@@ -206,8 +206,8 @@ public final class FloatService extends Service implements android.content.Share
         Word w=current();
         if(w==null)return;
         if(speak&&prefs.autoSpeak()&&!paused)pendingAutoId=w.id;
-        if(!canPresent())return;
-        ScopeMemory.save(prefs,activeBase,activeScope,shuffleDeck!=null,w.id,shuffleDeck==null?"":shuffleDeck.save());
+        if(!canPresent()||paused&&(collapsed||!activeScreen))return;
+        ScopeMemory.record(prefs,activeBase,activeScope,w.id,shuffleDeck);
         Async.IO.execute(()->WordStore.get(this).seen(w));
         if(speak&&prefs.autoSpeak()&&!paused){pendingAutoId=w.id;tryAutoRead();}
     }
@@ -337,7 +337,7 @@ public final class FloatService extends Service implements android.content.Share
                 empty.setPadding(0,d(12),0,d(12));root.addView(empty);
                 if(!loading&&error.isEmpty()){
                     if(!prefs.studyMode().equals("all"))root.addView(Ui.button(this,L.t("查看全部词"),false,v->prefs.put("studyMode","all")));
-                    else if(prefs.groupMode().equals("SIZE"))root.addView(Ui.button(this,L.t("换下一组"),false,v->requestNextGroup()));
+                    if(prefs.groupMode().equals("SIZE"))root.addView(Ui.button(this,L.t("换下一组"),false,v->requestNextGroup()));
                     else if(prefs.groupMode().equals("CUSTOM"))root.addView(Ui.button(this,L.t("关闭自选组"),false,v->prefs.put("groupMode","OFF")));
                     else if(!Frequency.effective(prefs.level(),prefs.frequency()).equals("ALL"))root.addView(Ui.button(this,L.t("清除词频筛选"),false,v->prefs.put("frequency","ALL")));
                     else if(prefs.hideFamiliar())root.addView(Ui.button(this,L.t("显示熟悉词"),false,v->prefs.put("hideFamiliar",false)));
@@ -376,7 +376,10 @@ public final class FloatService extends Service implements android.content.Share
                 addAction(actions,L.t("音"),L.t("朗读单词"),v->{pendingAutoId="";resetTimer();readWord(w,true);});
                 addAction(actions,w.favorite?"★":"☆",w.favorite?L.t("取消收藏"):L.t("收藏单词"),v->{
                     if(marking||loading)return;boolean old=w.favorite;boolean value=!old;marking=true;
-                    Async.IO.execute(()->{try{WordStore.get(this).favorite(w,value);handler.post(()->{marking=false;if(destroyed||stopping)return;rememberMark(w,"favorite",old);if(!value&&prefs.studyMode().equals("favorites"))reload(null,true);else rebuild();});}catch(Exception failed){handler.post(()->{marking=false;android.widget.Toast.makeText(this,L.t("标记保存失败，请重试；原记录保留。"),android.widget.Toast.LENGTH_LONG).show();});}});
+                    MarkUndo change=captureMark(w,"favorite",old);
+                    boolean remove=old&&prefs.studyMode().equals("favorites");
+                    String following=remove&&shuffleDeck==null?words.get((index+1)%words.size()).id:null;
+                    Async.IO.execute(()->{try{WordStore.get(this).favorite(w,value);handler.post(()->{marking=false;if(destroyed||stopping)return;rememberMark(change);if(remove)reload(following,true);else rebuild();});}catch(Exception failed){handler.post(()->{marking=false;android.widget.Toast.makeText(this,L.t("标记保存失败，请重试；原记录保留。"),android.widget.Toast.LENGTH_LONG).show();});}});
                 });
                 addAction(actions,w.familiar?L.t("已熟"):L.t("熟"),w.familiar?L.t("取消熟悉标记"):L.t("标为熟悉并切到下一个词"),v->markFamiliar());
                 addAction(actions,"›",L.t("下一个单词"),v->advance(1,true));root.addView(actions);
@@ -453,7 +456,7 @@ public final class FloatService extends Service implements android.content.Share
         MarkUndo change=captureMark(w,"familiar",w.familiar);boolean value=!w.familiar;marking=true;
         boolean removes=(value&&prefs.effectiveHideFamiliar())||(!value&&prefs.studyMode().equals("familiar"));
         String next=removes?(shuffleDeck==null?words.get((index+1)%words.size()).id:shuffleDeck.next()):null;
-        if(removes&&shuffleDeck!=null)ScopeMemory.save(prefs,activeBase,activeScope,true,next,shuffleDeck.save());
+        if(removes&&shuffleDeck!=null)ScopeMemory.record(prefs,activeBase,activeScope,next,shuffleDeck);
         Async.IO.execute(()->{
             try{WordStore.get(this).familiar(w,value);}catch(Exception failed){handler.post(()->{marking=false;android.widget.Toast.makeText(this,L.t("标记保存失败，请重试；原记录保留。"),android.widget.Toast.LENGTH_LONG).show();});return;}
             handler.post(()->{
@@ -497,7 +500,7 @@ public final class FloatService extends Service implements android.content.Share
     private void clamp(){clampCoordinates();applyPosition();}
     @Override public void onSharedPreferenceChanged(SharedPreferences p,String key) {
         if(destroyed||key==null)return;
-        if(focused){if(reviewFlow!=null)reviewFlow.checkSettings();if(key.equals("theme")||key.equals("accent")||key.equals("customColor")){Ui.applyTheme(this);rebuild();}return;}
+        if(focused){if(reviewFlow!=null){reviewFlow.checkSettings();if(key.equals("voiceEngine")||key.equals("voice.refresh"))reviewFlow.refreshVoice();}if(key.equals("theme")||key.equals("accent")||key.equals("customColor")){Ui.applyTheme(this);rebuild();}return;}
         if(key.equals("voiceEngine")||key.equals("voice.refresh")){speech.refresh();return;}
         if(key.equals("scopeMemory")||key.equals("scopeMemoryMigrated")||key.startsWith("appWord")||key.startsWith("appReading")||key.startsWith("appMeaning"))return;
         if(key.equals("group.state")||key.equals("speechRate")||key.equals("speechGap")||key.equals("focusNewTarget")||key.equals("learningStyle")||key.equals("reverseRecall")||key.equals("dailyNewTarget")||key.equals("showFirstPass")||key.startsWith("deck.")||key.startsWith("backup."))return;

@@ -8,4 +8,6 @@
   <string name="first_pass_today">この範囲で今日出会った語：%1$d\n今日の初見：%2$d / %3$d 語</string>
   <string name="first_pass_estimate">%1$s1日の目標では、あと約 %2$d 学習日</string>
   <string name="word_count">%1$d 語</string>
+  <string name="deck_limit">1～%1$d の整数を入力してください</string>
+  <string name="recall_days">約%1$d日後</string>
 </resources>

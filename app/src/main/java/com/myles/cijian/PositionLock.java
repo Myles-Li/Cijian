@@ -17,6 +17,6 @@ final class PositionLock extends View {
     @Override public void onInitializeAccessibilityNodeInfo(android.view.accessibility.AccessibilityNodeInfo info){super.onInitializeAccessibilityNodeInfo(info);info.setCheckable(true);info.setChecked(locked);}
     @Override protected void onDraw(Canvas canvas){
         super.onDraw(canvas);float density=getResources().getDisplayMetrics().density;canvas.save();canvas.translate((getWidth()-24*density)/2,(getHeight()-24*density)/2);canvas.scale(density,density);paint.setColor(Ui.GREEN);paint.setStyle(Paint.Style.STROKE);paint.setStrokeWidth(1.7f);paint.setStrokeCap(Paint.Cap.ROUND);
-        canvas.drawRoundRect(new RectF(5,10,19,21),2,2,paint);canvas.drawArc(new RectF(8,3,16,15),locked?180:205,locked?180:150,false,paint);canvas.drawLine(12,14,12,17,paint);canvas.restore();
+        canvas.drawRoundRect(5,10,19,21,2,2,paint);canvas.drawArc(8,3,16,15,locked?180:205,locked?180:150,false,paint);canvas.drawLine(12,14,12,17,paint);canvas.restore();
     }
 }

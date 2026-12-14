@@ -4,9 +4,9 @@
 
 A lightweight Android app for learning Japanese through Chinese meanings, either inside the app or in a floating window over other apps.
 
-**Current release: 1.10.5 / build 17 · Android 8.0+ · Native Java UI · Actively maintained**
+**Current release: 1.11.0 / build 18 · Android 8.0+ · Native Java UI · Actively maintained**
 
-Developed with assistance from **GPT-6.1 Sol**, with **25+ hours of effort over roughly two weeks (author estimates)**. The project author maintains the requirements, usage feedback and ongoing iteration. The earliest verifiable release is dated **2026-10-27**; **1.10.5 is dated 2026-11-07**. [Development record, Chinese](docs/开发记录.md)
+Developed with assistance from **GPT-6.1 Sol**, with **25+ hours over roughly two weeks for the initial releases (author estimate)**. The project author maintains the requirements, usage feedback and ongoing iteration. The earliest verifiable release is dated **2026-10-27**; **1.11.0 is dated 2026-12-14**. [Development record, Chinese](docs/开发记录.md)
 
 **Important language scope:** menus and help support Simplified Chinese, English and Japanese. Dictionary meanings and example translations remain Chinese. Selecting English or Japanese does not translate the dictionary.
 
@@ -16,7 +16,7 @@ The official release is Android only. An [iOS feasibility prototype](https://git
 
 **[Download the latest APK](https://github.com/Myles-Li/Cijian/releases/latest)** · [Full version history, in Chinese](CHANGELOG.md)
 
-**Already using 1.10.1? Install the official 1.10.5 APK over it without uninstalling to retain records and unfinished batches.** Users on 1.10.0 or earlier must export JSON and restore it in Cijian before removing the old app. [Upgrade and migration steps, Chinese](docs/从旧版迁移.md). Historical releases remain available.
+**Install 1.11.0 over the official 1.10.1 or 1.10.5 without uninstalling.** If you use 1.10.0 or earlier, export your JSON backup and verify the restored records before removing the old app. [Migration guide in Chinese](docs/从旧版迁移.md)
 
 ## Features
 
@@ -25,14 +25,14 @@ The official release is Android only. An [iOS feasibility prototype](https://git
 | Browse through | Continuous browsing, a daily first-exposure goal and range progress | Automatic rotation, manual navigation, a small ball and optional screen-off listening |
 | Active recall | Daily tasks, due items first, recall before revealing and rating | The same durable batch, revealed state, ratings and interrupted-task continuation |
 
-- 10,641 vocabulary cards from egg rolls, retaining Japanese, Chinese meanings, parts of speech, original pitch marks, simplified/traditional meanings and the first example.
+- 10,654 vocabulary cards from egg rolls, retaining Japanese, Chinese meanings, parts of speech, original pitch marks, simplified/traditional meanings and the first example.
 - JLPT level and source frequency filters, shuffled cycles, favourites, manual familiarity, fixed-size groups and custom selections.
 - Active recall, free practice, easily forgotten words and separate four-choice recognition practice, with explicit boundaries for which records each mode updates.
 - Japanese/Chinese word and example speech, configurable repetitions, rate and pauses, through an Android TTS engine installed by the user.
 - Local records and JSON backups that can be shared or saved; restore preview, conflict handling and undo of the most recent import.
 - Light, dark and system themes; preset and custom colours; three UI languages; tutorials and a kana chart.
 
-Dictionary access, study and records work locally. The app has no INTERNET permission, account system or ads. An external TTS engine may use online voices under its own network behaviour. The current app does not provide English dictionary meanings, a grammar course or user-dictionary import.
+Study, search and records work offline. Updates are manual by default. Under Settings → About Cijian → Dictionary updates, choose reminders or automatic downloads on unmetered connections. Cijian contacts GitHub for dictionary updates only. Study history stays on the device. External TTS engines may use a network. No accounts or ads. [Update details in Chinese](docs/词库更新.md)
 
 ## Demo
 
@@ -44,7 +44,7 @@ Recorded by the author on an Android phone: word navigation, speech, details, an
 
 ## Screens and structure
 
-All screenshots below come from the final 1.10.5 APK on a dedicated Android emulator with demo data. Floating study is shown over the Clock app. TEST ONLY voice in the review screenshot is an emulator test engine, not part of the official APK.
+The following screenshots show the 1.11.0 release APK running on an Android emulator with demo records. The floating card appears over the Clock app.
 
 <img src="docs/screenshots/home.png" alt="Study home" width="280"> <img src="docs/screenshots/browse.png" alt="In-app browsing" width="280">
 
@@ -60,6 +60,7 @@ Detailed guides and the map are currently in Chinese. Download the HTML and open
 
 | Version | Main changes |
 |---|---|
+| 1.11.0 | Optional dictionary updates, consistent review scheduling, clearer navigation and study cards |
 | 1.10.5 | Full-screen browsing swipes, spaced actions, brief voice status and settings return, readable notes and updated screenshots |
 | 1.10.1 | New Cijian application ID, source and backup names; legacy JSON imports and independent old/new installations |
 | 1.10.0 | Independent in-app study text sizes, swipe navigation, header position lock, compact example action and adjustable detail height |
@@ -91,13 +92,13 @@ macOS / Linux: sh ./gradlew :app:assembleDebug
 Logic checks:  python tools/test_logic.py
 ```
 
-The public project uses a normal local debug signature and contains no private release-signing configuration. A locally built APK has a different signature from the official APK; use a dedicated emulator for development. [Build and test scope, Chinese](docs/验证与测试.md) · [Final 1.10.5 validation record, Chinese](docs/VALIDATION.md)
+The public project uses a normal local debug signature and contains no private release-signing configuration. A locally built APK has a different signature from the official APK; use a dedicated emulator for development. [Build and test scope, Chinese](docs/验证与测试.md) · [Final 1.11.0 validation record, Chinese](docs/VALIDATION.md)
 
 The original pinned TSV, provenance and conversion script are included. `python tools/prepare_deck.py` rebuilds the repository vocabulary asset; it rebuilds its word table and does not operate on phone learning records.
 
 ## Name, code rights and data sources
 
-The product name is **词间 · Cijian**. In 1.10.1 the source package, folders and Android application ID use `com.myles.cijian`. New database and backup names use Cijian. Legacy v1/v2 JSON backups can still be imported. Version 1.10.5 keeps this identity and updates 1.10.1 in place. Users on 1.10.0 or earlier need manual export and import. See [naming and migration, Chinese](docs/命名与兼容.md).
+The product name is **词间 · Cijian**. In 1.10.1 the source package, folders and Android application ID use `com.myles.cijian`. New database and backup names use Cijian. Legacy v1/v2 JSON backups can still be imported. Version 1.11.0 keeps this identity and updates 1.10.1 in place. Users on 1.10.0 or earlier need manual export and import. See [naming and migration, Chinese](docs/命名与兼容.md).
 
 **Application code is publicly viewable, with no open-source licence or additional code-reuse permission granted at present.** Viewing and forking on GitHub follow GitHub's terms; contact the author for other code-use, modification or distribution permissions. See [code rights, Chinese](COPYRIGHT.md). This does not prevent personal noncommercial Japanese study with the official APK.
 

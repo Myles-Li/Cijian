@@ -16,11 +16,14 @@ final class RestoreSafety {
     static boolean available(Context c){return file(c,"snapshot").exists();}
     static synchronized void recover(Context c,WordStore store){File pending=file(c,"pending");if(!pending.exists())return;try{store.exactRestore(read(file(c,"snapshot")));clearPending(c);}catch(Exception e){throw new IllegalStateException("上次恢复尚未安全完成；已保留本机恢复快照，请保留应用数据后重试",e);}}
     static synchronized void apply(Context c,WordStore store,String json,boolean settings,boolean keepLocal)throws Exception{
-        BackupPreview.inspect(json);recover(c,store);write(file(c,"snapshot"),store.localSnapshot());write(file(c,"pending"),"{}");
+        BackupPreview.inspect(json);recover(c,store);String snapshot=store.localSnapshot();
+        if(snapshot.getBytes(StandardCharsets.UTF_8).length>64L*1024*1024)throw new IOException("快照过大");
+        WordStore.validateSnapshot(snapshot);
+        write(file(c,"snapshot"),snapshot);write(file(c,"pending"),"{}");
         try{store.restore(json,settings,keepLocal);store.discardDrafts();clearPending(c);}
         catch(Exception failure){try{store.exactRestore(read(file(c,"snapshot")));clearPending(c);}catch(Exception rollback){failure.addSuppressed(rollback);}throw failure;}
     }
-    static synchronized void undo(Context c,WordStore store)throws Exception{String snapshot=read(file(c,"snapshot"));write(file(c,"pending"),"{}");store.exactRestore(snapshot);clearPending(c);new AtomicFile(file(c,"snapshot")).delete();}
+    static synchronized void undo(Context c,WordStore store)throws Exception{String snapshot=read(file(c,"snapshot"));WordStore.validateSnapshot(snapshot);write(file(c,"pending"),"{}");store.exactRestore(snapshot);clearPending(c);new AtomicFile(file(c,"snapshot")).delete();}
     static JSONObject encodePreferences(SharedPreferences prefs)throws JSONException{
         JSONObject all=new JSONObject();for(Map.Entry<String,?> e:prefs.getAll().entrySet()){Object value=e.getValue();String kind=value instanceof Boolean?"b":value instanceof Integer?"i":value instanceof Long?"l":value instanceof Float?"f":value instanceof Set?"set":"s";all.put(e.getKey(),new JSONObject().put("type",kind).put("value",value instanceof Set?new JSONArray((Set<?>)value):value));}return all;
     }

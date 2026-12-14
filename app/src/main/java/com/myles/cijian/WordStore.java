@@ -51,6 +51,8 @@ final class WordStore {
         db.execSQL("CREATE TABLE IF NOT EXISTS mark_changes(id TEXT NOT NULL,field TEXT NOT NULL,value INTEGER NOT NULL,changed_at INTEGER NOT NULL,PRIMARY KEY(id,field))");
         db.execSQL("CREATE TABLE IF NOT EXISTS review_drafts(mode TEXT PRIMARY KEY,state TEXT NOT NULL)");
         RestoreSafety.recover(context,this);
+        // Repair contradictory totals produced by merging old, independently graded backups.
+        db.execSQL("UPDATE review_days SET attempts=remembered+forgotten WHERE attempts<remembered+forgotten");
         DeckUpdater.install(context,db);
     }
 
@@ -142,6 +144,13 @@ final class WordStore {
         int encountered=0,marked=0;for(Word word:range){if(seen.contains(word.id))encountered++;if(word.familiar)marked++;}
         return new int[]{encountered,marked,tasks(range,now).stable};
     }
+    synchronized void installOnline(File incoming,String meta)throws Exception{
+        String next=new org.json.JSONObject(meta).getString("release");
+        if(!DeckNetwork.validTag(next)||next.compareTo(DeckNetwork.installed(this))<=0)
+            throw new IllegalArgumentException("版本未更新");
+        DeckUpdater.apply(db,incoming,meta);
+        searchIndex.clear();
+    }
     synchronized String provenance() {
         try (Cursor c = db.rawQuery("SELECT value FROM meta WHERE key='provenance'", null)) { return c.moveToFirst() ? c.getString(0) : ""; }
     }
@@ -162,12 +171,47 @@ final class WordStore {
     synchronized ReviewDraft draft(String mode){
         try(Cursor c=db.rawQuery("SELECT state FROM review_drafts WHERE mode=?",new String[]{mode})){if(!c.moveToFirst())return null;try{return ReviewDraft.parse(c.getString(0));}catch(Exception invalid){return null;}}
     }
+    synchronized ReviewDraft resumeDraft(String mode,String scope,Prefs prefs){
+        ReviewDraft saved=draft(mode);
+        if(saved==null||!saved.compatible(scope,mode,prefs.reverseRecall())||
+           !LocalDate.now().toString().equals(saved.day)||saved.session.current()==null)return null;
+        List<Word> range=StudySession.range(this,prefs);
+        java.util.Set<String> eligible=new java.util.HashSet<>();
+        if(mode.equals("WEAK"))eligible.addAll(weak(range,0));
+        else if(mode.equals("PRACTICE"))for(Word w:range)eligible.add(w.id);
+        else{
+            StudyTasks tasks=tasks(range,System.currentTimeMillis());
+            eligible.addAll(tasks.dueIds);
+            // An in-batch retry is allowed before the scheduled time.
+            for(Word w:range)if(saved.session.attempts.containsKey(w.id))eligible.add(w.id);
+            if(mode.equals("TASK")){
+                int quota=Math.max(0,prefs.focusNewTarget()-tasks.todayNew);
+                java.util.Set<String> fresh=new java.util.HashSet<>(tasks.newIds);
+                for(int i=saved.session.position;i<saved.session.queue.size()&&quota>0;i++){
+                    String id=saved.session.queue.get(i);
+                    if(fresh.remove(id)){eligible.add(id);quota--;}
+                }
+            }
+        }
+        if(saved.prune(eligible::contains))startDraft(saved);
+        return saved.session.current()==null?null:saved;
+    }
+    private void retireFromOtherQueues(String source,String id){
+        for(String mode:new String[]{"TASK","DUE","LIGHT"}){
+            if(mode.equals(source))continue;
+            ReviewDraft other=draft(mode);
+            if(other!=null&&other.prune(next->!id.equals(next)))startDraft(other);
+        }
+    }
     synchronized void startDraft(ReviewDraft d){db.execSQL("INSERT OR REPLACE INTO review_drafts VALUES (?,?)",new Object[]{d.mode,d.json()});}
     synchronized ReviewDraft saveDraft(ReviewDraft before,ReviewDraft after,Word word,int rating){
         db.beginTransaction();try{
             ReviewDraft actual=draft(before.mode);
             if(actual==null||!actual.token.equals(before.token)||actual.revision!=before.revision){db.setTransactionSuccessful();return actual;}
-            if(rating>=0){if(word==null||!word.id.equals(before.session.current()))throw new IllegalArgumentException("复习卡片已改变");if(before.mode.equals("WEAK"))rateWeak(word,rating,System.currentTimeMillis());else if(!before.mode.equals("PRACTICE"))rate(word,rating,System.currentTimeMillis());}
+            if(rating>=0){if(word==null||!word.id.equals(before.session.current()))throw new IllegalArgumentException("复习卡片已改变");if(before.mode.equals("WEAK"))rateWeak(word,rating,System.currentTimeMillis());else if(!before.mode.equals("PRACTICE")){
+                    rate(word,rating,System.currentTimeMillis());
+                    retireFromOtherQueues(before.mode,word.id);
+                }}
             after.revision=before.revision+1;startDraft(after);db.setTransactionSuccessful();return after;
         }finally{db.endTransaction();}
     }
@@ -191,12 +235,20 @@ final class WordStore {
         java.util.Set<String> ids=new java.util.HashSet<>();for(Word w:range)ids.add(w.id);List<String> out=new ArrayList<>();
         try(Cursor c=db.rawQuery("SELECT id FROM weak_words WHERE misses>=2 ORDER BY misses DESC,updated_at ASC,id",null)){while(c.moveToNext())if(ids.contains(c.getString(0))){out.add(c.getString(0));if(limit>0&&out.size()>=limit)break;}}return out;
     }
+    // Use the same rules for a revealed card and its eventual rating.
+    synchronized long rememberedDelay(String id,long now){
+        try(Cursor c=db.rawQuery("SELECT stage,rating,reviewed_at FROM reviews WHERE id=?",new String[]{id})){
+            if(!c.moveToFirst())return 0;
+            int next=ReviewPlan.stageAfter(c.getInt(0),c.getInt(1),c.getLong(2),2,now);
+            return ReviewPlan.scheduledDelay(next,2);
+        }
+    }
     synchronized void rate(Word word,int rating,long now){
         if(rating<0||rating>2)throw new IllegalArgumentException("rating");
         db.beginTransaction();try{
             int stage=0,previousRating=-1;long previous=0;try(Cursor c=db.rawQuery("SELECT stage,reviewed_at,rating FROM reviews WHERE id=?",new String[]{word.id})){if(c.moveToFirst()){stage=c.getInt(0);previous=c.getLong(1);previousRating=c.getInt(2);}}
-            int next=ReviewPlan.nextStage(stage,rating);long delay=ReviewPlan.delay(next,rating);
-            if(rating==2&&previous>0&&(stage==0||previousRating<2)){if(now-previous<10*60000L){next=0;delay=10*60000L;}else{next=1;delay=ReviewPlan.DAY;}}
+            int next=ReviewPlan.stageAfter(stage,previousRating,previous,rating,now);
+            long delay=ReviewPlan.scheduledDelay(next,rating);
             db.execSQL("INSERT OR REPLACE INTO reviews(id,due_at,stage,rating,reviewed_at) VALUES (?,?,?,?,?)",new Object[]{word.id,now+delay,next,rating,now});
             String day=java.time.Instant.ofEpochMilli(now).atZone(java.time.ZoneId.systemDefault()).toLocalDate().toString();
             db.execSQL("INSERT OR IGNORE INTO review_started(id,day) VALUES (?,?)",new Object[]{word.id,day});
@@ -205,6 +257,13 @@ final class WordStore {
             rateWeak(word.id,rating,now);
             db.setTransactionSuccessful();
         }finally{db.endTransaction();}
+    }
+    synchronized String portableBackup()throws org.json.JSONException,java.io.IOException{
+        String json=backup();
+        if(json.getBytes(java.nio.charset.StandardCharsets.UTF_8).length>BackupFiles.MAX_BYTES)
+            throw new java.io.IOException("备份过大");
+        BackupPreview.inspect(json);
+        return json;
     }
     synchronized String backup() throws org.json.JSONException {
         org.json.JSONObject result = new org.json.JSONObject();
@@ -227,7 +286,7 @@ final class WordStore {
         result.put("review_started",started).put("review_days",days);
         org.json.JSONArray marks=new org.json.JSONArray();try(Cursor c=db.rawQuery("SELECT id,field,value,changed_at FROM mark_changes ORDER BY id,field",null)){while(c.moveToNext())marks.put(new org.json.JSONObject().put("id",c.getString(0)).put("field",c.getString(1)).put("value",c.getInt(2)).put("changed_at",c.getLong(3)));}result.put("mark_changes",marks);
         org.json.JSONArray weak=new org.json.JSONArray();try(Cursor c=db.rawQuery("SELECT id,misses,wins,missed,won,updated_at FROM weak_words",null)){while(c.moveToNext())weak.put(new org.json.JSONObject().put("id",c.getString(0)).put("misses",c.getInt(1)).put("wins",c.getInt(2)).put("missed",c.getString(3)).put("won",c.getString(4)).put("updated_at",c.getLong(5)));}result.put("weak_words",weak);
-        return result.put("progress",progress).put("encounters",encounters).put("exposures",exposures).put("reviews",reviews).put("preferences",BackupSettings.export(settings)).put("deck",new org.json.JSONObject(provenance())).toString(2);
+        return result.put("progress",progress).put("encounters",encounters).put("exposures",exposures).put("reviews",reviews).put("preferences",BackupSettings.export(settings)).put("deck",new org.json.JSONObject(provenance())).toString();
     }
     synchronized void restore(String json) throws Exception {restore(json,true,false);}
     synchronized void restore(String json,boolean includeSettings,boolean keepLegacyLocal) throws Exception {
@@ -277,7 +336,7 @@ final class WordStore {
             org.json.JSONArray started=result.optJSONArray("review_started"),days=result.optJSONArray("review_days");
             if(started!=null&&started.length()>50000||days!=null&&days.length()>1000000)throw new IllegalArgumentException("复习记录过大");
             if(started!=null)for(int i=0;i<started.length();i++){org.json.JSONObject e=started.getJSONObject(i);String id=e.getString("id"),day=LocalDate.parse(e.getString("day")).toString();validId(id);db.execSQL("INSERT OR IGNORE INTO review_started(id,day) VALUES (?,?)",new Object[]{id,day});db.execSQL("UPDATE review_started SET day=MIN(day,?) WHERE id=?",new Object[]{day,id});}
-            if(days!=null)for(int i=0;i<days.length();i++){org.json.JSONObject e=days.getJSONObject(i);String id=e.getString("id"),day=LocalDate.parse(e.getString("day")).toString();validId(id);int attempts=e.getInt("attempts"),remembered=e.getInt("remembered"),forgotten=e.getInt("forgotten");if(attempts<0||remembered<0||forgotten<0||remembered>attempts||forgotten>attempts)throw new IllegalArgumentException("无效复习次数");db.execSQL("INSERT OR IGNORE INTO review_days(day,id) VALUES (?,?)",new Object[]{day,id});db.execSQL("UPDATE review_days SET attempts=MAX(attempts,?),remembered=MAX(remembered,?),forgotten=MAX(forgotten,?) WHERE day=? AND id=?",new Object[]{attempts,remembered,forgotten,day,id});}
+            if(days!=null)for(int i=0;i<days.length();i++){org.json.JSONObject e=days.getJSONObject(i);String id=e.getString("id"),day=LocalDate.parse(e.getString("day")).toString();validId(id);int attempts=e.getInt("attempts"),remembered=e.getInt("remembered"),forgotten=e.getInt("forgotten");if(attempts<0||remembered<0||forgotten<0||remembered>attempts||forgotten>attempts)throw new IllegalArgumentException("无效复习次数");db.execSQL("INSERT OR IGNORE INTO review_days(day,id) VALUES (?,?)",new Object[]{day,id});db.execSQL("UPDATE review_days SET attempts=MAX(attempts,?,MAX(remembered,?)+MAX(forgotten,?)),remembered=MAX(remembered,?),forgotten=MAX(forgotten,?) WHERE day=? AND id=?",new Object[]{attempts,remembered,forgotten,remembered,forgotten,day,id});}
             org.json.JSONArray weak=result.optJSONArray("weak_words");
             if(weak!=null)for(int i=0;i<weak.length();i++){org.json.JSONObject e=weak.getJSONObject(i);String id=e.getString("id");WeakWords.State incoming=new WeakWords.State(e.getInt("misses"),e.getInt("wins"),e.getString("missed"),e.getString("won"),e.getLong("updated_at"));WeakWords.State current=weakState(id);if(current==null||incoming.updated>current.updated)db.execSQL("INSERT OR REPLACE INTO weak_words VALUES (?,?,?,?,?,?)",new Object[]{id,incoming.misses,incoming.wins,incoming.missed,incoming.won,incoming.updated});}
             db.execSQL("INSERT OR IGNORE INTO review_started(id,day) SELECT id,date(reviewed_at/1000,'unixepoch','localtime') FROM reviews");
@@ -288,6 +347,19 @@ final class WordStore {
     synchronized String localSnapshot()throws Exception{
         org.json.JSONObject root=new org.json.JSONObject().put("backup",new org.json.JSONObject(backup())).put("preferences",RestoreSafety.encodePreferences(settings));
         org.json.JSONArray drafts=new org.json.JSONArray();try(Cursor c=db.rawQuery("SELECT mode,state FROM review_drafts",null)){while(c.moveToNext())drafts.put(new org.json.JSONObject().put("mode",c.getString(0)).put("state",c.getString(1)));}root.put("drafts",drafts);return root.toString();
+    }
+    static void validateSnapshot(String snapshot)throws Exception{
+        org.json.JSONObject root=new org.json.JSONObject(snapshot);
+        BackupPreview.inspect(root.getJSONObject("backup").toString());
+        RestoreSafety.validatePreferences(root.getJSONObject("preferences"));
+        org.json.JSONArray drafts=root.getJSONArray("drafts");
+        java.util.Set<String> modes=new java.util.HashSet<>();
+        for(int i=0;i<drafts.length();i++){
+            org.json.JSONObject d=drafts.getJSONObject(i);
+            String mode=d.getString("mode");
+            if(!modes.add(mode)||!mode.equals(ReviewDraft.parse(d.getString("state")).mode))
+                throw new IllegalArgumentException("无效复习快照");
+        }
     }
     synchronized void exactRestore(String snapshot)throws Exception{
         org.json.JSONObject root=new org.json.JSONObject(snapshot);String backup=root.getJSONObject("backup").toString();BackupPreview.inspect(backup);org.json.JSONObject prefs=root.getJSONObject("preferences");RestoreSafety.validatePreferences(prefs);org.json.JSONArray drafts=root.getJSONArray("drafts");

@@ -15,9 +15,9 @@ public final class SmokeTests extends Instrumentation {
         try {
             Context target=getTargetContext();
             WordStore store=WordStore.get(target);
-            check(store.stats()[3]==10641,"Full offline deck");
+            check(store.stats()[3]==10654,"Full offline deck");
             check(store.scalar("SELECT count(*) FROM words WHERE level=?","N5")==807,"N5 count");
-            check(store.scalar("SELECT count(*) FROM words WHERE level=?","N1")==4045,"N1 count");
+            check(store.scalar("SELECT count(*) FROM words WHERE level=?","N1")==4058,"N1 count");
             check(store.scalar("SELECT count(*) FROM words WHERE pos=''")==0,"Part of speech present");
             List<Word> n5=store.words("N5","","all",false,false,10);
             check(n5.size()==10 && n5.get(0).word.equals("一"),"Author order preserved");
@@ -25,12 +25,12 @@ public final class SmokeTests extends Instrumentation {
             check(!store.words("ALL","たべる","all",false,false,100).isEmpty(),"Kana search");
             check(store.words("N3","HIGH","","all",false,false,0).size()==380,"N3 high frequency count");
             check(store.words("N2","MID","","all",false,false,0).size()==1301,"N2 medium frequency count");
-            check(store.words("N1","LOW","","all",false,false,0).size()==2145,"N1 low frequency count");
+            check(store.words("N1","LOW","","all",false,false,0).size()==2158,"N1 low frequency count");
             check(store.words("ALL","HIGH_MID","","all",false,false,0).size()==5135,"High plus medium filter");
-            check(store.words("N3","MID_LOW","","all",false,false,0).size()==1437,"N3 medium plus low count");
-            check(store.words("N2","MID_LOW","","all",false,false,0).size()==2366,"N2 medium plus low count");
-            check(store.words("N1","MID_LOW","","all",false,false,0).size()==3447,"N1 medium plus low count");
-            check(store.words("ALL","MID_LOW","","all",false,false,0).size()==7250,"All-level medium plus low excludes high and unclassified");
+            check(store.words("N3","MID_LOW","","all",false,false,0).size()==1438,"N3 medium plus low count");
+            check(store.words("N2","MID_LOW","","all",false,false,0).size()==2365,"N2 medium plus low count");
+            check(store.words("N1","MID_LOW","","all",false,false,0).size()==3460,"N1 medium plus low count");
+            check(store.words("ALL","MID_LOW","","all",false,false,0).size()==7263,"All-level medium plus low excludes high and unclassified");
             check(store.words("ALL","MID_LOW","","all",false,false,0).stream().allMatch(x->x.frequency.equals("MID")||x.frequency.equals("LOW")),"Medium plus low never returns a high frequency card");
             check(store.words("ALL","NONE","","all",false,false,0).size()==1564,"Unclassified N4/N5 count");
             check(store.words("N5","HIGH","","all",false,false,0).size()==807,"N5 does not invent a frequency tier");

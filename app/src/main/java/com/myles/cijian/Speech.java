@@ -72,7 +72,12 @@ final class Speech {
         String preferred=new Prefs(context).data.getString("voiceEngine","AUTO");
         if(!"AUTO".equals(preferred)) {
             for(Engine e:installed)if(e.id.equals(preferred))candidates.add(e);
-        }else{
+        }
+        if(candidates.isEmpty()){
+            if(!"AUTO".equals(preferred))handler.post(()->{
+                Prefs prefs=new Prefs(context);
+                if(!closed&&preferred.equals(prefs.data.getString("voiceEngine","AUTO")))prefs.put("voiceEngine","AUTO");
+            });
             String system=Settings.Secure.getString(context.getContentResolver(),Settings.Secure.TTS_DEFAULT_SYNTH);
             for(String id:new String[]{GOOGLE,system})if(id!=null)for(Engine e:installed)if(e.id.equals(id)&&candidates.stream().noneMatch(x->x.id.equals(e.id)))candidates.add(e);
             for(Engine e:installed)if(candidates.stream().noneMatch(x->x.id.equals(e.id)))candidates.add(e);

@@ -9,8 +9,14 @@ import java.nio.charset.StandardCharsets;
 import java.util.UUID;
 
 final class BackupFiles {
+    static final int MAX_BYTES=32*1024*1024;
     static File create(Context c,String json)throws IOException{
         File dir=new File(c.getFilesDir(),"shared-backups");if(!dir.exists()&&!dir.mkdirs())throw new IOException("无法创建备份目录");
+        File[] old=dir.listFiles((folder,name)->name.startsWith("cijian-backup-")&&name.endsWith(".json"));
+        if(old!=null)for(File previous:old){
+            long age=System.currentTimeMillis()-previous.lastModified();
+            if(age>7L*86400000L&&previous.isFile())previous.delete();
+        }
         File f=new File(dir,"cijian-backup-"+java.time.LocalDate.now()+"-"+UUID.randomUUID().toString().substring(0,8)+".json");
         try(FileOutputStream out=new FileOutputStream(f)){out.write(json.getBytes(StandardCharsets.UTF_8));out.getFD().sync();}return f;
     }

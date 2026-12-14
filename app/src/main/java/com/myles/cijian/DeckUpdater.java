@@ -14,7 +14,11 @@ final class DeckUpdater {
         try{
             String incoming;try(InputStream in=context.getAssets().open("deck-provenance.json")){ByteArrayOutputStream bytes=new ByteArrayOutputStream();byte[] b=new byte[4096];int n;while((n=in.read(b))!=-1)bytes.write(b,0,n);incoming=bytes.toString(StandardCharsets.UTF_8.name());}
             String installed="";try(Cursor c=db.rawQuery("SELECT value FROM meta WHERE key='provenance'",null)){if(c.moveToFirst())installed=c.getString(0);}
-            if(!installed.isEmpty()&&stamp(incoming).equals(stamp(installed)))return;
+            if(!installed.isEmpty()){
+                if(stamp(incoming).equals(stamp(installed)))return;
+                String current=new JSONObject(installed).optString("release","");
+                if(DeckNetwork.validTag(current)&&current.compareTo(new JSONObject(incoming).optString("release",DeckNetwork.PIN))>0)return;
+            }
             try(InputStream in=context.getAssets().open("vocabulary.db");FileOutputStream out=new FileOutputStream(temporary)){byte[] b=new byte[32768];int n;while((n=in.read(b))!=-1)out.write(b,0,n);out.getFD().sync();}
             apply(db,temporary,incoming);new Prefs(context).put("deck.status","词库内容已更新，学习记录保留。");
         }catch(Exception error){new Prefs(context).put("deck.status","新词库未能安全更新，继续使用原词库。请保留记录并联系维护者。");}
@@ -28,6 +32,11 @@ final class DeckUpdater {
             if(!stamp(provenance).equals(stamp(expected)))throw new IOException("来源版本不匹配");
             try(Cursor c=db.rawQuery("SELECT COUNT(*),SUM(CASE WHEN id='' OR word='' OR meaning='' OR level NOT IN ('N1','N2','N3','N4','N5') THEN 1 ELSE 0 END) FROM incoming.words",null)){c.moveToFirst();if(c.getInt(0)==0||c.getInt(0)>50000||c.getInt(1)>0)throw new IOException("无效词条");}
             try(Cursor c=db.rawQuery("SELECT COUNT(*),(SELECT MIN((SELECT count(*) FROM words),(SELECT count(*) FROM incoming.words))) FROM words w JOIN incoming.words n ON w.id=n.id",null)){c.moveToFirst();if(c.getInt(0)==0||c.getInt(0)*2<c.getInt(1))throw new IOException("大量词条标识变化，需要人工迁移");}
+            if(new JSONObject(expected).has("release")){
+                try(Cursor c=db.rawQuery("SELECT 1 FROM words w LEFT JOIN incoming.words i ON w.id=i.id WHERE i.id IS NULL LIMIT 1",null)){
+                    if(c.moveToFirst())throw new IOException("词条标识变化，需要人工迁移");
+                }
+            }
             db.beginTransaction();try{
                 db.execSQL("INSERT OR REPLACE INTO words(id,word,reading,meaning,traditional,example,example_meaning,note,pitch,pos,level,rank,category) SELECT id,word,reading,meaning,traditional,example,example_meaning,note,pitch,pos,level,rank,category FROM incoming.words");
                 db.execSQL("DELETE FROM words WHERE id NOT IN (SELECT id FROM incoming.words)");

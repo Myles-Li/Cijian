@@ -10,20 +10,22 @@ final class ReviewFlow {
     interface Host {void exit();void transfer();boolean prepareAudio();boolean visible();boolean overlay();}
     private final Context context;private final Prefs prefs;private final LinearLayout root;private final Host host;private final String mode;
     private final Speech speech;private WordStore store;private ReviewDraft draft;private Word current;private boolean alive=true,busy,visible=true;
+    private long rememberedDelay;
     private String shown="",spoken="";private TextView voice;
     ReviewFlow(Context context,LinearLayout root,String mode,Host host,boolean resume){
         this.context=context;this.root=root;this.mode=Arrays.asList("TASK","DUE","LIGHT","WEAK","PRACTICE").contains(mode)?mode:"TASK";this.host=host;prefs=new Prefs(context);
         speech=new Speech(context);speech.setOnUnavailable(()->toast(L.t("没有可用日语声音，请到设置 → 发音检测；仍可完成回忆。")));
-        speech.setOnChanged(()->{if(alive&&voice!=null)voice.setText(speech.status());});
+        speech.setOnChanged(()->{if(alive&&voice!=null)voice.setText(speech.summary());});
         speech.setOnInterrupted(reason->toast(reason));
         loading(L.t("正在准备复习…"));busy=true;
-        Async.IO.execute(()->{try{store=WordStore.get(context);ReviewDraft saved=store.draft(this.mode);Async.MAIN.post(()->{
+        Async.IO.execute(()->{try{store=WordStore.get(context);ReviewDraft saved=store.resumeDraft(this.mode,scope(),prefs);Async.MAIN.post(()->{
             if(!alive)return;busy=false;
             if(saved!=null&&saved.compatible(scope(),this.mode,prefs.reverseRecall())&&saved.session.current()!=null){
                 if(resume){draft=saved;card();}else offer(saved);
             }else load();
         });}catch(Exception e){Async.MAIN.post(()->error(L.t("复习加载失败，请返回重试。")));}});
     }
+    void refreshVoice(){if(alive)speech.refresh();}
     void editFonts(android.app.Activity activity){if(!canLeave())return;speech.stop();FontPicker.showApp(activity,prefs,()->{if(alive&&draft!=null&&!busy)card();});}
     private float size(float value,int role){return host.overlay()?value:prefs.appSize(value,role);}
     private String scope(){return (prefs.groupMode().equals("CUSTOM")?"CUSTOM|"+String.join("|",prefs.customWords()):prefs.level()+"|"+Frequency.effective(prefs.level(),prefs.frequency()))+"|"+prefs.studyMode();}
@@ -46,7 +48,7 @@ final class ReviewFlow {
     private void offer(ReviewDraft saved){
         frame(L.t("继续上次复习"));LinearLayout body=content();body.addView(Ui.heading(context,L.t("有未完成的一轮"),23,Ui.INK));Ui.gap(body,14);
         body.addView(Ui.prose(context,L.t("第 ")+(saved.session.position+1)+" / "+saved.session.queue.size()+L.t(" 词 · 已评分内容已保存。"),14,Ui.MUTED));Ui.gap(body,20);
-        body.addView(Ui.button(context,L.t("继续上次复习"),true,v->{draft=saved;card();}));Ui.gap(body,10);body.addView(Ui.button(context,L.t("放弃本轮，重新安排"),false,v->load()));
+        body.addView(Ui.button(context,L.t("继续上次复习"),true,v->{if(!busy){draft=saved;card();}}));Ui.gap(body,10);body.addView(Ui.button(context,L.t("放弃本轮，重新安排"),false,v->load()));
     }
     private void load(){
         if(!alive)return;busy=true;loading(L.t("按当前学习范围安排，到期词优先…"));
@@ -58,16 +60,16 @@ final class ReviewFlow {
         }catch(Exception e){Async.MAIN.post(()->error(L.t("任务安排失败，请返回重试。")));}});
     }
     private void change(ReviewDraft next,Word word,int rating){
-        if(!alive||busy)return;if(!draft.compatible(scope(),mode,prefs.reverseRecall())){checkSettings();return;}busy=true;speech.stop();ReviewDraft before=draft;
+        if(!alive||busy)return;if(!java.time.LocalDate.now().toString().equals(draft.day)){load();return;}if(!draft.compatible(scope(),mode,prefs.reverseRecall())){checkSettings();return;}busy=true;speech.stop();ReviewDraft before=draft;
         Async.IO.execute(()->{try{ReviewDraft saved=store.saveDraft(before,next,word,rating);Async.MAIN.post(()->{
             if(!alive)return;busy=false;if(saved==null||!saved.token.equals(before.token)){error(L.t("复习批次已变化，请返回后重新进入。"));return;}draft=saved;if(!draft.compatible(scope(),mode,prefs.reverseRecall()))load();else card();
         });}catch(Exception e){Async.MAIN.post(()->error(L.t("保存失败，请返回重试；已保存评分保留。")));}});
     }
     private void card(){
         if(!alive)return;speech.stop();String id=draft.session.current();if(id==null){complete();return;}
-        busy=true;Async.IO.execute(()->{try{Word word=store.byId(id);Async.MAIN.post(()->{
+        busy=true;Async.IO.execute(()->{try{Word word=store.byId(id);long delay=store.rememberedDelay(id,System.currentTimeMillis());Async.MAIN.post(()->{
             if(!alive)return;busy=false;if(word==null){ReviewDraft next=draft.copy();next.session.position++;change(next,null,-1);return;}
-            current=word;show();if(!id.equals(shown)&&host.visible()){shown=id;Async.IO.execute(()->store.seen(word));}
+            current=word;rememberedDelay=delay;show();if(!id.equals(shown)&&host.visible()){shown=id;Async.IO.execute(()->store.seen(word));}
         });}catch(Exception e){Async.MAIN.post(()->error(L.t("词条读取失败，请返回重试。")));}});
     }
     private void show(){
@@ -76,12 +78,26 @@ final class ReviewFlow {
         body.addView(Ui.heading(context,prefs.reverseRecall()&&!revealed?Ui.meaning(w,prefs):w.word,prefs.reverseRecall()&&!revealed?size(host.overlay()?24:32,2):size(host.overlay()?24:32,0),Ui.INK));Ui.gap(body,12);
         if(!prefs.reverseRecall()||revealed)body.addView(Ui.prose(context,Ui.reading(w)+"  "+w.pitch+" · "+L.grammar(Grammar.describe(w.pos)),size(14,1),Ui.GREEN));
         Ui.gap(body,18);
-        if(revealed){body.addView(Ui.prose(context,Ui.meaning(w,prefs),size(host.overlay()?17:20,2),Ui.INK));
-            if(!w.example.isEmpty()){Ui.gap(body,18);body.addView(Ui.prose(context,w.example,size(16,2),Ui.INK));Ui.gap(body,6);body.addView(Ui.prose(context,w.exampleMeaning,size(14,1),Ui.MUTED));}
+        if(revealed){
+            if(!mode.equals("WEAK")&&!mode.equals("PRACTICE")){
+                String hint=rememberedDelay==0?L.t("新学"):draft.session.attempts.containsKey(w.id)?L.t("本轮再练"):L.t("到期复习");
+                String when=rememberedDelay==600000L?L.t("约 10 分钟后"):rememberedDelay<=ReviewPlan.DAY?L.t("约 1 天后复习"):context.getString(R.string.recall_days,rememberedDelay/ReviewPlan.DAY);
+                body.addView(Ui.prose(context,hint+" · "+L.t("答对后")+when,12,Ui.GREEN));
+                Ui.gap(body,8);
+            }
+            body.addView(Ui.prose(context,Ui.meaning(w,prefs),size(host.overlay()?17:20,2),Ui.INK));
+            if(!w.example.isEmpty()){Ui.gap(body,16);
+                LinearLayout example=Ui.column(context);
+                example.setBackground(Ui.shape(Ui.BG,12,context));Ui.pad(example,12);
+                example.addView(Ui.prose(context,w.example,size(16,2),Ui.INK));
+                Ui.gap(example,6);example.addView(Ui.prose(context,w.exampleMeaning,size(14,1),Ui.MUTED));
+                body.addView(example);}
         }else body.addView(Ui.prose(context,prefs.reverseRecall()?L.t("先想出日语单词和读音，再揭晓答案。"):L.t("先回忆中文含义，再揭晓并评价这次回忆。"),14,Ui.MUTED));
-        Ui.gap(body,18);if(!prefs.reverseRecall()||revealed)body.addView(Ui.button(context,L.t("朗读"),false,v->read(true)));
-        Ui.gap(body,10);voice=Ui.prose(context,speech.status(),11,Ui.MUTED);body.addView(voice);
-        Ui.gap(body,12);body.addView(Ui.button(context,L.t("暂时跳过"),false,v->{if(busy)return;ReviewDraft next=draft.copy();next.session.position++;next.revealed=false;change(next,null,-1);}));
+        Ui.gap(body,16);LinearLayout actions=Ui.actionRow(context);
+        if(!prefs.reverseRecall()||revealed)Ui.weighted(actions,Ui.button(context,L.t("朗读"),false,v->read(true)));
+        Ui.weighted(actions,Ui.button(context,L.t("暂时跳过"),false,v->{if(busy)return;ReviewDraft next=draft.copy();next.session.position++;next.revealed=false;change(next,null,-1);}));
+        body.addView(actions);Ui.gap(body,10);
+        voice=Ui.prose(context,speech.summary(),11,Ui.MUTED);body.addView(voice);
         Ui.gap(body,12);body.addView(Ui.prose(context,mode.equals("WEAK")||mode.equals("PRACTICE")?L.t("练习不改变正式复习时间。"):L.t("自评会调整正式复习时间；收球或退出不会替你评分。"),11,Ui.MUTED));
         LinearLayout bottom=Ui.column(context);bottom.setPadding(dp(12),dp(8),dp(12),dp(10));bottom.setBackgroundColor(Ui.SURFACE);
         if(!revealed)bottom.addView(Ui.button(context,L.t("揭晓答案"),true,v->{if(busy)return;ReviewDraft next=draft.copy();next.revealed=true;change(next,null,-1);}));

@@ -15,5 +15,15 @@ final class ReviewDraft {
     }
     String json(){try{return new JSONObject().put("token",token).put("scope",scope).put("mode",mode).put("day",day).put("reverse",reverse).put("revision",revision).put("remembered",remembered).put("missed",missed).put("revealed",revealed).put("position",session.position).put("ids",new JSONArray(session.queue)).put("attempts",new JSONObject(session.attempts)).toString();}catch(JSONException e){throw new IllegalStateException(e);}}
     ReviewDraft copy(){try{return parse(json());}catch(JSONException e){throw new IllegalStateException(e);}}
+    // Only trim pending cards. Submitted ratings and the original cursor stay intact.
+    boolean prune(java.util.function.Predicate<String> retain) {
+        String before=session.current();
+        boolean changed=session.queue.subList(session.position,session.queue.size()).removeIf(retain.negate());
+        if(changed){
+            if(!Objects.equals(before,session.current()))revealed=false;
+            revision++;
+        }
+        return changed;
+    }
     boolean compatible(String wantedScope,String wantedMode,boolean wantedReverse){return scope.equals(wantedScope)&&mode.equals(wantedMode)&&reverse==wantedReverse;}
 }

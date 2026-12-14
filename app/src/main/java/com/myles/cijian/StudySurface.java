@@ -2,7 +2,8 @@ package com.myles.cijian;
 
 /** 单个交互学习界面拥有音频和评分权。 / One interactive surface owns audio and rating actions. */
 final class StudySurface {
-    private static Runnable release;
+    private static volatile Runnable release;
+    static boolean active(){return release!=null;}
     private static final java.util.Set<Runnable> observers=new java.util.LinkedHashSet<>();
     static void observe(Runnable observer){observers.add(observer);}
     static void forget(Runnable observer){observers.remove(observer);}

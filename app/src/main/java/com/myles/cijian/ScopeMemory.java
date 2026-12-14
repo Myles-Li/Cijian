@@ -29,6 +29,20 @@ final class ScopeMemory {
         JSONObject e=read(p).optJSONObject(base);JSONObject positions=e==null?null:e.optJSONObject("positions");if(positions==null)return "";
         JSONObject value=positions.optJSONObject(scope+"|shuffle="+shuffle);if(value==null)value=positions.optJSONObject("legacy");return value==null?"":value.optString(field,"");
     }
+    // A burst of flips only needs its latest pending position. Keep DB writes ordered
+    // with marks, navigation, backups and restores on the same executor.
+    private static final java.util.Map<String,Object> pending=new java.util.HashMap<>();
+    static void record(Prefs prefs,String base,String scope,String id,ShuffleDeck deck){
+        boolean shuffled=deck!=null;
+        java.util.function.Supplier<String> state=shuffled?deck.checkpoint():()->"";
+        String key=scope+"|"+shuffled;
+        Object token=new Object();
+        synchronized(pending){pending.put(key,token);}
+        Async.IO.execute(()->{
+            synchronized(pending){if(!pending.remove(key,token))return;}
+            save(prefs,base,scope,shuffled,id,state.get());
+        });
+    }
     static synchronized void save(Prefs p,String base,String scope,boolean shuffle,String id,String queue){
         try{
             JSONObject all=read(p),e=all.optJSONObject(base);if(e==null)e=new JSONObject();JSONObject positions=e.optJSONObject("positions");if(positions==null)positions=new JSONObject();

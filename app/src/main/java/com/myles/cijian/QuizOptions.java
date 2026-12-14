@@ -13,7 +13,10 @@ final class QuizOptions {
         return false;
     }
     static List<Entry> make(Entry answer,List<Entry> candidates){
-        ArrayList<Entry> choices=new ArrayList<>();choices.add(answer);ArrayList<Entry> pool=new ArrayList<>(candidates);Random random=new Random(answer.id.hashCode());Collections.shuffle(pool,random);
+        return make(answer,candidates,0);
+    }
+    static List<Entry> make(Entry answer,List<Entry> candidates,long round){
+        ArrayList<Entry> choices=new ArrayList<>();choices.add(answer);ArrayList<Entry> pool=new ArrayList<>(candidates);Random random=new Random(round ^ answer.id.hashCode());Collections.shuffle(pool,random);
         for(Entry item:pool){if(item.id.equals(answer.id))continue;boolean valid=true;for(Entry old:choices)if(conflicts(old,item)){valid=false;break;}if(valid)choices.add(item);if(choices.size()==4)break;}
         if(choices.size()!=4)return Collections.emptyList();Collections.shuffle(choices,random);return choices;
     }

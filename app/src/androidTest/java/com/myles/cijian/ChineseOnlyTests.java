@@ -10,7 +10,7 @@ final class ChineseOnlyTests {
         String old=prefs.data.getString("language",null),oldStatus=prefs.data.getString("backup.last",null);JSONObject saved=BackupSettings.export(prefs.data);
         try{
             prefs.data.edit().putString("language","EN").putString("level","ALL").putString("frequency","ALL").putString("groupMode","OFF").putString("studyMode","all").putBoolean("hideFamiliar",false).commit();
-            if(StudySession.range(store,prefs).size()!=10641)throw new AssertionError("Legacy English preference must not filter Chinese words");
+            if(StudySession.range(store,prefs).size()!=10654)throw new AssertionError("Legacy English preference must not filter Chinese words");
             Word word=store.words("N5","","all",false,false,1).get(0);
             if(!Ui.meaning(word,prefs).equals(word.meaning))throw new AssertionError("Chinese meanings remain selected with old English preferences");
             JSONObject legacy=new JSONObject().put("language","EN").put("currentId.en","old-word").put("queue.state.en","old-round").put("group.state.en","old-group");BackupSettings.validate(legacy);
