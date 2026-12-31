@@ -28,6 +28,24 @@ final class StudyGroup {
         for(int i=page*size;i<Math.min(plan.size(),(page+1)*size);i++)if(active.contains(plan.get(i)))out.add(plan.get(i));
         return out;
     }
+    private boolean containsAny(Set<String> ids){
+        int end=Math.min(plan.size(),(page+1)*size);
+        for(int i=page*size;i<end;i++)if(ids.contains(plan.get(i)))return true;
+        return false;
+    }
+    // Preserve page numbers and shuffle cursors. A page hidden by marks is still a real page.
+    void selectPage(boolean advance,Set<String> visible,java.util.function.Supplier<Set<String>> deckRange){
+        int original=page;
+        if(advance)next();
+        if(plan.isEmpty()||containsAny(visible))return;
+        Set<String> inRange=deckRange.get();
+        for(int remaining=count();remaining>0;remaining--){
+            if(containsAny(inRange))return;
+            next();
+        }
+        // The whole scope disappeared. Leave its cursor intact for a future deck.
+        page=original;
+    }
     void next(){page=(page+1)%count();}
     String save(){return scope+"\n"+page+"\n"+String.join("\n",plan);}
 }

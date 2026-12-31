@@ -1,58 +1,97 @@
 {
-  "baseline": "1.11.0",
-  "build": 18,
+  "baseline": "2.0.0",
+  "build": 19,
   "nextVersion": "待定",
-  "updated": "2026-12-14",
+  "updated": "2026-12-31",
   "nodes": [
     {
       "id": "app",
       "parent": null,
-      "title": "词间 1.11.0 · 实际代码结构",
-      "description": "离线日语学习，支持三语界面。可选从 egg rolls 更新词库。1.10.1 及以上官方版本可覆盖安装，旧安装标识需用 JSON 迁移。",
+      "title": "词间 · 安卓 2.0.0",
+      "description": "构建 19。日语词条配中文释义，界面可选中、英、日三语。文字学习可离线，可选联网更新 egg rolls 词库。",
       "route": "",
-      "rules": [],
+      "rules": [
+        "底部依次是学习、词库、复习、设置。当前页用底色和加粗文字标明，短屏保留文字，省去上方图标。",
+        "桌面图标随系统裁切，首页和载入画面使用配套的品牌标识。应用安装标识仍为 com.myles.cijian。",
+        "从官方 1.10.1 及以上版本升级，仍使用同一应用标识。1.10.0 及更早旧安装标识需通过 JSON 迁移。",
+        "作者本人在真机上的试用次数有限。结构图说明功能与规则，实际测试范围见验证记录。"
+      ],
       "related": [],
       "sources": [
         {
           "file": "app/src/main/java/com/myles/cijian/MainActivity.java",
           "line": 18,
-          "anchor": "MainActivity"
+          "anchor": "class MainActivity"
+        },
+        {
+          "file": "app/src/main/java/com/myles/cijian/MainActivity.java",
+          "line": 92,
+          "anchor": "private void render()"
+        },
+        {
+          "file": "app/src/main/java/com/myles/cijian/Journal.java",
+          "line": 67,
+          "anchor": "static TextView destination("
+        },
+        {
+          "file": "app/src/main/res/drawable/ic_launcher.xml",
+          "line": 1,
+          "anchor": "<vector"
         }
       ],
       "keys": [],
       "status": "existing",
-      "path": "词间 1.11.0 · 实际代码结构"
+      "path": "词间 · 安卓 2.0.0"
     },
     {
       "id": "home",
       "parent": "app",
       "title": "学习首页",
-      "description": "先选节奏，查看范围和进度，再选App内或悬浮学习；学习工具收在共同边框与缩进内。普通字360dp首屏可见学习工具，大字或短屏仍可滚动。",
+      "description": "先看顶部范围，选「浏览一遍」或「认真记忆」，再看进度或任务。全库统计下方可以开启悬浮学习，也可以直接在 App 内开始。",
       "route": "底部「学习」",
-      "rules": [],
-      "related": [],
+      "rules": [
+        "点顶部等级和词频进入「学习内容」。采用自选范围时显示自选提示，收藏或熟悉筛选单列说明。",
+        "当空间不足时，范围入口换行，统计保留数字和标题。"
+      ],
+      "related": [
+        "home.progress",
+        "review.task",
+        "home.tools",
+        "settings.content"
+      ],
       "sources": [
         {
           "file": "app/src/main/java/com/myles/cijian/MainActivity.java",
-          "line": 126,
+          "line": 151,
           "anchor": "private void home()"
+        },
+        {
+          "file": "app/src/main/java/com/myles/cijian/Journal.java",
+          "line": 45,
+          "anchor": "static void brand("
+        },
+        {
+          "file": "app/src/main/java/com/myles/cijian/MainActivity.java",
+          "line": 146,
+          "anchor": "private String scopeLabel()"
         }
       ],
       "keys": [],
       "status": "existing",
-      "path": "词间 1.11.0 · 实际代码结构 / 学习首页"
+      "path": "词间 · 安卓 2.0.0 / 学习首页"
     },
     {
       "id": "home.styles",
       "parent": "home",
       "title": "浏览一遍 / 认真记忆",
       "description": "选择浏览一遍或认真记忆，再选择 App 内或悬浮窗。界面切换共用记录和当前学习位置。",
-      "route": "",
+      "route": "学习 → 顶部分段选择",
       "rules": [
         "默认：浏览一遍。",
         "两种首页风格都能进入复习；切换风格不清空记录。",
         "同一范围／日期的数据快照在模式切换时即时显示，再后台刷新；换范围不复用错误数据。",
-        "首页查询期间日期、范围或目标键变化时会重新请求，保持后续刷新；学习记录仍由WordStore保存。"
+        "首页查询期间日期、范围或目标键变化时会重新请求，保持后续刷新；学习记录仍由WordStore保存。",
+        "浏览进度配湖上帆船，记忆任务配岸边鸟居。画面随浅色或深色变化，学习内容和记录不受插画影响。"
       ],
       "related": [
         "review.task",
@@ -63,26 +102,36 @@
         {
           "file": "app/src/main/java/com/myles/cijian/Prefs.java",
           "line": 6,
-          "anchor": "Prefs"
+          "anchor": "class Prefs"
         },
         {
           "file": "app/src/main/java/com/myles/cijian/MainActivity.java",
-          "line": 126,
+          "line": 151,
           "anchor": "private void home()"
+        },
+        {
+          "file": "app/src/main/java/com/myles/cijian/Journal.java",
+          "line": 90,
+          "anchor": "static void segment("
+        },
+        {
+          "file": "app/src/main/java/com/myles/cijian/Folio.java",
+          "line": 62,
+          "anchor": "private void scene("
         }
       ],
       "keys": [
         "learningStyle"
       ],
       "status": "existing",
-      "path": "词间 1.11.0 · 实际代码结构 / 学习首页 / 浏览一遍 / 认真记忆"
+      "path": "词间 · 安卓 2.0.0 / 学习首页 / 浏览一遍 / 认真记忆"
     },
     {
       "id": "home.stats",
       "parent": "home",
       "title": "全库今日遇见 / 手动熟悉 / 收藏",
       "description": "全库今日遇见按当天不同词去重。点统计可查看口径说明。",
-      "route": "",
+      "route": "学习 → 轻点统计数字",
       "rules": [
         "全库今日遇见与所选范围今日遇见不要求相等。"
       ],
@@ -92,29 +141,35 @@
       "sources": [
         {
           "file": "app/src/main/java/com/myles/cijian/MainActivity.java",
-          "line": 651,
+          "line": 1029,
           "anchor": "private void refreshHome"
         },
         {
           "file": "app/src/main/java/com/myles/cijian/WordStore.java",
-          "line": 127,
-          "anchor": "HomeProgress"
+          "line": 147,
+          "anchor": "synchronized HomeProgress homeProgress("
+        },
+        {
+          "file": "app/src/main/java/com/myles/cijian/Journal.java",
+          "line": 179,
+          "anchor": "static void stat("
         }
       ],
       "keys": [],
       "status": "existing",
-      "path": "词间 1.11.0 · 实际代码结构 / 学习首页 / 全库今日遇见 / 手动熟悉 / 收藏"
+      "path": "词间 · 安卓 2.0.0 / 学习首页 / 全库今日遇见 / 手动熟悉 / 收藏"
     },
     {
       "id": "home.progress",
       "parent": "home",
       "title": "浏览进度、今日初见和预计天数",
       "description": "统计所选等级／词频、来源或自选范围；分组和跳过熟悉词不会缩小这个目标范围。",
-      "route": "首页「浏览进度」",
+      "route": "学习 → 浏览一遍 → 点浏览进度卡调整目标",
       "rules": [
         "默认显示；默认每天初见 20 词，可设 1 至本机词库总数。",
         "预计学习日 = 尚未接触词数 ÷ 每日目标，向上取整；不是掌握保证。",
-        "隐藏后，首页「显示学习进度」或设置→学习内容可恢复。"
+        "隐藏后，首页「显示学习进度」或设置→学习内容可恢复。",
+        "进度条表示当前范围累计接触比例。卡片下方分列本范围今日遇见与今日初见目标，另列预计剩余学习日。"
       ],
       "related": [
         "settings.goal",
@@ -125,12 +180,17 @@
         {
           "file": "app/src/main/java/com/myles/cijian/FirstPass.java",
           "line": 4,
-          "anchor": "FirstPass"
+          "anchor": "class FirstPass"
         },
         {
           "file": "app/src/main/java/com/myles/cijian/MainActivity.java",
-          "line": 662,
+          "line": 1058,
           "anchor": "firstPassCard(){"
+        },
+        {
+          "file": "app/src/main/java/com/myles/cijian/Folio.java",
+          "line": 130,
+          "anchor": "private void boat("
         }
       ],
       "keys": [
@@ -138,15 +198,17 @@
         "showFirstPass"
       ],
       "status": "existing",
-      "path": "词间 1.11.0 · 实际代码结构 / 学习首页 / 浏览进度、今日初见和预计天数"
+      "path": "词间 · 安卓 2.0.0 / 学习首页 / 浏览进度、今日初见和预计天数"
     },
     {
       "id": "home.overlay",
       "parent": "home",
       "title": "开启 / 关闭悬浮学习",
       "description": "按首页选定的节奏开启悬浮学习；运行状态由同进程事件更新，不再只依赖固定延迟。",
-      "route": "",
-      "rules": [],
+      "route": "学习 → 开启悬浮学习／关闭悬浮学习",
+      "rules": [
+        "运行时按钮改为关闭。需要在 App 内开始时，使用下方对应的学习入口。"
+      ],
       "related": [
         "float",
         "settings.boot",
@@ -155,42 +217,61 @@
       "sources": [
         {
           "file": "app/src/main/java/com/myles/cijian/MainActivity.java",
-          "line": 148,
+          "line": 216,
           "anchor": "private void beginOverlay"
+        },
+        {
+          "file": "app/src/main/java/com/myles/cijian/MainActivity.java",
+          "line": 137,
+          "anchor": "private void overlayButton()"
+        },
+        {
+          "file": "app/src/main/java/com/myles/cijian/Journal.java",
+          "line": 160,
+          "anchor": "static void action("
         }
       ],
       "keys": [],
       "status": "existing",
-      "path": "词间 1.11.0 · 实际代码结构 / 学习首页 / 开启 / 关闭悬浮学习"
+      "path": "词间 · 安卓 2.0.0 / 学习首页 / 开启 / 关闭悬浮学习"
     },
     {
       "id": "home.preview",
       "parent": "home",
       "title": "悬浮窗外观预览",
-      "description": "预览是静态示意，点击进入悬浮窗外观设置。它不是 App 内连续学习卡片，也不计入学习记录。",
+      "description": "预览与实际浏览小窗共用词头、读音、释义和图标样式。点标题或示意卡可调整悬浮窗外观。",
       "route": "学习 → 学习工具 → 悬浮窗外观",
-      "rules": [],
+      "rules": [
+        "预览取当前学习范围中的样本，按可用宽度缩放布局。预览里的播放、标记和锁定图标只作示意，不切词、不评分、不计遇见。"
+      ],
       "related": [
         "plan.dual",
-        "settings.window"
+        "settings.window",
+        "float.compact",
+        "data.evidence"
       ],
       "sources": [
         {
           "file": "app/src/main/java/com/myles/cijian/MainActivity.java",
-          "line": 138,
+          "line": 203,
           "anchor": "private void overlayPreview()"
+        },
+        {
+          "file": "app/src/main/java/com/myles/cijian/FloatingStyle.java",
+          "line": 138,
+          "anchor": "static Preview preview("
         }
       ],
       "keys": [],
       "status": "existing",
-      "path": "词间 1.11.0 · 实际代码结构 / 学习首页 / 悬浮窗外观预览"
+      "path": "词间 · 安卓 2.0.0 / 学习首页 / 悬浮窗外观预览"
     },
     {
       "id": "home.shortcuts",
       "parent": "home",
       "title": "范围、换组、复习、发音和五十音快捷入口",
-      "description": "首页可直接进入 App 连续浏览、App 认真记忆或对应悬浮窗。固定词数组仍可手动换下一组。",
-      "route": "",
+      "description": "点页首范围可直达学习内容。展开学习工具还可调整范围与分组、进入复习、预览悬浮窗、检测发音或打开五十音图。固定词数组可手动换组。",
+      "route": "学习 → 学习工具",
       "rules": [],
       "related": [
         "settings.content",
@@ -201,64 +282,131 @@
       "sources": [
         {
           "file": "app/src/main/java/com/myles/cijian/MainActivity.java",
-          "line": 126,
+          "line": 151,
           "anchor": "private void home()"
         }
       ],
       "keys": [],
       "status": "existing",
-      "path": "词间 1.11.0 · 实际代码结构 / 学习首页 / 范围、换组、复习、发音和五十音快捷入口"
+      "path": "词间 · 安卓 2.0.0 / 学习首页 / 范围、换组、复习、发音和五十音快捷入口"
     },
     {
       "id": "library",
       "parent": "app",
       "title": "词库与单词详情",
-      "description": "查询内置词库、查看单个词、收藏和手动熟悉。",
+      "description": "从搜索框或筛选项缩小范围，点词条打开单词详情。列表区分日语词头、等级与词频、读音和词性、中文释义。",
       "route": "底部「词库」",
-      "rules": [],
-      "related": [],
+      "rules": [
+        "等级标签有颜色和文字，已收藏的词带星标。窄屏或较大字号下，标签会排到词头上方。",
+        "列表释义最多显示两行。打开单词详情看全文和可用例句。"
+      ],
+      "related": [
+        "library.filters",
+        "library.detail",
+        "settings.appfont"
+      ],
       "sources": [
         {
           "file": "app/src/main/java/com/myles/cijian/MainActivity.java",
-          "line": 173,
+          "line": 249,
           "anchor": "private void library()"
+        },
+        {
+          "file": "app/src/main/java/com/myles/cijian/Journal.java",
+          "line": 137,
+          "anchor": "static TextView badge("
+        },
+        {
+          "file": "app/src/main/java/com/myles/cijian/MainActivity.java",
+          "line": 316,
+          "anchor": "private void loadLibrary(LinearLayout results,TextView hint,int offset)"
         }
       ],
       "keys": [],
       "status": "existing",
-      "path": "词间 1.11.0 · 实际代码结构 / 词库与单词详情"
+      "path": "词间 · 安卓 2.0.0 / 词库与单词详情"
+    },
+    {
+      "id": "library.archive",
+      "parent": "library",
+      "title": "旧版词条",
+      "description": "查找上游移出的词及原有标记。词条按 ID 区分，同名词不合并记录。",
+      "route": "词库 → 旧版词条",
+      "rules": [
+        "当前词库和旧版词条各自保留关键词、等级、词频和收藏筛选。旧版词条优先显示收藏和熟悉词。",
+        "已移出的词不进入当前统计、学习或复习。以后同一 ID 被重新收录，原记录重新关联。"
+      ],
+      "related": [
+        "library.filters",
+        "settings.deck",
+        "backup.content"
+      ],
+      "sources": [
+        {
+          "file": "app/src/main/java/com/myles/cijian/RetiredWords.java",
+          "line": 12,
+          "anchor": "final class RetiredWords"
+        },
+        {
+          "file": "app/src/main/java/com/myles/cijian/WordStore.java",
+          "line": 71,
+          "anchor": "List<Word> archiveWords("
+        },
+        {
+          "file": "app/src/main/java/com/myles/cijian/MainActivity.java",
+          "line": 241,
+          "anchor": "private void switchLibrary("
+        }
+      ],
+      "keys": [],
+      "status": "existing",
+      "path": "词间 · 安卓 2.0.0 / 词库与单词详情 / 旧版词条"
     },
     {
       "id": "library.search",
       "parent": "library",
       "title": "日语 / 假名 / 罗马字 / 中文搜索",
       "description": "按日语、假名、罗马字或中文查词，每页 100 条。词头已去掉夹在汉字中的注音，读音独立显示。",
-      "route": "",
-      "rules": [],
+      "route": "词库 → 顶部搜索框",
+      "rules": [
+        "有多页时，列表上方和下方都提供可用的翻页操作。输入关键词后稍等片刻更新结果。"
+      ],
       "related": [],
       "sources": [
         {
           "file": "app/src/main/java/com/myles/cijian/TextSearch.java",
           "line": 7,
-          "anchor": "TextSearch"
+          "anchor": "class TextSearch"
         },
         {
           "file": "app/src/main/java/com/myles/cijian/MainActivity.java",
-          "line": 219,
-          "anchor": "private void loadLibrary"
+          "line": 319,
+          "anchor": "private void loadLibrary(LinearLayout results,TextView hint,int offset,int restoreY)"
+        },
+        {
+          "file": "app/src/main/java/com/myles/cijian/Journal.java",
+          "line": 110,
+          "anchor": "static void field("
+        },
+        {
+          "file": "app/src/main/java/com/myles/cijian/MainActivity.java",
+          "line": 363,
+          "anchor": "private void libraryControls("
         }
       ],
       "keys": [],
       "status": "existing",
-      "path": "词间 1.11.0 · 实际代码结构 / 词库与单词详情 / 日语 / 假名 / 罗马字 / 中文搜索"
+      "path": "词间 · 安卓 2.0.0 / 词库与单词详情 / 日语 / 假名 / 罗马字 / 中文搜索"
     },
     {
       "id": "library.filters",
       "parent": "library",
       "title": "词库自己的等级、词频和来源筛选",
       "description": "词库页筛选全部／收藏／已熟悉，独立于学习设置中的学习范围。筛选词库不等于切换每日任务范围。",
-      "route": "",
-      "rules": [],
+      "route": "词库 → 等级、词频或全部／收藏／已熟悉",
+      "rules": [
+        "等级和词频下拉框在窄屏或大字号下改为上下排列。筛选来源使用分段按钮。"
+      ],
       "related": [
         "settings.level",
         "settings.source"
@@ -266,96 +414,133 @@
       "sources": [
         {
           "file": "app/src/main/java/com/myles/cijian/MainActivity.java",
-          "line": 173,
+          "line": 249,
           "anchor": "private void library()"
+        },
+        {
+          "file": "app/src/main/java/com/myles/cijian/Journal.java",
+          "line": 24,
+          "anchor": "static boolean narrow("
+        },
+        {
+          "file": "app/src/main/java/com/myles/cijian/ChoiceSpinner.java",
+          "line": 33,
+          "anchor": "public boolean performClick()"
         }
       ],
       "keys": [],
       "status": "existing",
-      "path": "词间 1.11.0 · 实际代码结构 / 词库与单词详情 / 词库自己的等级、词频和来源筛选"
+      "path": "词间 · 安卓 2.0.0 / 词库与单词详情 / 词库自己的等级、词频和来源筛选"
     },
     {
       "id": "library.detail",
       "parent": "library",
       "title": "单词详情",
-      "description": "显示词头、读音或词源、原音型、词性解释、词频、释义、第一条例句和译文、原备注。可独立朗读词与例句。",
-      "route": "",
+      "description": "显示词头、读音或词源、音型、词性、词频、释义和可用例句。区分汉字写法、其他写法、读音、简称和词库备注。隐藏答案时学习卡同步隐藏提示。",
+      "route": "词库 → 点任一结果",
       "rules": [
         "此处是单词查询弹窗；连续上一词／下一词请用首页「App 内连续浏览」。",
-        "这条 wordDialog 查看路径没有调用 seen()；不能把词库查词等同正式学习。"
+        "这条 wordDialog 查看路径没有调用 seen()；不能把词库查词等同正式学习。",
+        "点词头下方的读音和音型行查看音调。例句在单独的浅底区显示，可单独朗读。"
       ],
       "related": [
         "help.pitch",
         "help.grammar",
         "data.evidence",
-        "plan.dual"
+        "plan.dual",
+        "library.marks"
       ],
       "sources": [
         {
           "file": "app/src/main/java/com/myles/cijian/MainActivity.java",
-          "line": 250,
+          "line": 383,
           "anchor": "private void wordDialog"
+        },
+        {
+          "file": "app/src/main/java/com/myles/cijian/WordNote.java",
+          "line": 12,
+          "anchor": "final class WordNote"
         }
       ],
       "keys": [],
       "status": "existing",
-      "path": "词间 1.11.0 · 实际代码结构 / 词库与单词详情 / 单词详情"
+      "path": "词间 · 安卓 2.0.0 / 词库与单词详情 / 单词详情"
     },
     {
       "id": "library.marks",
       "parent": "library",
       "title": "收藏 / 熟悉 / 移回学习列表 / 撤销",
-      "description": "详情中的收藏、熟悉会写入共享记录并刷新正在运行的悬浮服务；最近一次标记有 8 秒撤销入口。",
-      "route": "",
-      "rules": [],
+      "description": "在词库详情标记或撤销收藏、熟悉时，词库和悬浮学习共用这条记录。最后一次标记后 8 秒内可撤销。",
+      "route": "词库 → 单词详情 → 收藏或标为熟悉",
+      "rules": [
+        "点完成、系统返回或点弹窗外关闭，保存后都会刷新原列表，尽量保留页码和滚动位置。当前页已没有结果时，回到仍有结果的上一页。",
+        "正在悬浮复习时只复核剩余题目。编辑标记不会把未展示的浏览词记成今日遇见。"
+      ],
       "related": [
         "float.marks",
-        "data.marks"
+        "data.marks",
+        "data.markhistory",
+        "review.overlay"
       ],
       "sources": [
         {
           "file": "app/src/main/java/com/myles/cijian/MainActivity.java",
-          "line": 250,
+          "line": 383,
           "anchor": "private void wordDialog"
+        },
+        {
+          "file": "app/src/main/java/com/myles/cijian/MainActivity.java",
+          "line": 407,
+          "anchor": "detail.setOnDismissListener("
+        },
+        {
+          "file": "app/src/main/java/com/myles/cijian/MainActivity.java",
+          "line": 410,
+          "anchor": "private void refreshService()"
         }
       ],
       "keys": [],
       "status": "existing",
-      "path": "词间 1.11.0 · 实际代码结构 / 词库与单词详情 / 收藏 / 熟悉 / 移回学习列表 / 撤销"
+      "path": "词间 · 安卓 2.0.0 / 词库与单词详情 / 收藏 / 熟悉 / 移回学习列表 / 撤销"
     },
     {
       "id": "review",
       "parent": "app",
       "title": "App 内回忆与复习",
       "description": "今日任务为主要入口；其他练习、学习记录和复习选项按需展开，正式流程仍共用草稿。",
-      "route": "底部「复习」；认真记忆首页→开始今日任务",
+      "route": "底部「复习」或学习 → 认真记忆 → App 内认真记忆",
       "rules": [],
-      "related": [],
+      "related": [
+        "review.sections",
+        "review.card",
+        "review.guide"
+      ],
       "sources": [
         {
           "file": "app/src/main/java/com/myles/cijian/ReviewActivity.java",
           "line": 10,
-          "anchor": "ReviewActivity"
+          "anchor": "class ReviewActivity"
         },
         {
           "file": "app/src/main/java/com/myles/cijian/MainActivity.java",
-          "line": 702,
+          "line": 1147,
           "anchor": "private void reviewPage()"
         }
       ],
       "keys": [],
       "status": "existing",
-      "path": "词间 1.11.0 · 实际代码结构 / App 内回忆与复习"
+      "path": "词间 · 安卓 2.0.0 / App 内回忆与复习"
     },
     {
       "id": "review.task",
       "parent": "review",
       "title": "每日记忆任务",
       "description": "到期正式复习优先，再补当天剩余正式新学额度；每批预设或自定义1～50，默认20。浏览过不会自动进入到期列表。",
-      "route": "",
+      "route": "复习 → 开始今日任务，或学习 → 认真记忆 → 选择学习界面",
       "rules": [
         "默认每日正式新学 10 词，可设 1～200；与浏览初见目标分开。",
-        "正式新学由第一次正式评分确定，不是第一次看见。"
+        "正式新学由第一次正式评分确定，不是第一次看见。",
+        "任务卡以待复习数为主，显示今日正式新学、已复习与下次安排。首页认真记忆和复习页共用这一展示。"
       ],
       "related": [
         "review.scope",
@@ -367,19 +552,29 @@
         {
           "file": "app/src/main/java/com/myles/cijian/StudyTasks.java",
           "line": 5,
-          "anchor": "StudyTasks"
+          "anchor": "class StudyTasks"
         },
         {
           "file": "app/src/main/java/com/myles/cijian/ReviewFlow.java",
-          "line": 53,
+          "line": 124,
           "anchor": "private void load()"
+        },
+        {
+          "file": "app/src/main/java/com/myles/cijian/MainActivity.java",
+          "line": 1125,
+          "anchor": "taskCard(boolean full)"
+        },
+        {
+          "file": "app/src/main/java/com/myles/cijian/Folio.java",
+          "line": 136,
+          "anchor": "private void shrine("
         }
       ],
       "keys": [
         "focusNewTarget"
       ],
       "status": "existing",
-      "path": "词间 1.11.0 · 实际代码结构 / App 内回忆与复习 / 每日记忆任务"
+      "path": "词间 · 安卓 2.0.0 / App 内回忆与复习 / 每日记忆任务"
     },
     {
       "id": "review.scope",
@@ -400,8 +595,8 @@
       "sources": [
         {
           "file": "app/src/main/java/com/myles/cijian/StudySession.java",
-          "line": 40,
-          "anchor": "static List<Word> range"
+          "line": 89,
+          "anchor": "static List<Word> range(WordStore store,Selection selected)"
         },
         {
           "file": "app/src/main/java/com/myles/cijian/ReviewFlow.java",
@@ -411,7 +606,7 @@
       ],
       "keys": [],
       "status": "existing",
-      "path": "词间 1.11.0 · 实际代码结构 / App 内回忆与复习 / 正式任务使用的范围"
+      "path": "词间 · 安卓 2.0.0 / App 内回忆与复习 / 正式任务使用的范围"
     },
     {
       "id": "review.light",
@@ -424,18 +619,18 @@
       "sources": [
         {
           "file": "app/src/main/java/com/myles/cijian/MainActivity.java",
-          "line": 690,
+          "line": 1125,
           "anchor": "taskCard(boolean full)"
         },
         {
           "file": "app/src/main/java/com/myles/cijian/ReviewFlow.java",
-          "line": 53,
+          "line": 124,
           "anchor": "private void load()"
         }
       ],
       "keys": [],
       "status": "existing",
-      "path": "词间 1.11.0 · 实际代码结构 / App 内回忆与复习 / 先复习 10 个"
+      "path": "词间 · 安卓 2.0.0 / App 内回忆与复习 / 先复习 10 个"
     },
     {
       "id": "review.due",
@@ -448,18 +643,18 @@
       "sources": [
         {
           "file": "app/src/main/java/com/myles/cijian/MainActivity.java",
-          "line": 690,
+          "line": 1125,
           "anchor": "taskCard(boolean full)"
         },
         {
           "file": "app/src/main/java/com/myles/cijian/StudyTasks.java",
           "line": 5,
-          "anchor": "StudyTasks"
+          "anchor": "class StudyTasks"
         }
       ],
       "keys": [],
       "status": "existing",
-      "path": "词间 1.11.0 · 实际代码结构 / App 内回忆与复习 / 只复习到期词"
+      "path": "词间 · 安卓 2.0.0 / App 内回忆与复习 / 只复习到期词"
     },
     {
       "id": "review.practice",
@@ -474,18 +669,18 @@
       "sources": [
         {
           "file": "app/src/main/java/com/myles/cijian/WordStore.java",
-          "line": 227,
+          "line": 245,
           "anchor": "practice("
         },
         {
           "file": "app/src/main/java/com/myles/cijian/WordStore.java",
-          "line": 207,
+          "line": 225,
           "anchor": "synchronized ReviewDraft saveDraft"
         }
       ],
       "keys": [],
       "status": "existing",
-      "path": "词间 1.11.0 · 实际代码结构 / App 内回忆与复习 / 自由练习"
+      "path": "词间 · 安卓 2.0.0 / App 内回忆与复习 / 自由练习"
     },
     {
       "id": "review.weak",
@@ -502,17 +697,17 @@
         {
           "file": "app/src/main/java/com/myles/cijian/WeakWords.java",
           "line": 6,
-          "anchor": "WeakWords"
+          "anchor": "class WeakWords"
         },
         {
           "file": "app/src/main/java/com/myles/cijian/MainActivity.java",
-          "line": 698,
+          "line": 1143,
           "anchor": "private void weakCard"
         }
       ],
       "keys": [],
       "status": "existing",
-      "path": "词间 1.11.0 · 实际代码结构 / App 内回忆与复习 / 易忘词练习"
+      "path": "词间 · 安卓 2.0.0 / App 内回忆与复习 / 易忘词练习"
     },
     {
       "id": "review.direction",
@@ -536,28 +731,45 @@
         "reverseRecall"
       ],
       "status": "existing",
-      "path": "词间 1.11.0 · 实际代码结构 / App 内回忆与复习 / 看日语想中文 / 看中文想日语"
+      "path": "词间 · 安卓 2.0.0 / App 内回忆与复习 / 看日语想中文 / 看中文想日语"
     },
     {
       "id": "review.card",
       "parent": "review",
       "title": "回忆 → 揭晓 → 评分 / 朗读 / 跳过",
-      "description": "App 与悬浮共用 ReviewFlow：先回忆、揭晓、评分。操作区固定，中间释义、例句可滚动。",
+      "description": "App 与悬浮窗共用 ReviewFlow。先按当前方向回忆，揭晓后再评价。底部固定揭晓或三档评分，中间内容可以滚动。",
       "route": "",
-      "rules": [],
+      "rules": [
+        "App 内显示本轮题号、方向与进度条。悬浮窗保留题号和方向，用紧凑布局显示同一张题卡。",
+        "揭晓后显示释义与可用例句。正式回忆还显示选择「记得」后的预计复习时间，自由和易忘练习不显示这一排程提示。",
+        "点带信息图标的标题查看规则。看中文想日语时，揭晓前不提供日语朗读按钮。"
+      ],
       "related": [
-        "review.ratings"
+        "review.ratings",
+        "review.direction",
+        "review.guide",
+        "review.overlay"
       ],
       "sources": [
         {
           "file": "app/src/main/java/com/myles/cijian/ReviewFlow.java",
-          "line": 75,
+          "line": 149,
           "anchor": "private void show("
+        },
+        {
+          "file": "app/src/main/java/com/myles/cijian/StudyLayout.java",
+          "line": 105,
+          "anchor": "static void position("
+        },
+        {
+          "file": "app/src/main/java/com/myles/cijian/ReviewFlow.java",
+          "line": 87,
+          "anchor": "private void frame("
         }
       ],
       "keys": [],
       "status": "existing",
-      "path": "词间 1.11.0 · 实际代码结构 / App 内回忆与复习 / 回忆 → 揭晓 → 评分 / 朗读 / 跳过"
+      "path": "词间 · 安卓 2.0.0 / App 内回忆与复习 / 回忆 → 揭晓 → 评分 / 朗读 / 跳过"
     },
     {
       "id": "review.ratings",
@@ -576,22 +788,22 @@
         {
           "file": "app/src/main/java/com/myles/cijian/ReviewPlan.java",
           "line": 4,
-          "anchor": "ReviewPlan"
+          "anchor": "class ReviewPlan"
         },
         {
           "file": "app/src/main/java/com/myles/cijian/ReviewSession.java",
           "line": 5,
-          "anchor": "ReviewSession"
+          "anchor": "class ReviewSession"
         },
         {
           "file": "app/src/main/java/com/myles/cijian/WordStore.java",
-          "line": 246,
+          "line": 264,
           "anchor": "synchronized void rate("
         }
       ],
       "keys": [],
       "status": "existing",
-      "path": "词间 1.11.0 · 实际代码结构 / App 内回忆与复习 / 没想起 / 模糊 / 记得"
+      "path": "词间 · 安卓 2.0.0 / App 内回忆与复习 / 没想起 / 模糊 / 记得"
     },
     {
       "id": "review.resume",
@@ -602,7 +814,8 @@
       "rules": [
         "同日继续前复核范围、到期状态和新学额度。跨日重新安排。",
         "正式评分会在同一事务移除其他正式批次里的待答副本。保留当前批次中规则允许的重试。",
-        "普通备份不包含未完成批次。导入后重新安排，保留已提交的评分。"
+        "普通备份不包含未完成批次。导入后重新安排，保留已提交的评分。",
+        "调整每批词数影响下一批。每日新词目标影响剩余额度，悬浮复习会重新核对尚未评分的新词。"
       ],
       "related": [
         "data.drafts",
@@ -612,17 +825,27 @@
         {
           "file": "app/src/main/java/com/myles/cijian/ReviewDraft.java",
           "line": 7,
-          "anchor": "ReviewDraft"
+          "anchor": "class ReviewDraft"
         },
         {
           "file": "app/src/main/java/com/myles/cijian/ReviewFlow.java",
           "line": 9,
           "anchor": "class ReviewFlow"
+        },
+        {
+          "file": "app/src/main/java/com/myles/cijian/WordStore.java",
+          "line": 190,
+          "anchor": "synchronized ReviewDraft resumeDraft("
+        },
+        {
+          "file": "app/src/main/java/com/myles/cijian/WordStore.java",
+          "line": 225,
+          "anchor": "synchronized ReviewDraft saveDraft("
         }
       ],
       "keys": [],
       "status": "existing",
-      "path": "词间 1.11.0 · 实际代码结构 / App 内回忆与复习 / 退出、旋转、继续上轮、放弃重排"
+      "path": "词间 · 安卓 2.0.0 / App 内回忆与复习 / 退出、旋转、继续上轮、放弃重排"
     },
     {
       "id": "review.results",
@@ -635,13 +858,13 @@
       "sources": [
         {
           "file": "app/src/main/java/com/myles/cijian/ReviewFlow.java",
-          "line": 114,
+          "line": 228,
           "anchor": "private void complete()"
         }
       ],
       "keys": [],
       "status": "existing",
-      "path": "词间 1.11.0 · 实际代码结构 / App 内回忆与复习 / 本轮结果 / 下一轮 / 剩余任务"
+      "path": "词间 · 安卓 2.0.0 / App 内回忆与复习 / 本轮结果 / 下一轮 / 剩余任务"
     },
     {
       "id": "review.evidence",
@@ -657,64 +880,78 @@
         {
           "file": "app/src/main/java/com/myles/cijian/StudyTasks.java",
           "line": 5,
-          "anchor": "StudyTasks"
+          "anchor": "class StudyTasks"
         },
         {
           "file": "app/src/main/java/com/myles/cijian/MainActivity.java",
-          "line": 683,
+          "line": 1118,
           "anchor": "private void evidenceCard()"
         }
       ],
       "keys": [],
       "status": "existing",
-      "path": "词间 1.11.0 · 实际代码结构 / App 内回忆与复习 / 已接触 / 手动熟悉 / 间隔回忆较稳"
+      "path": "词间 · 安卓 2.0.0 / App 内回忆与复习 / 已接触 / 手动熟悉 / 间隔回忆较稳"
     },
     {
       "id": "review.week",
       "parent": "review",
-      "title": "七日回顾 · 1.9.5已移除",
-      "description": "按用户要求移除七日回顾入口；不删除原接触、正式评分、易忘证据和备份记录。",
+      "title": "七日回顾 · 已移除",
+      "description": "七日回顾入口已移除。原有接触、正式评分、易忘证据和备份记录保留。",
       "route": "",
-      "rules": [
-        "旧版本归档保持原样。"
-      ],
+      "rules": [],
       "related": [],
       "sources": [
         {
           "file": "app/src/main/java/com/myles/cijian/MainActivity.java",
-          "line": 702,
+          "line": 1147,
           "anchor": "private void reviewPage()"
         }
       ],
       "keys": [],
       "status": "boundary",
-      "path": "词间 1.11.0 · 实际代码结构 / App 内回忆与复习 / 七日回顾 · 1.9.5已移除"
+      "path": "词间 · 安卓 2.0.0 / App 内回忆与复习 / 七日回顾 · 已移除"
     },
     {
       "id": "float",
       "parent": "app",
       "title": "悬浮窗与悬浮球",
       "description": "跨应用连续浏览、语音与正式回忆。两种学习节奏均可在App内或悬浮窗使用，共用相应位置或正式草稿。",
-      "route": "首页开启悬浮学习",
-      "rules": [],
+      "route": "学习 → 选择节奏 → 开启悬浮学习",
+      "rules": [
+        "悬浮浏览独立显示顶部操作、词头和底部控制条。悬浮认真记忆在同一服务中显示回忆题卡和评分。",
+        "翻词、展开详情和收成小球时复用同一个系统窗口，替换内部内容。调低不透明度后能看到下方应用。点击词卡仍由词间响应，操作下方区域时可以拖开或收起词卡。"
+      ],
       "related": [
-        "plan.dual"
+        "plan.dual",
+        "float.compact",
+        "float.navigation",
+        "review.overlay"
       ],
       "sources": [
         {
           "file": "app/src/main/java/com/myles/cijian/FloatService.java",
           "line": 19,
-          "anchor": "FloatService"
+          "anchor": "class FloatService"
         },
         {
           "file": "app/src/main/java/com/myles/cijian/DragLayout.java",
           "line": 11,
-          "anchor": "DragLayout"
+          "anchor": "class DragLayout"
+        },
+        {
+          "file": "app/src/main/java/com/myles/cijian/FloatingStyle.java",
+          "line": 29,
+          "anchor": "static void frame("
+        },
+        {
+          "file": "app/src/main/java/com/myles/cijian/FloatService.java",
+          "line": 318,
+          "anchor": "private void rebuild()"
         }
       ],
       "keys": [],
       "status": "existing",
-      "path": "词间 1.11.0 · 实际代码结构 / 悬浮窗与悬浮球"
+      "path": "词间 · 安卓 2.0.0 / 悬浮窗与悬浮球"
     },
     {
       "id": "float.compact",
@@ -722,26 +959,51 @@
       "title": "简洁卡片",
       "description": "独占整行的词头，读音／词源、音型、词性、词频和有限行释义；点释义隐藏或揭晓。长词完整换行。",
       "route": "",
-      "rules": [],
-      "related": [],
+      "rules": [
+        "轻点读音行收成悬浮球并打开 App 中的音调说明。点释义可在隐藏和显示之间切换。",
+        "简洁模式只限制释义行数，详情显示完整释义。小窗总高度超过可用高度时，浏览内容改用滚动区域，顶部和末尾操作保留在外侧。"
+      ],
+      "related": [
+        "settings.lines",
+        "help.pitch",
+        "float.detail"
+      ],
       "sources": [
         {
           "file": "app/src/main/java/com/myles/cijian/FloatService.java",
-          "line": 276,
+          "line": 318,
           "anchor": "private void rebuild()"
+        },
+        {
+          "file": "app/src/main/java/com/myles/cijian/FloatingStyle.java",
+          "line": 67,
+          "anchor": "static TextView headword("
+        },
+        {
+          "file": "app/src/main/java/com/myles/cijian/FloatingStyle.java",
+          "line": 79,
+          "anchor": "static TextView meaning("
+        },
+        {
+          "file": "app/src/main/java/com/myles/cijian/FloatService.java",
+          "line": 484,
+          "anchor": "private void fitShortScreen("
         }
       ],
       "keys": [],
       "status": "existing",
-      "path": "词间 1.11.0 · 实际代码结构 / 悬浮窗与悬浮球 / 简洁卡片"
+      "path": "词间 · 安卓 2.0.0 / 悬浮窗与悬浮球 / 简洁卡片"
     },
     {
       "id": "float.navigation",
       "parent": "float",
       "title": "上一词 / 下一词 / 暂停 / 继续",
       "description": "按当前范围和顺序／随机队列切词；暂停自动轮换后仍能手动翻词。点继续按自动朗读设置读当前词。",
-      "route": "",
-      "rules": [],
+      "route": "悬浮浏览 → 底部操作条",
+      "rules": [
+        "从左到右依次是上一词、播放或暂停、朗读、收藏、熟悉、下一词。播放键用实心底色，星标和勾表示标记状态。",
+        "顶部有锁定、详情或简洁、收球和关闭。固定分组时点状态可换组，有可撤销操作时优先提供撤销。"
+      ],
       "related": [
         "speech.flip",
         "speech.auto",
@@ -750,18 +1012,33 @@
       "sources": [
         {
           "file": "app/src/main/java/com/myles/cijian/FloatService.java",
-          "line": 231,
-          "anchor": "private void advance("
+          "line": 270,
+          "anchor": "private void advance(int amount,boolean manual)"
         },
         {
           "file": "app/src/main/java/com/myles/cijian/FloatService.java",
-          "line": 246,
+          "line": 284,
           "anchor": "private void togglePause()"
+        },
+        {
+          "file": "app/src/main/java/com/myles/cijian/FloatingStyle.java",
+          "line": 90,
+          "anchor": "static LinearLayout toolbar("
+        },
+        {
+          "file": "app/src/main/java/com/myles/cijian/FloatingStyle.java",
+          "line": 102,
+          "anchor": "static TextView icon("
+        },
+        {
+          "file": "app/src/main/java/com/myles/cijian/FloatService.java",
+          "line": 518,
+          "anchor": "private void addAction("
         }
       ],
       "keys": [],
       "status": "existing",
-      "path": "词间 1.11.0 · 实际代码结构 / 悬浮窗与悬浮球 / 上一词 / 下一词 / 暂停 / 继续"
+      "path": "词间 · 安卓 2.0.0 / 悬浮窗与悬浮球 / 上一词 / 下一词 / 暂停 / 继续"
     },
     {
       "id": "float.marks",
@@ -780,29 +1057,30 @@
       "sources": [
         {
           "file": "app/src/main/java/com/myles/cijian/FloatService.java",
-          "line": 454,
+          "line": 545,
           "anchor": "private void markFamiliar()"
         },
         {
           "file": "app/src/main/java/com/myles/cijian/FloatService.java",
-          "line": 447,
+          "line": 538,
           "anchor": "private void undoMark()"
         }
       ],
       "keys": [],
       "status": "existing",
-      "path": "词间 1.11.0 · 实际代码结构 / 悬浮窗与悬浮球 / 收藏 / 熟悉并切词 / 取消 / 撤销"
+      "path": "词间 · 安卓 2.0.0 / 悬浮窗与悬浮球 / 收藏 / 熟悉并切词 / 取消 / 撤销"
     },
     {
       "id": "float.detail",
       "parent": "float",
       "title": "详情与返回 App",
       "description": "一行提供App内继续和返回主页；词性、词频、例句、译文及备注可滚动查看。位置锁定在顶部详情／简洁左侧，换组按当前分组提供。详情区高度可调；熟悉和关闭由固定操作区提供。",
-      "route": "",
+      "route": "悬浮浏览 → 详情",
       "rules": [
         "查看详情时暂停自动切词；锁屏听词规则单独判断。",
         "打开浏览详情并不等于启动正式回忆任务。",
-        "详情内容高度默认180dp，范围100～420dp；短屏自动缩短，保留单词与固定操作可达。"
+        "详情内容高度默认180dp，范围100～420dp；短屏自动缩短，保留单词与固定操作可达。",
+        "例句原文与译文分层显示。隐藏释义时，已有例句保留日语原文，中文译文等揭晓后再显示。"
       ],
       "related": [
         "review.card",
@@ -812,13 +1090,18 @@
       "sources": [
         {
           "file": "app/src/main/java/com/myles/cijian/FloatService.java",
-          "line": 356,
+          "line": 400,
           "anchor": "if(detail) {"
+        },
+        {
+          "file": "app/src/main/java/com/myles/cijian/FloatService.java",
+          "line": 502,
+          "anchor": "private TextView detailButton("
         }
       ],
       "keys": [],
       "status": "existing",
-      "path": "词间 1.11.0 · 实际代码结构 / 悬浮窗与悬浮球 / 详情与返回 App"
+      "path": "词间 · 安卓 2.0.0 / 悬浮窗与悬浮球 / 详情与返回 App"
     },
     {
       "id": "float.ball",
@@ -826,7 +1109,9 @@
       "title": "收成悬浮球 / 点球展开",
       "description": "默认收球停止自动学习；开启收球继续听且有可用语音时可继续轮换和朗读。",
       "route": "",
-      "rules": [],
+      "rules": [
+        "点带「词」字的主题色圆球重新展开。展开与收起的位置分别保存。"
+      ],
       "related": [
         "speech.ball",
         "runtime.rules"
@@ -834,21 +1119,28 @@
       "sources": [
         {
           "file": "app/src/main/java/com/myles/cijian/FloatService.java",
-          "line": 253,
+          "line": 291,
           "anchor": "private void collapse()"
+        },
+        {
+          "file": "app/src/main/java/com/myles/cijian/FloatingStyle.java",
+          "line": 23,
+          "anchor": "static GradientDrawable ball("
         }
       ],
       "keys": [],
       "status": "existing",
-      "path": "词间 1.11.0 · 实际代码结构 / 悬浮窗与悬浮球 / 收成悬浮球 / 点球展开"
+      "path": "词间 · 安卓 2.0.0 / 悬浮窗与悬浮球 / 收成悬浮球 / 点球展开"
     },
     {
       "id": "float.drag",
       "parent": "float",
       "title": "拖动 / 限定屏幕内 / 自动贴边 / 锁定",
-      "description": "详情中间的滚动区用于滚动；内容较高时从顶部拖动。锁定后滑动球不当作展开点击，按钮仍可用。",
+      "description": "未锁定时可从词头、释义或空白处拖动。详情区纵向起手滚动，横向起手移窗。锁定后仍可操作按钮和滚动内容。",
       "route": "",
-      "rules": [],
+      "rules": [
+        "已经开始的纵向滚动不会因方向变化切换为移窗。锁定时拖动悬浮球不会触发展开。"
+      ],
       "related": [
         "settings.lock",
         "settings.snap"
@@ -857,17 +1149,17 @@
         {
           "file": "app/src/main/java/com/myles/cijian/DragLayout.java",
           "line": 11,
-          "anchor": "DragLayout"
+          "anchor": "class DragLayout"
         },
         {
           "file": "app/src/main/java/com/myles/cijian/FloatService.java",
-          "line": 486,
+          "line": 581,
           "anchor": "private void clampCoordinates"
         }
       ],
       "keys": [],
       "status": "existing",
-      "path": "词间 1.11.0 · 实际代码结构 / 悬浮窗与悬浮球 / 拖动 / 限定屏幕内 / 自动贴边 / 锁定"
+      "path": "词间 · 安卓 2.0.0 / 悬浮窗与悬浮球 / 拖动 / 限定屏幕内 / 自动贴边 / 锁定"
     },
     {
       "id": "float.empty",
@@ -881,20 +1173,28 @@
         {
           "file": "app/src/main/java/com/myles/cijian/FloatService.java",
           "line": 33,
-          "anchor": "words.isEmpty()"
+          "anchor": "if(s.words.isEmpty())"
+        },
+        {
+          "file": "app/src/main/java/com/myles/cijian/FloatService.java",
+          "line": 381,
+          "anchor": "if(loading||!error.isEmpty()||current()==null)"
         }
       ],
       "keys": [],
       "status": "existing",
-      "path": "词间 1.11.0 · 实际代码结构 / 悬浮窗与悬浮球 / 空范围、空组和加载失败"
+      "path": "词间 · 安卓 2.0.0 / 悬浮窗与悬浮球 / 空范围、空组和加载失败"
     },
     {
       "id": "float.notification",
       "parent": "float",
       "title": "持续通知：返回 App / 暂停继续 / 关闭",
-      "description": "通知用于观察和控制正在运行的悬浮学习。",
+      "description": "点持续通知可回到 App。悬浮浏览可在通知里暂停或继续，悬浮复习可转到 App 内继续。两种模式都可关闭悬浮窗。",
       "route": "",
-      "rules": [],
+      "rules": [
+        "主动关闭悬浮窗会清理服务通知。仅划掉最近任务时，悬浮学习仍可能继续运行。",
+        "自动启动受阻的提醒与运行通知分开。系统允许发送通知时，点启动提醒可打开词间。"
+      ],
       "related": [
         "runtime.permissions",
         "runtime.recovery"
@@ -902,56 +1202,90 @@
       "sources": [
         {
           "file": "app/src/main/java/com/myles/cijian/FloatService.java",
-          "line": 159,
+          "line": 191,
           "anchor": "private Notification notification()"
+        },
+        {
+          "file": "app/src/main/java/com/myles/cijian/FloatService.java",
+          "line": 303,
+          "anchor": "private void stopByUser()"
+        },
+        {
+          "file": "app/src/main/java/com/myles/cijian/BootReceiver.java",
+          "line": 31,
+          "anchor": "static void remindBlocked("
         }
       ],
       "keys": [],
       "status": "existing",
-      "path": "词间 1.11.0 · 实际代码结构 / 悬浮窗与悬浮球 / 持续通知：返回 App / 暂停继续 / 关闭"
+      "path": "词间 · 安卓 2.0.0 / 悬浮窗与悬浮球 / 持续通知：返回 App / 暂停继续 / 关闭"
     },
     {
       "id": "settings",
       "parent": "app",
       "title": "设置总入口",
-      "description": "按七类整理，搜索定位；教程可跳到相关设置。",
+      "description": "顶部可搜索设置或打开使用教程。七个分类分两组排列，图标旁列出名称与用途。点整行进入分类。",
       "route": "底部「设置」",
-      "rules": [],
-      "related": [],
+      "rules": [
+        "前五项为语言与外观、学习内容、悬浮窗、开机与后台、语音与朗读。下方是备份与帮助、关于词间。",
+        "由 App 内连续浏览的发音设置入口进入时，左上方可直接返回学习。"
+      ],
+      "related": [
+        "settings.search",
+        "help.tutorial",
+        "settings.reset"
+      ],
       "sources": [
         {
           "file": "app/src/main/java/com/myles/cijian/SettingIndex.java",
           "line": 3,
-          "anchor": "SettingIndex"
+          "anchor": "class SettingIndex"
+        },
+        {
+          "file": "app/src/main/java/com/myles/cijian/MainActivity.java",
+          "line": 431,
+          "anchor": "private void settings()"
+        },
+        {
+          "file": "app/src/main/java/com/myles/cijian/MainActivity.java",
+          "line": 423,
+          "anchor": "private View categoryIcon("
         }
       ],
       "keys": [],
       "status": "existing",
-      "path": "词间 1.11.0 · 实际代码结构 / 设置总入口"
+      "path": "词间 · 安卓 2.0.0 / 设置总入口"
     },
     {
       "id": "settings.search",
       "parent": "settings",
       "title": "搜索设置 / 教程直达",
       "description": "通过关键词找到设置类别和位置；高级发音项会自动展开。搜索索引是有限索引，不代表全文检索所有教程。",
-      "route": "",
-      "rules": [],
+      "route": "设置 → 搜索设置",
+      "rules": [
+        "索引共 46 项。搜索匹配设置名称、当前界面译名和收录的别名。"
+      ],
       "related": [],
       "sources": [
         {
           "file": "app/src/main/java/com/myles/cijian/SettingIndex.java",
           "line": 3,
-          "anchor": "SettingIndex"
+          "anchor": "class SettingIndex"
         },
         {
           "file": "app/src/main/java/com/myles/cijian/MainActivity.java",
-          "line": 307,
+          "line": 493,
           "anchor": "private void scrollToSetting"
+        },
+        {
+          "file": "app/src/main/java/com/myles/cijian/Journal.java",
+          "line": 110,
+          "anchor": "static void field("
         }
       ],
       "keys": [],
       "status": "existing",
-      "path": "词间 1.11.0 · 实际代码结构 / 设置总入口 / 搜索设置 / 教程直达"
+      "path": "词间 · 安卓 2.0.0 / 设置总入口 / 搜索设置 / 教程直达"
     },
     {
       "id": "settings.reset",
@@ -961,185 +1295,209 @@
       "route": "",
       "rules": [
         "保留学习记录、自选词清单和其他页面设置。",
-        "系统权限不会被重置。记录与帮助、关于页无此按钮。"
+        "系统权限保持原状。备份与帮助、关于词间两页没有重置按钮。"
       ],
       "related": [],
       "sources": [
         {
           "file": "app/src/main/java/com/myles/cijian/SettingIndex.java",
           "line": 3,
-          "anchor": "SettingIndex"
+          "anchor": "class SettingIndex"
         },
         {
           "file": "app/src/main/java/com/myles/cijian/MainActivity.java",
-          "line": 303,
+          "line": 485,
           "anchor": "恢复本页默认设置？"
         }
       ],
       "keys": [],
       "status": "existing",
-      "path": "词间 1.11.0 · 实际代码结构 / 设置总入口 / 恢复本页默认设置"
+      "path": "词间 · 安卓 2.0.0 / 设置总入口 / 恢复本页默认设置"
     },
     {
       "id": "settings.appearance",
       "parent": "settings",
       "title": "语言与外观",
-      "description": "对应 App 设置分类。",
+      "description": "选择界面语言、浅深模式、主题色与 App 内学习字号。",
       "route": "设置 → 语言与外观",
       "rules": [],
       "related": [],
       "sources": [
         {
           "file": "app/src/main/java/com/myles/cijian/MainActivity.java",
-          "line": 18,
-          "anchor": "MainActivity"
+          "line": 513,
+          "anchor": "private void settings0()"
         }
       ],
       "keys": [],
       "status": "existing",
-      "path": "词间 1.11.0 · 实际代码结构 / 设置总入口 / 语言与外观"
+      "path": "词间 · 安卓 2.0.0 / 设置总入口 / 语言与外观"
     },
     {
       "id": "settings.content",
       "parent": "settings",
       "title": "学习内容",
-      "description": "对应 App 设置分类。",
+      "description": "设置等级、词频、来源与分组，调整浏览目标、是否显示进度、随机顺序和释义显示方式。",
       "route": "设置 → 学习内容",
       "rules": [],
       "related": [],
       "sources": [
         {
           "file": "app/src/main/java/com/myles/cijian/MainActivity.java",
-          "line": 18,
-          "anchor": "MainActivity"
+          "line": 562,
+          "anchor": "private void settings1()"
         }
       ],
       "keys": [],
       "status": "existing",
-      "path": "词间 1.11.0 · 实际代码结构 / 设置总入口 / 学习内容"
+      "path": "词间 · 安卓 2.0.0 / 设置总入口 / 学习内容"
     },
     {
       "id": "settings.window",
       "parent": "settings",
       "title": "悬浮窗",
-      "description": "对应 App 设置分类。",
+      "description": "调整位置锁、间隔、字号、窗口宽度、详情高度、释义行数、贴边与透明度。",
       "route": "设置 → 悬浮窗",
       "rules": [],
       "related": [],
       "sources": [
         {
           "file": "app/src/main/java/com/myles/cijian/MainActivity.java",
-          "line": 18,
-          "anchor": "MainActivity"
+          "line": 614,
+          "anchor": "private void settings2()"
         }
       ],
       "keys": [],
       "status": "existing",
-      "path": "词间 1.11.0 · 实际代码结构 / 设置总入口 / 悬浮窗"
+      "path": "词间 · 安卓 2.0.0 / 设置总入口 / 悬浮窗"
     },
     {
       "id": "settings.background",
       "parent": "settings",
       "title": "开机与后台",
-      "description": "对应 App 设置分类。",
+      "description": "检查运行状态、控制开机自启，或打开系统应用设置查看设备限制。",
       "route": "设置 → 开机与后台",
       "rules": [],
       "related": [],
       "sources": [
         {
           "file": "app/src/main/java/com/myles/cijian/MainActivity.java",
-          "line": 18,
-          "anchor": "MainActivity"
+          "line": 639,
+          "anchor": "private void settings3()"
         }
       ],
       "keys": [],
       "status": "existing",
-      "path": "词间 1.11.0 · 实际代码结构 / 设置总入口 / 开机与后台"
+      "path": "词间 · 安卓 2.0.0 / 设置总入口 / 开机与后台"
     },
     {
       "id": "settings.voice",
       "parent": "settings",
       "title": "语音与朗读",
-      "description": "对应 App 设置分类。",
+      "description": "设置朗读时机、次数、日中连读、语速与停顿。页首可分别试读日语和中文，展开「高级发音设置」可为两种语言分别指定引擎。",
       "route": "设置 → 语音与朗读",
       "rules": [],
-      "related": [],
+      "related": [
+        "speech.engine",
+        "speech.tests",
+        "speech.sequence"
+      ],
       "sources": [
         {
           "file": "app/src/main/java/com/myles/cijian/MainActivity.java",
-          "line": 18,
-          "anchor": "MainActivity"
+          "line": 648,
+          "anchor": "private void settings4()"
         }
       ],
       "keys": [],
       "status": "existing",
-      "path": "词间 1.11.0 · 实际代码结构 / 设置总入口 / 语音与朗读"
+      "path": "词间 · 安卓 2.0.0 / 设置总入口 / 语音与朗读"
     },
     {
       "id": "settings.records",
       "parent": "settings",
       "title": "备份与帮助",
-      "description": "对应 App 设置分类。",
+      "description": "导出、合并或撤回上次导入，查看备份规则、五十音、音调与词性说明。",
       "route": "设置 → 备份与帮助",
       "rules": [],
       "related": [],
       "sources": [
         {
           "file": "app/src/main/java/com/myles/cijian/MainActivity.java",
-          "line": 18,
-          "anchor": "MainActivity"
+          "line": 729,
+          "anchor": "private void settings5()"
         }
       ],
       "keys": [],
       "status": "existing",
-      "path": "词间 1.11.0 · 实际代码结构 / 设置总入口 / 备份与帮助"
+      "path": "词间 · 安卓 2.0.0 / 设置总入口 / 备份与帮助"
     },
     {
       "id": "settings.about",
       "parent": "settings",
       "title": "关于词间",
-      "description": "对应 App 设置分类。",
+      "description": "查看应用和词库版本、来源与授权，按需检查或设置词库更新。",
       "route": "设置 → 关于词间",
       "rules": [],
       "related": [],
       "sources": [
         {
           "file": "app/src/main/java/com/myles/cijian/MainActivity.java",
-          "line": 18,
-          "anchor": "MainActivity"
+          "line": 870,
+          "anchor": "private void settings6()"
         }
       ],
       "keys": [],
       "status": "existing",
-      "path": "词间 1.11.0 · 实际代码结构 / 设置总入口 / 关于词间"
+      "path": "词间 · 安卓 2.0.0 / 设置总入口 / 关于词间"
     },
     {
       "id": "settings.theme",
       "parent": "settings.appearance",
       "title": "跟随系统 / 浅色 / 深色",
-      "description": "App 和悬浮窗统一外观。",
+      "description": "首页、词库、复习、设置与学习卡共用配色。外观模式控制浅深，主题颜色单独设置。",
       "route": "",
       "rules": [
-        "默认跟随系统。"
+        "默认跟随系统。",
+        "默认黑白主题的应用页面、插画和悬浮词卡都使用中性灰阶。桌面图标与选色器色样保留原色。彩色主题的天空、山、水、统计和控件随所选颜色变化，强调文字按背景调整对比。",
+        "山景按浅深模式切换日夜，不依赖时钟或位置。"
       ],
-      "related": [],
+      "related": [
+        "settings.color",
+        "home.styles"
+      ],
       "sources": [
         {
           "file": "app/src/main/java/com/myles/cijian/Prefs.java",
           "line": 6,
-          "anchor": "Prefs"
+          "anchor": "class Prefs"
         },
         {
           "file": "app/src/main/java/com/myles/cijian/MainActivity.java",
-          "line": 18,
-          "anchor": "MainActivity"
+          "line": 513,
+          "anchor": "private void settings0()"
+        },
+        {
+          "file": "app/src/main/java/com/myles/cijian/Ui.java",
+          "line": 29,
+          "anchor": "private static void palette(boolean dark,String accent,String custom)"
+        },
+        {
+          "file": "app/src/main/java/com/myles/cijian/Ui.java",
+          "line": 46,
+          "anchor": "private static int legible("
+        },
+        {
+          "file": "app/src/main/java/com/myles/cijian/Folio.java",
+          "line": 62,
+          "anchor": "private void scene("
         }
       ],
       "keys": [
         "theme"
       ],
       "status": "existing",
-      "path": "词间 1.11.0 · 实际代码结构 / 设置总入口 / 语言与外观 / 跟随系统 / 浅色 / 深色"
+      "path": "词间 · 安卓 2.0.0 / 设置总入口 / 语言与外观 / 跟随系统 / 浅色 / 深色"
     },
     {
       "id": "settings.color",
@@ -1148,7 +1506,7 @@
       "description": "苔绿、晴蓝、青碧、藤紫、暖橙、玫粉、黑白、石墨灰、靛蓝、琥珀金、朱红、柠黄；可输入 #RRGGBB。",
       "route": "",
       "rules": [
-        "默认黑白；已显式选择的其他主题色保留；自定义色在浅深模式调节对比度。",
+        "默认黑白。浅色和深色界面均采用中性灰阶。桌面图标和选色样本保留原色。用户已选的其他主题色继续使用，自定义色号会按明暗调整对比度。",
         "黑白默认单独置顶，其余11个预设与自定义入口组成四行三列，长屏／短屏均可滚动。"
       ],
       "related": [],
@@ -1156,12 +1514,12 @@
         {
           "file": "app/src/main/java/com/myles/cijian/Accent.java",
           "line": 3,
-          "anchor": "Accent"
+          "anchor": "class Accent"
         },
         {
           "file": "app/src/main/java/com/myles/cijian/ThemePicker.java",
           "line": 9,
-          "anchor": "ThemePicker"
+          "anchor": "class ThemePicker"
         }
       ],
       "keys": [
@@ -1169,7 +1527,7 @@
         "customColor"
       ],
       "status": "existing",
-      "path": "词间 1.11.0 · 实际代码结构 / 设置总入口 / 语言与外观 / 12 种主题色 / 自定义色号"
+      "path": "词间 · 安卓 2.0.0 / 设置总入口 / 语言与外观 / 12 种主题色 / 自定义色号"
     },
     {
       "id": "settings.level",
@@ -1188,19 +1546,19 @@
         {
           "file": "app/src/main/java/com/myles/cijian/Prefs.java",
           "line": 6,
-          "anchor": "Prefs"
+          "anchor": "class Prefs"
         },
         {
           "file": "app/src/main/java/com/myles/cijian/MainActivity.java",
-          "line": 18,
-          "anchor": "MainActivity"
+          "line": 562,
+          "anchor": "private void settings1()"
         }
       ],
       "keys": [
         "level"
       ],
       "status": "existing",
-      "path": "词间 1.11.0 · 实际代码结构 / 设置总入口 / 学习内容 / 学习等级"
+      "path": "词间 · 安卓 2.0.0 / 设置总入口 / 学习内容 / 学习等级"
     },
     {
       "id": "settings.frequency",
@@ -1216,14 +1574,14 @@
         {
           "file": "app/src/main/java/com/myles/cijian/Frequency.java",
           "line": 3,
-          "anchor": "Frequency"
+          "anchor": "class Frequency"
         }
       ],
       "keys": [
         "frequency"
       ],
       "status": "existing",
-      "path": "词间 1.11.0 · 实际代码结构 / 设置总入口 / 学习内容 / 词频范围"
+      "path": "词间 · 安卓 2.0.0 / 设置总入口 / 学习内容 / 词频范围"
     },
     {
       "id": "settings.source",
@@ -1242,12 +1600,12 @@
         {
           "file": "app/src/main/java/com/myles/cijian/Prefs.java",
           "line": 6,
-          "anchor": "Prefs"
+          "anchor": "class Prefs"
         },
         {
           "file": "app/src/main/java/com/myles/cijian/MainActivity.java",
-          "line": 18,
-          "anchor": "MainActivity"
+          "line": 562,
+          "anchor": "private void settings1()"
         }
       ],
       "keys": [
@@ -1255,7 +1613,7 @@
         "favoritesOnly"
       ],
       "status": "existing",
-      "path": "词间 1.11.0 · 实际代码结构 / 设置总入口 / 学习内容 / 全部词 / 只看收藏 / 只复习熟悉词"
+      "path": "词间 · 安卓 2.0.0 / 设置总入口 / 学习内容 / 全部词 / 只看收藏 / 只复习熟悉词"
     },
     {
       "id": "settings.goal",
@@ -1274,19 +1632,19 @@
         {
           "file": "app/src/main/java/com/myles/cijian/Prefs.java",
           "line": 6,
-          "anchor": "Prefs"
+          "anchor": "class Prefs"
         },
         {
           "file": "app/src/main/java/com/myles/cijian/MainActivity.java",
-          "line": 18,
-          "anchor": "MainActivity"
+          "line": 562,
+          "anchor": "private void settings1()"
         }
       ],
       "keys": [
         "dailyNewTarget"
       ],
       "status": "existing",
-      "path": "词间 1.11.0 · 实际代码结构 / 设置总入口 / 学习内容 / 每日新接触目标"
+      "path": "词间 · 安卓 2.0.0 / 设置总入口 / 学习内容 / 每日新接触目标"
     },
     {
       "id": "settings.progress",
@@ -1304,19 +1662,19 @@
         {
           "file": "app/src/main/java/com/myles/cijian/Prefs.java",
           "line": 6,
-          "anchor": "Prefs"
+          "anchor": "class Prefs"
         },
         {
           "file": "app/src/main/java/com/myles/cijian/MainActivity.java",
-          "line": 18,
-          "anchor": "MainActivity"
+          "line": 562,
+          "anchor": "private void settings1()"
         }
       ],
       "keys": [
         "showFirstPass"
       ],
       "status": "existing",
-      "path": "词间 1.11.0 · 实际代码结构 / 设置总入口 / 学习内容 / 显示学习进度"
+      "path": "词间 · 安卓 2.0.0 / 设置总入口 / 学习内容 / 显示学习进度"
     },
     {
       "id": "settings.shuffle",
@@ -1332,19 +1690,19 @@
         {
           "file": "app/src/main/java/com/myles/cijian/ShuffleDeck.java",
           "line": 7,
-          "anchor": "ShuffleDeck"
+          "anchor": "class ShuffleDeck"
         },
         {
           "file": "app/src/main/java/com/myles/cijian/ScopeMemory.java",
           "line": 6,
-          "anchor": "ScopeMemory"
+          "anchor": "class ScopeMemory"
         }
       ],
       "keys": [
         "shuffle"
       ],
       "status": "existing",
-      "path": "词间 1.11.0 · 实际代码结构 / 设置总入口 / 学习内容 / 随机顺序"
+      "path": "词间 · 安卓 2.0.0 / 设置总入口 / 学习内容 / 随机顺序"
     },
     {
       "id": "settings.hide",
@@ -1363,19 +1721,19 @@
         {
           "file": "app/src/main/java/com/myles/cijian/Prefs.java",
           "line": 6,
-          "anchor": "Prefs"
+          "anchor": "class Prefs"
         },
         {
           "file": "app/src/main/java/com/myles/cijian/MainActivity.java",
-          "line": 18,
-          "anchor": "MainActivity"
+          "line": 562,
+          "anchor": "private void settings1()"
         }
       ],
       "keys": [
         "hideFamiliar"
       ],
       "status": "existing",
-      "path": "词间 1.11.0 · 实际代码结构 / 设置总入口 / 学习内容 / 跳过熟悉词"
+      "path": "词间 · 安卓 2.0.0 / 设置总入口 / 学习内容 / 跳过熟悉词"
     },
     {
       "id": "settings.conceal",
@@ -1394,19 +1752,19 @@
         {
           "file": "app/src/main/java/com/myles/cijian/Prefs.java",
           "line": 6,
-          "anchor": "Prefs"
+          "anchor": "class Prefs"
         },
         {
           "file": "app/src/main/java/com/myles/cijian/MainActivity.java",
-          "line": 18,
-          "anchor": "MainActivity"
+          "line": 562,
+          "anchor": "private void settings1()"
         }
       ],
       "keys": [
         "conceal"
       ],
       "status": "existing",
-      "path": "词间 1.11.0 · 实际代码结构 / 设置总入口 / 学习内容 / 先回忆，再看答案"
+      "path": "词间 · 安卓 2.0.0 / 设置总入口 / 学习内容 / 先回忆，再看答案"
     },
     {
       "id": "settings.traditional",
@@ -1422,19 +1780,19 @@
         {
           "file": "app/src/main/java/com/myles/cijian/Prefs.java",
           "line": 6,
-          "anchor": "Prefs"
+          "anchor": "class Prefs"
         },
         {
           "file": "app/src/main/java/com/myles/cijian/MainActivity.java",
-          "line": 18,
-          "anchor": "MainActivity"
+          "line": 562,
+          "anchor": "private void settings1()"
         }
       ],
       "keys": [
         "traditional"
       ],
       "status": "existing",
-      "path": "词间 1.11.0 · 实际代码结构 / 设置总入口 / 学习内容 / 繁体中文释义"
+      "path": "词间 · 安卓 2.0.0 / 设置总入口 / 学习内容 / 繁体中文释义"
     },
     {
       "id": "settings.groups",
@@ -1444,7 +1802,8 @@
       "route": "",
       "rules": [
         "标熟悉排除后不从下一组自动补词；最后一组可较少。",
-        "随机只改变组内顺序；正式任务忽略固定组当前页。"
+        "随机只改变组内顺序；正式任务忽略固定组当前页。",
+        "读取词表时一并固定范围、组大小和顺序设置。即使快速改筛选，先前查出的词也只写回原来的分组。"
       ],
       "related": [
         "settings.custom",
@@ -1455,17 +1814,22 @@
         {
           "file": "app/src/main/java/com/myles/cijian/StudyGroup.java",
           "line": 6,
-          "anchor": "StudyGroup"
+          "anchor": "class StudyGroup"
         },
         {
           "file": "app/src/main/java/com/myles/cijian/StudySession.java",
           "line": 5,
-          "anchor": "StudySession"
+          "anchor": "class StudySession"
         },
         {
           "file": "app/src/main/java/com/myles/cijian/MainActivity.java",
-          "line": 567,
+          "line": 882,
           "anchor": "private void groupSettings()"
+        },
+        {
+          "file": "app/src/main/java/com/myles/cijian/StudySession.java",
+          "line": 16,
+          "anchor": "static final class Selection"
         }
       ],
       "keys": [
@@ -1475,7 +1839,7 @@
         "groupRevision"
       ],
       "status": "existing",
-      "path": "词间 1.11.0 · 实际代码结构 / 设置总入口 / 学习内容 / 不分组 / 固定词数 / 自选词循环"
+      "path": "词间 · 安卓 2.0.0 / 设置总入口 / 学习内容 / 不分组 / 固定词数 / 自选词循环"
     },
     {
       "id": "settings.custom",
@@ -1485,7 +1849,8 @@
       "route": "",
       "rules": [
         "自选组忽略全局等级／词频；学习来源和跳过熟悉词仍影响浏览。",
-        "自选组不是从文件导入新词库。"
+        "自选组不是从文件导入新词库。",
+        "更新移出的词在组内保留编号，并注明暂不可用。清空勾选只清除可用词，保存需选中至少一个可用词。"
       ],
       "related": [
         "bounds.import"
@@ -1493,7 +1858,7 @@
       "sources": [
         {
           "file": "app/src/main/java/com/myles/cijian/MainActivity.java",
-          "line": 594,
+          "line": 930,
           "anchor": "private void customGroupPicker()"
         }
       ],
@@ -1501,7 +1866,7 @@
         "customWords"
       ],
       "status": "existing",
-      "path": "词间 1.11.0 · 实际代码结构 / 设置总入口 / 学习内容 / 编辑跨等级自选组"
+      "path": "词间 · 安卓 2.0.0 / 设置总入口 / 学习内容 / 编辑跨等级自选组"
     },
     {
       "id": "settings.interval",
@@ -1517,12 +1882,12 @@
         {
           "file": "app/src/main/java/com/myles/cijian/Interval.java",
           "line": 5,
-          "anchor": "Interval"
+          "anchor": "class Interval"
         },
         {
           "file": "app/src/main/java/com/myles/cijian/FloatService.java",
           "line": 19,
-          "anchor": "FloatService"
+          "anchor": "class FloatService"
         }
       ],
       "keys": [
@@ -1530,7 +1895,7 @@
         "seconds"
       ],
       "status": "existing",
-      "path": "词间 1.11.0 · 实际代码结构 / 设置总入口 / 悬浮窗 / 自动切词间隔"
+      "path": "词间 · 安卓 2.0.0 / 设置总入口 / 悬浮窗 / 自动切词间隔"
     },
     {
       "id": "settings.font",
@@ -1546,7 +1911,7 @@
         {
           "file": "app/src/main/java/com/myles/cijian/FontPicker.java",
           "line": 8,
-          "anchor": "FontPicker"
+          "anchor": "class FontPicker"
         }
       ],
       "keys": [
@@ -1555,7 +1920,7 @@
         "meaningSize"
       ],
       "status": "existing",
-      "path": "词间 1.11.0 · 实际代码结构 / 设置总入口 / 悬浮窗 / 词头 / 读音词性 / 释义字号"
+      "path": "词间 · 安卓 2.0.0 / 设置总入口 / 悬浮窗 / 词头 / 读音词性 / 释义字号"
     },
     {
       "id": "settings.width",
@@ -1571,19 +1936,19 @@
         {
           "file": "app/src/main/java/com/myles/cijian/Prefs.java",
           "line": 6,
-          "anchor": "Prefs"
+          "anchor": "class Prefs"
         },
         {
           "file": "app/src/main/java/com/myles/cijian/MainActivity.java",
-          "line": 18,
-          "anchor": "MainActivity"
+          "line": 614,
+          "anchor": "private void settings2()"
         }
       ],
       "keys": [
         "width"
       ],
       "status": "existing",
-      "path": "词间 1.11.0 · 实际代码结构 / 设置总入口 / 悬浮窗 / 窗口宽度"
+      "path": "词间 · 安卓 2.0.0 / 设置总入口 / 悬浮窗 / 窗口宽度"
     },
     {
       "id": "settings.lines",
@@ -1599,25 +1964,25 @@
         {
           "file": "app/src/main/java/com/myles/cijian/Prefs.java",
           "line": 6,
-          "anchor": "Prefs"
+          "anchor": "class Prefs"
         },
         {
           "file": "app/src/main/java/com/myles/cijian/MainActivity.java",
-          "line": 18,
-          "anchor": "MainActivity"
+          "line": 614,
+          "anchor": "private void settings2()"
         }
       ],
       "keys": [
         "meaningLines"
       ],
       "status": "existing",
-      "path": "词间 1.11.0 · 实际代码结构 / 设置总入口 / 悬浮窗 / 简洁模式释义行数"
+      "path": "词间 · 安卓 2.0.0 / 设置总入口 / 悬浮窗 / 简洁模式释义行数"
     },
     {
       "id": "settings.alpha",
       "parent": "settings.window",
       "title": "窗口不透明度",
-      "description": "同时影响静态预览外观。",
+      "description": "拖动不透明度滑块时，已打开的悬浮窗会即时预览。松手后保存，也影响静态预览。",
       "route": "",
       "rules": [
         "默认 95%，范围 45～100%，步长 5。"
@@ -1627,19 +1992,24 @@
         {
           "file": "app/src/main/java/com/myles/cijian/Prefs.java",
           "line": 6,
-          "anchor": "Prefs"
+          "anchor": "class Prefs"
         },
         {
           "file": "app/src/main/java/com/myles/cijian/MainActivity.java",
-          "line": 18,
-          "anchor": "MainActivity"
+          "line": 614,
+          "anchor": "private void settings2()"
+        },
+        {
+          "file": "app/src/main/java/com/myles/cijian/FloatService.java",
+          "line": 298,
+          "anchor": "static void previewOpacity("
         }
       ],
       "keys": [
         "alpha"
       ],
       "status": "existing",
-      "path": "词间 1.11.0 · 实际代码结构 / 设置总入口 / 悬浮窗 / 窗口不透明度"
+      "path": "词间 · 安卓 2.0.0 / 设置总入口 / 悬浮窗 / 窗口不透明度"
     },
     {
       "id": "settings.lock",
@@ -1657,12 +2027,12 @@
         {
           "file": "app/src/main/java/com/myles/cijian/Prefs.java",
           "line": 6,
-          "anchor": "Prefs"
+          "anchor": "class Prefs"
         },
         {
           "file": "app/src/main/java/com/myles/cijian/MainActivity.java",
-          "line": 18,
-          "anchor": "MainActivity"
+          "line": 614,
+          "anchor": "private void settings2()"
         },
         {
           "file": "app/src/main/java/com/myles/cijian/PositionLock.java",
@@ -1674,7 +2044,7 @@
         "positionLocked"
       ],
       "status": "existing",
-      "path": "词间 1.11.0 · 实际代码结构 / 设置总入口 / 悬浮窗 / 锁定悬浮窗位置"
+      "path": "词间 · 安卓 2.0.0 / 设置总入口 / 悬浮窗 / 锁定悬浮窗位置"
     },
     {
       "id": "settings.snap",
@@ -1692,12 +2062,12 @@
         {
           "file": "app/src/main/java/com/myles/cijian/Prefs.java",
           "line": 6,
-          "anchor": "Prefs"
+          "anchor": "class Prefs"
         },
         {
           "file": "app/src/main/java/com/myles/cijian/MainActivity.java",
-          "line": 18,
-          "anchor": "MainActivity"
+          "line": 614,
+          "anchor": "private void settings2()"
         }
       ],
       "keys": [
@@ -1708,7 +2078,7 @@
         "ballY"
       ],
       "status": "existing",
-      "path": "词间 1.11.0 · 实际代码结构 / 设置总入口 / 悬浮窗 / 松手后自动贴边"
+      "path": "词间 · 安卓 2.0.0 / 设置总入口 / 悬浮窗 / 松手后自动贴边"
     },
     {
       "id": "settings.boot",
@@ -1727,19 +2097,19 @@
         {
           "file": "app/src/main/java/com/myles/cijian/BootReceiver.java",
           "line": 11,
-          "anchor": "BootReceiver"
+          "anchor": "class BootReceiver"
         },
         {
           "file": "app/src/main/java/com/myles/cijian/FloatService.java",
           "line": 19,
-          "anchor": "FloatService"
+          "anchor": "class FloatService"
         }
       ],
       "keys": [
         "autoStart"
       ],
       "status": "existing",
-      "path": "词间 1.11.0 · 实际代码结构 / 设置总入口 / 开机与后台 / 开机自动开启悬浮窗"
+      "path": "词间 · 安卓 2.0.0 / 设置总入口 / 开机与后台 / 开机自动开启悬浮窗"
     },
     {
       "id": "settings.diagnostics",
@@ -1758,12 +2128,12 @@
         {
           "file": "app/src/main/java/com/myles/cijian/Diagnostics.java",
           "line": 10,
-          "anchor": "Diagnostics"
+          "anchor": "class Diagnostics"
         }
       ],
       "keys": [],
       "status": "existing",
-      "path": "词间 1.11.0 · 实际代码结构 / 设置总入口 / 开机与后台 / 运行状态检查 / 系统设置入口"
+      "path": "词间 · 安卓 2.0.0 / 设置总入口 / 开机与后台 / 运行状态检查 / 系统设置入口"
     },
     {
       "id": "speech.flip",
@@ -1781,19 +2151,19 @@
         {
           "file": "app/src/main/java/com/myles/cijian/Prefs.java",
           "line": 6,
-          "anchor": "Prefs"
+          "anchor": "class Prefs"
         },
         {
           "file": "app/src/main/java/com/myles/cijian/MainActivity.java",
           "line": 18,
-          "anchor": "MainActivity"
+          "anchor": "class MainActivity"
         }
       ],
       "keys": [
         "speakOnFlip"
       ],
       "status": "existing",
-      "path": "词间 1.11.0 · 实际代码结构 / 设置总入口 / 语音与朗读 / 手动翻词时朗读"
+      "path": "词间 · 安卓 2.0.0 / 设置总入口 / 语音与朗读 / 手动翻词时朗读"
     },
     {
       "id": "speech.auto",
@@ -1813,19 +2183,19 @@
         {
           "file": "app/src/main/java/com/myles/cijian/Prefs.java",
           "line": 6,
-          "anchor": "Prefs"
+          "anchor": "class Prefs"
         },
         {
           "file": "app/src/main/java/com/myles/cijian/MainActivity.java",
           "line": 18,
-          "anchor": "MainActivity"
+          "anchor": "class MainActivity"
         }
       ],
       "keys": [
         "autoSpeak"
       ],
       "status": "existing",
-      "path": "词间 1.11.0 · 实际代码结构 / 设置总入口 / 语音与朗读 / 自动轮换时朗读"
+      "path": "词间 · 安卓 2.0.0 / 设置总入口 / 语音与朗读 / 自动轮换时朗读"
     },
     {
       "id": "speech.ball",
@@ -1844,19 +2214,19 @@
         {
           "file": "app/src/main/java/com/myles/cijian/Prefs.java",
           "line": 6,
-          "anchor": "Prefs"
+          "anchor": "class Prefs"
         },
         {
           "file": "app/src/main/java/com/myles/cijian/MainActivity.java",
           "line": 18,
-          "anchor": "MainActivity"
+          "anchor": "class MainActivity"
         }
       ],
       "keys": [
         "ballAudio"
       ],
       "status": "existing",
-      "path": "词间 1.11.0 · 实际代码结构 / 设置总入口 / 语音与朗读 / 收球后继续听"
+      "path": "词间 · 安卓 2.0.0 / 设置总入口 / 语音与朗读 / 收球后继续听"
     },
     {
       "id": "speech.lock",
@@ -1875,19 +2245,19 @@
         {
           "file": "app/src/main/java/com/myles/cijian/Prefs.java",
           "line": 6,
-          "anchor": "Prefs"
+          "anchor": "class Prefs"
         },
         {
           "file": "app/src/main/java/com/myles/cijian/MainActivity.java",
           "line": 18,
-          "anchor": "MainActivity"
+          "anchor": "class MainActivity"
         }
       ],
       "keys": [
         "lockAudio"
       ],
       "status": "existing",
-      "path": "词间 1.11.0 · 实际代码结构 / 设置总入口 / 语音与朗读 / 锁屏后继续听"
+      "path": "词间 · 安卓 2.0.0 / 设置总入口 / 语音与朗读 / 锁屏后继续听"
     },
     {
       "id": "speech.wordRepeats",
@@ -1903,14 +2273,14 @@
         {
           "file": "app/src/main/java/com/myles/cijian/SpeechPlan.java",
           "line": 6,
-          "anchor": "SpeechPlan"
+          "anchor": "class SpeechPlan"
         }
       ],
       "keys": [
         "wordRepeats"
       ],
       "status": "existing",
-      "path": "词间 1.11.0 · 实际代码结构 / 设置总入口 / 语音与朗读 / 单词朗读次数"
+      "path": "词间 · 安卓 2.0.0 / 设置总入口 / 语音与朗读 / 单词朗读次数"
     },
     {
       "id": "speech.example",
@@ -1928,7 +2298,7 @@
         {
           "file": "app/src/main/java/com/myles/cijian/SpeechPlan.java",
           "line": 6,
-          "anchor": "SpeechPlan"
+          "anchor": "class SpeechPlan"
         }
       ],
       "keys": [
@@ -1936,37 +2306,55 @@
         "exampleRepeats"
       ],
       "status": "existing",
-      "path": "词间 1.11.0 · 实际代码结构 / 设置总入口 / 语音与朗读 / 单词后连读例句 / 例句次数"
+      "path": "词间 · 安卓 2.0.0 / 设置总入口 / 语音与朗读 / 单词后连读例句 / 例句次数"
     },
     {
       "id": "speech.chinese",
       "parent": "settings.voice",
       "title": "朗读中文译文",
-      "description": "每轮先日语再中文；缺中文语音时跳过中文继续日语。",
+      "description": "每轮先读日语，再读中文释义或例句译文。中文声音不可用时跳过中文段落，保留后续日语。",
       "route": "",
       "rules": [
-        "默认关闭。"
+        "默认关闭。只在试读中文或需要朗读中文段落时检测中文声音。",
+        "中文和日语共用同一条朗读队列。切词、暂停或停止后，上一词迟到的语音回调不会接着读。"
       ],
       "related": [
-        "speech.sequence"
+        "speech.sequence",
+        "speech.engine",
+        "speech.tests"
       ],
       "sources": [
         {
           "file": "app/src/main/java/com/myles/cijian/SpeechPlan.java",
           "line": 6,
-          "anchor": "SpeechPlan"
+          "anchor": "class SpeechPlan"
         },
         {
           "file": "app/src/main/java/com/myles/cijian/Speech.java",
-          "line": 9,
-          "anchor": "Speech"
+          "line": 14,
+          "anchor": "class Speech"
+        },
+        {
+          "file": "app/src/main/java/com/myles/cijian/ChineseVoice.java",
+          "line": 50,
+          "anchor": "boolean ensure("
+        },
+        {
+          "file": "app/src/main/java/com/myles/cijian/Speech.java",
+          "line": 214,
+          "anchor": "private void skipChinese()"
+        },
+        {
+          "file": "app/src/main/java/com/myles/cijian/Speech.java",
+          "line": 184,
+          "anchor": "private void playNext()"
         }
       ],
       "keys": [
         "readChinese"
       ],
       "status": "existing",
-      "path": "词间 1.11.0 · 实际代码结构 / 设置总入口 / 语音与朗读 / 朗读中文译文"
+      "path": "词间 · 安卓 2.0.0 / 设置总入口 / 语音与朗读 / 朗读中文译文"
     },
     {
       "id": "speech.rate",
@@ -1981,8 +2369,8 @@
       "sources": [
         {
           "file": "app/src/main/java/com/myles/cijian/Speech.java",
-          "line": 9,
-          "anchor": "Speech"
+          "line": 14,
+          "anchor": "class Speech"
         }
       ],
       "keys": [
@@ -1990,7 +2378,7 @@
         "speechGap"
       ],
       "status": "existing",
-      "path": "词间 1.11.0 · 实际代码结构 / 设置总入口 / 语音与朗读 / 朗读语速 / 每段停顿"
+      "path": "词间 · 安卓 2.0.0 / 设置总入口 / 语音与朗读 / 朗读语速 / 每段停顿"
     },
     {
       "id": "speech.sequence",
@@ -2008,91 +2396,131 @@
         {
           "file": "app/src/main/java/com/myles/cijian/SpeechPlan.java",
           "line": 6,
-          "anchor": "SpeechPlan"
+          "anchor": "class SpeechPlan"
         }
       ],
       "keys": [],
       "status": "existing",
-      "path": "词间 1.11.0 · 实际代码结构 / 设置总入口 / 语音与朗读 / 完整连读顺序"
+      "path": "词间 · 安卓 2.0.0 / 设置总入口 / 语音与朗读 / 完整连读顺序"
     },
     {
       "id": "speech.engine",
       "parent": "settings.voice",
-      "title": "高级发音：选择引擎 / 重新检测",
-      "description": "高级部分可折叠，支持自动选择或指定已安装引擎，不改变手机的全局默认。",
-      "route": "",
+      "title": "高级发音设置 · 日语和中文引擎",
+      "description": "日语语音引擎和中文语音引擎可分别选择，默认都为自动。选择只对词间生效。",
+      "route": "设置 → 语音与朗读 → 高级发音设置",
       "rules": [
-        "默认自动选择；在本应用中尝试 Google／系统及其他兼容引擎。",
-        "找不到之前指定的引擎时自动选择可用引擎。备份不迁移设备专用的语音引擎选择。"
+        "自动选择日语时，依次尝试已安装的 Google、系统默认及其他兼容引擎。",
+        "自动选择中文时，优先复用支持中文的日语引擎。若不可用，再尝试系统默认和其他已安装引擎。也可以手动为中文指定另一款引擎。",
+        "指定的引擎已卸载时，重新检测后会回到自动选择。两种引擎的选择均留在本机，导出备份时不迁移。"
       ],
       "related": [
-        "speech.guide"
+        "speech.guide",
+        "speech.chinese",
+        "speech.tests",
+        "backup.content"
       ],
       "sources": [
         {
           "file": "app/src/main/java/com/myles/cijian/Speech.java",
-          "line": 9,
-          "anchor": "Speech"
+          "line": 14,
+          "anchor": "class Speech"
         },
         {
           "file": "app/src/main/java/com/myles/cijian/MainActivity.java",
-          "line": 429,
+          "line": 648,
           "anchor": "private void settings4()"
+        },
+        {
+          "file": "app/src/main/java/com/myles/cijian/MainActivity.java",
+          "line": 687,
+          "anchor": "private void engineChoice("
+        },
+        {
+          "file": "app/src/main/java/com/myles/cijian/Speech.java",
+          "line": 89,
+          "anchor": "void refresh()"
+        },
+        {
+          "file": "app/src/main/java/com/myles/cijian/ChineseVoice.java",
+          "line": 12,
+          "anchor": "final class ChineseVoice"
+        },
+        {
+          "file": "app/src/main/java/com/myles/cijian/ChineseVoice.java",
+          "line": 29,
+          "anchor": "void reset("
         }
       ],
       "keys": [
-        "voiceEngine"
+        "voiceEngine",
+        "voiceEngineZh",
+        "voice.refresh"
       ],
       "status": "existing",
-      "path": "词间 1.11.0 · 实际代码结构 / 设置总入口 / 语音与朗读 / 高级发音：选择引擎 / 重新检测"
+      "path": "词间 · 安卓 2.0.0 / 设置总入口 / 语音与朗读 / 高级发音设置 · 日语和中文引擎"
     },
     {
       "id": "speech.tests",
       "parent": "settings.voice",
       "title": "日语试读 / 中文试读 / 离线能力",
-      "description": "分开试读；离线能力只是引擎报告，需用户断网确认。",
+      "description": "在「声音与试听」分别试读日语和中文。即使日语未就绪，也可以单独检测中文。",
       "route": "",
-      "rules": [],
+      "rules": [
+        "离线能力依据引擎报告。若要确认所选声音能否离线使用，请断网后分别试读。"
+      ],
       "related": [
-        "bounds.offline"
+        "bounds.offline",
+        "speech.engine"
       ],
       "sources": [
         {
           "file": "app/src/main/java/com/myles/cijian/Speech.java",
-          "line": 9,
-          "anchor": "Speech"
+          "line": 14,
+          "anchor": "class Speech"
         },
         {
           "file": "app/src/main/java/com/myles/cijian/MainActivity.java",
-          "line": 447,
+          "line": 653,
           "anchor": "试读日语"
+        },
+        {
+          "file": "app/src/main/java/com/myles/cijian/Speech.java",
+          "line": 75,
+          "anchor": "String voiceAvailability("
+        },
+        {
+          "file": "app/src/main/java/com/myles/cijian/Speech.java",
+          "line": 85,
+          "anchor": "void testChinese()"
         }
       ],
       "keys": [],
       "status": "existing",
-      "path": "词间 1.11.0 · 实际代码结构 / 设置总入口 / 语音与朗读 / 日语试读 / 中文试读 / 离线能力"
+      "path": "词间 · 安卓 2.0.0 / 设置总入口 / 语音与朗读 / 日语试读 / 中文试读 / 离线能力"
     },
     {
       "id": "speech.guide",
       "parent": "settings.voice",
       "title": "无 Google Play 的配置指引",
-      "description": "系统 TTS 设置、打开当前引擎；第三方作者国内下载页及密码、官方 Google 页面、项目来源、重新检测。",
+      "description": "可打开系统 TTS 设置、当前引擎、第三方引擎说明或 Google 官方页面，配置后重新检测。",
       "route": "",
       "rules": [
         "安装和日语声音配置由用户在系统／引擎中完成。",
-        "词间不自动下载第三方安装包，也没有内置声音模型。"
+        "词间不自动下载第三方安装包，也没有内置声音模型。",
+        "指引收录 TTS Server 与 VoxSherpa 的项目链接。需要的模型、网络和系统版本由第三方引擎决定，安装前请核对设备兼容性。"
       ],
       "related": [],
       "sources": [
         {
           "file": "app/src/main/java/com/myles/cijian/MainActivity.java",
-          "line": 811,
+          "line": 1311,
           "anchor": "private void voiceGuide()"
         }
       ],
       "keys": [],
       "status": "existing",
-      "path": "词间 1.11.0 · 实际代码结构 / 设置总入口 / 语音与朗读 / 无 Google Play 的配置指引"
+      "path": "词间 · 安卓 2.0.0 / 设置总入口 / 语音与朗读 / 无 Google Play 的配置指引"
     },
     {
       "id": "backup",
@@ -2106,23 +2534,23 @@
         {
           "file": "app/src/main/java/com/myles/cijian/BackupPreview.java",
           "line": 9,
-          "anchor": "BackupPreview"
+          "anchor": "class BackupPreview"
         },
         {
           "file": "app/src/main/java/com/myles/cijian/BackupSettings.java",
           "line": 7,
-          "anchor": "BackupSettings"
+          "anchor": "class BackupSettings"
         }
       ],
       "keys": [],
       "status": "existing",
-      "path": "词间 1.11.0 · 实际代码结构 / 设置总入口 / 备份与帮助 / 备份、恢复与撤回"
+      "path": "词间 · 安卓 2.0.0 / 设置总入口 / 备份与帮助 / 备份、恢复与撤回"
     },
     {
       "id": "backup.export",
       "parent": "backup",
       "title": "分享 / 保存下载 / 自选保存位置",
-      "description": "分享由系统选择接收应用；下载路径为下载/Kotoba，旧安卓使用系统保存窗口。保存完成后还可分享。",
+      "description": "可通过系统分享面板选择接收应用，也可保存到「下载 / Cijian」（Download/Cijian）或自行选位置。旧版安卓使用系统文件选择器。",
       "route": "",
       "rules": [
         "生成分享文件不代表发送成功。",
@@ -2133,27 +2561,32 @@
         {
           "file": "app/src/main/java/com/myles/cijian/BackupFiles.java",
           "line": 11,
-          "anchor": "BackupFiles"
+          "anchor": "class BackupFiles"
         },
         {
           "file": "app/src/main/java/com/myles/cijian/BackupProvider.java",
           "line": 10,
-          "anchor": "BackupProvider"
+          "anchor": "class BackupProvider"
         },
         {
           "file": "app/src/main/java/com/myles/cijian/BackupReminder.java",
           "line": 3,
-          "anchor": "BackupReminder"
+          "anchor": "class BackupReminder"
         },
         {
           "file": "app/src/main/java/com/myles/cijian/MainActivity.java",
-          "line": 735,
+          "line": 1180,
           "anchor": "private void backupOptions()"
+        },
+        {
+          "file": "app/src/main/java/com/myles/cijian/BackupFiles.java",
+          "line": 27,
+          "anchor": "static Uri downloads("
         }
       ],
       "keys": [],
       "status": "existing",
-      "path": "词间 1.11.0 · 实际代码结构 / 设置总入口 / 备份与帮助 / 备份、恢复与撤回 / 分享 / 保存下载 / 自选保存位置"
+      "path": "词间 · 安卓 2.0.0 / 设置总入口 / 备份与帮助 / 备份、恢复与撤回 / 分享 / 保存下载 / 自选保存位置"
     },
     {
       "id": "backup.content",
@@ -2162,7 +2595,9 @@
       "description": "包含标记及修改时间、遇见／初见、正式复习、易忘证据、设置、自选组、组号和范围／随机位置。",
       "route": "",
       "rules": [
-        "不包含词库内容、系统权限、外部引擎／声音、未完成批次和本机快照。"
+        "备份包含旧版词条。当前词库、系统权限、外部引擎、未完成的复习批次和撤回快照不随 JSON 迁移。",
+        "日语和中文语音引擎的选择、联网更新策略留在本机。更换设备后可在高级发音设置中分别选择、试读。",
+        "撤回导入期间如果又更新过词库，不删除新版本产生的归档。"
       ],
       "related": [
         "data",
@@ -2173,17 +2608,17 @@
         {
           "file": "app/src/main/java/com/myles/cijian/BackupSettings.java",
           "line": 7,
-          "anchor": "BackupSettings"
+          "anchor": "class BackupSettings"
         },
         {
           "file": "app/src/main/java/com/myles/cijian/WordStore.java",
-          "line": 268,
+          "line": 286,
           "anchor": "synchronized String backup()"
         }
       ],
       "keys": [],
       "status": "existing",
-      "path": "词间 1.11.0 · 实际代码结构 / 设置总入口 / 备份与帮助 / 备份、恢复与撤回 / 文件包含什么、不包含什么"
+      "path": "词间 · 安卓 2.0.0 / 设置总入口 / 备份与帮助 / 备份、恢复与撤回 / 文件包含什么、不包含什么"
     },
     {
       "id": "backup.restore",
@@ -2192,68 +2627,108 @@
       "description": "可只恢复记录或同时恢复设置／自选组／浏览位置；预览取消不写入，确认使用已经检查的字节。",
       "route": "",
       "rules": [
-        "带时间标记采用较新状态；旧标记可保留本机或合并已选项。",
-        "次数取较大值不相加，每日去重；初见取较早，复习／易忘取较新。",
-        "停止悬浮学习，作废未完成批次；已评分保留。",
-        "1.10.1是独立新应用，接受cijian-progress-v2及旧kotoba-float-progress-v1/v2；旧应用不读取新格式。迁移不包括未完成批次或系统权限。"
+        "带时间的标记采用较新状态。旧标记有冲突时，可保留本机标记或合并双方已选项。",
+        "次数通常取较大值，不重复累加。同日遇见按词去重，初见取较早日期，复习和易忘记录取较新状态。",
+        "确认后会先结束学习和语音，保存本机快照再合并。已提交的评分保留，未完成的复习批次重新安排。",
+        "支持 cijian-progress-v2 和旧 kotoba-float-progress-v1/v2。1.10.0 及更早版本通过 JSON 迁移，系统权限需要另行设置。"
       ],
       "related": [
         "backup.undo",
         "data.marks",
-        "review.resume"
+        "review.resume",
+        "runtime.surface"
       ],
       "sources": [
         {
           "file": "app/src/main/java/com/myles/cijian/BackupPreview.java",
           "line": 9,
-          "anchor": "BackupPreview"
+          "anchor": "class BackupPreview"
         },
         {
           "file": "app/src/main/java/com/myles/cijian/RestoreSafety.java",
           "line": 11,
-          "anchor": "RestoreSafety"
+          "anchor": "class RestoreSafety"
         },
         {
           "file": "app/src/main/java/com/myles/cijian/MainActivity.java",
-          "line": 780,
+          "line": 1247,
           "anchor": "private void previewRestore"
         },
         {
           "file": "app/src/main/java/com/myles/cijian/BackupFormat.java",
           "line": 4,
-          "anchor": "BackupFormat"
+          "anchor": "class BackupFormat"
+        },
+        {
+          "file": "app/src/main/java/com/myles/cijian/MainActivity.java",
+          "line": 1271,
+          "anchor": "private void runRestore("
+        },
+        {
+          "file": "app/src/main/java/com/myles/cijian/RestoreSafety.java",
+          "line": 54,
+          "anchor": "static synchronized void apply("
+        },
+        {
+          "file": "app/src/main/java/com/myles/cijian/StudySurface.java",
+          "line": 12,
+          "anchor": "static void release()"
         }
       ],
       "keys": [],
       "status": "existing",
-      "path": "词间 1.11.0 · 实际代码结构 / 设置总入口 / 备份与帮助 / 备份、恢复与撤回 / 选择文件 → 验证 → 只读预览 → 确认合并"
+      "path": "词间 · 安卓 2.0.0 / 设置总入口 / 备份与帮助 / 备份、恢复与撤回 / 选择文件 → 验证 → 只读预览 → 确认合并"
     },
     {
       "id": "backup.undo",
       "parent": "backup",
       "title": "撤回上次导入 / 中断恢复",
-      "description": "导入前保存一份私有快照；撤回会同时撤回导入之后新增记录与设置。中断日志支持冷启动回到导入前。",
+      "description": "可撤回最近一次成功导入。撤回会回到那次导入前的记录和设置，也会撤掉导入后新增的学习记录。",
       "route": "",
       "rules": [
-        "只保留最近一次；卸载会删除。不能代替外部备份。",
-        "没有快照时显示原因；失败保留数据并提示重试。"
+        "开始合并前先写入并读回核对本机快照。新导入成功后才替换上一次的撤回点，失败回滚不会顶掉原撤回点。",
+        "导入中断后，重新打开应用会尝试回到这次导入前。撤回中断则会继续恢复同一份快照。如果回滚未完成，应用会暂停写入学习记录，请保留应用数据并重试。",
+        "撤回成功后用掉这份快照。卸载会删除应用内快照，请另存一份外部备份。"
       ],
-      "related": [],
+      "related": [
+        "backup.export",
+        "backup.restore"
+      ],
       "sources": [
         {
           "file": "app/src/main/java/com/myles/cijian/RestoreSafety.java",
           "line": 11,
-          "anchor": "RestoreSafety"
+          "anchor": "class RestoreSafety"
         },
         {
           "file": "app/src/main/java/com/myles/cijian/WordStore.java",
-          "line": 347,
+          "line": 369,
           "anchor": "localSnapshot"
+        },
+        {
+          "file": "app/src/main/java/com/myles/cijian/RestoreSafety.java",
+          "line": 17,
+          "anchor": "private static void prepare("
+        },
+        {
+          "file": "app/src/main/java/com/myles/cijian/RestoreSafety.java",
+          "line": 35,
+          "anchor": "static synchronized void recover("
+        },
+        {
+          "file": "app/src/main/java/com/myles/cijian/RestoreSafety.java",
+          "line": 73,
+          "anchor": "static synchronized void undo("
+        },
+        {
+          "file": "app/src/main/java/com/myles/cijian/WordStore.java",
+          "line": 17,
+          "anchor": "private void requireWritable()"
         }
       ],
       "keys": [],
       "status": "existing",
-      "path": "词间 1.11.0 · 实际代码结构 / 设置总入口 / 备份与帮助 / 备份、恢复与撤回 / 撤回上次导入 / 中断恢复"
+      "path": "词间 · 安卓 2.0.0 / 设置总入口 / 备份与帮助 / 备份、恢复与撤回 / 撤回上次导入 / 中断恢复"
     },
     {
       "id": "help",
@@ -2267,12 +2742,12 @@
         {
           "file": "app/src/main/java/com/myles/cijian/Tutorial.java",
           "line": 7,
-          "anchor": "Tutorial"
+          "anchor": "class Tutorial"
         }
       ],
       "keys": [],
       "status": "existing",
-      "path": "词间 1.11.0 · 实际代码结构 / 设置总入口 / 备份与帮助 / 离线教程与日语基础说明"
+      "path": "词间 · 安卓 2.0.0 / 设置总入口 / 备份与帮助 / 离线教程与日语基础说明"
     },
     {
       "id": "help.kana",
@@ -2288,12 +2763,12 @@
         {
           "file": "app/src/main/java/com/myles/cijian/KanaGuide.java",
           "line": 8,
-          "anchor": "KanaGuide"
+          "anchor": "class KanaGuide"
         }
       ],
       "keys": [],
       "status": "existing",
-      "path": "词间 1.11.0 · 实际代码结构 / 设置总入口 / 备份与帮助 / 离线教程与日语基础说明 / 五十音图与入门读音"
+      "path": "词间 · 安卓 2.0.0 / 设置总入口 / 备份与帮助 / 离线教程与日语基础说明 / 五十音图与入门读音"
     },
     {
       "id": "help.grammar",
@@ -2309,76 +2784,99 @@
         {
           "file": "app/src/main/java/com/myles/cijian/Grammar.java",
           "line": 3,
-          "anchor": "Grammar"
+          "anchor": "class Grammar"
         },
         {
           "file": "app/src/main/java/com/myles/cijian/MainActivity.java",
-          "line": 761,
+          "line": 1223,
           "anchor": "private void grammarGuide()"
         }
       ],
       "keys": [],
       "status": "existing",
-      "path": "词间 1.11.0 · 实际代码结构 / 设置总入口 / 备份与帮助 / 离线教程与日语基础说明 / 词性标记说明"
+      "path": "词间 · 安卓 2.0.0 / 设置总入口 / 备份与帮助 / 离线教程与日语基础说明 / 词性标记说明"
     },
     {
       "id": "help.pitch",
       "parent": "help",
       "title": "音调标记说明与按词高低图",
-      "description": "词库详情、悬浮窗读音行、通用帮助可进入；圈号按拍计算，多个原标记分开展示。",
-      "route": "",
+      "description": "在 App 内连续浏览、悬浮浏览和单词详情，点读音行查看当前词的音调。通用入口解释圈号、拍与多种原始标记。",
+      "route": "设置 → 备份与帮助 → 音调标记说明，或点词头下方的读音行",
       "rules": [
         "只对可可靠配对的假名和原标记画图；缺项、歧义和构词形式不猜。",
         "839 个外来语词源字段保留原文，以已有假名词头朗读。",
         "图不是 TTS 实际音高测量。"
       ],
-      "related": [],
+      "related": [
+        "browse.play",
+        "library.detail",
+        "float.compact"
+      ],
       "sources": [
         {
           "file": "app/src/main/java/com/myles/cijian/PitchGuide.java",
           "line": 10,
-          "anchor": "PitchGuide"
+          "anchor": "class PitchGuide"
         },
         {
           "file": "app/src/main/java/com/myles/cijian/PitchPattern.java",
           "line": 6,
-          "anchor": "PitchPattern"
+          "anchor": "class PitchPattern"
         },
         {
           "file": "app/src/main/java/com/myles/cijian/Pronunciation.java",
           "line": 4,
-          "anchor": "Pronunciation"
+          "anchor": "class Pronunciation"
+        },
+        {
+          "file": "app/src/main/java/com/myles/cijian/BrowseActivity.java",
+          "line": 123,
+          "anchor": "v->PitchGuide.show(this,w)"
+        },
+        {
+          "file": "app/src/main/java/com/myles/cijian/FloatService.java",
+          "line": 523,
+          "anchor": "private void openPitch("
+        },
+        {
+          "file": "app/src/main/java/com/myles/cijian/MainActivity.java",
+          "line": 383,
+          "anchor": "private void wordDialog("
         }
       ],
       "keys": [],
       "status": "existing",
-      "path": "词间 1.11.0 · 实际代码结构 / 设置总入口 / 备份与帮助 / 离线教程与日语基础说明 / 音调标记说明与按词高低图"
+      "path": "词间 · 安卓 2.0.0 / 设置总入口 / 备份与帮助 / 离线教程与日语基础说明 / 音调标记说明与按词高低图"
     },
     {
       "id": "help.tutorial",
-      "parent": "help",
+      "parent": "settings",
       "title": "九个按场景组织的教程",
       "description": "入口位于设置首页；每篇可返回目录、跳转相关设置，发音篇还可打开语音指引。",
-      "route": "",
+      "route": "设置 → 使用教程 · 按场景找答案",
       "rules": [],
-      "related": [],
+      "related": [
+        "help.topic1",
+        "help.topic2",
+        "help.topic9"
+      ],
       "sources": [
         {
           "file": "app/src/main/java/com/myles/cijian/Tutorial.java",
           "line": 7,
-          "anchor": "Tutorial"
+          "anchor": "class Tutorial"
         }
       ],
       "keys": [],
       "status": "existing",
-      "path": "词间 1.11.0 · 实际代码结构 / 设置总入口 / 备份与帮助 / 离线教程与日语基础说明 / 九个按场景组织的教程"
+      "path": "词间 · 安卓 2.0.0 / 设置总入口 / 九个按场景组织的教程"
     },
     {
       "id": "help.topic1",
       "parent": "help.tutorial",
       "title": "第一次使用 · 三步开始",
       "description": "现有离线教程主题，可从教程目录进入并跳转对应设置。",
-      "route": "",
+      "route": "设置 → 使用教程 → 第一次使用 · 三步开始",
       "rules": [],
       "related": [],
       "sources": [
@@ -2390,16 +2888,20 @@
       ],
       "keys": [],
       "status": "existing",
-      "path": "词间 1.11.0 · 实际代码结构 / 设置总入口 / 备份与帮助 / 离线教程与日语基础说明 / 九个按场景组织的教程 / 第一次使用 · 三步开始"
+      "path": "词间 · 安卓 2.0.0 / 设置总入口 / 九个按场景组织的教程 / 第一次使用 · 三步开始"
     },
     {
       "id": "help.topic2",
       "parent": "help.tutorial",
       "title": "悬浮窗 · 移动、翻词与暂停",
-      "description": "现有离线教程主题，可从教程目录进入并跳转对应设置。",
-      "route": "",
+      "description": "结合悬浮窗图标说明如何拖动、滚动、翻词、暂停、朗读、收藏、标记熟悉、撤销与收球。",
+      "route": "设置 → 使用教程 → 悬浮窗 · 移动、翻词与暂停",
       "rules": [],
-      "related": [],
+      "related": [
+        "float.navigation",
+        "float.drag",
+        "float.marks"
+      ],
       "sources": [
         {
           "file": "app/src/main/java/com/myles/cijian/Tutorial.java",
@@ -2409,14 +2911,14 @@
       ],
       "keys": [],
       "status": "existing",
-      "path": "词间 1.11.0 · 实际代码结构 / 设置总入口 / 备份与帮助 / 离线教程与日语基础说明 / 九个按场景组织的教程 / 悬浮窗 · 移动、翻词与暂停"
+      "path": "词间 · 安卓 2.0.0 / 设置总入口 / 九个按场景组织的教程 / 悬浮窗 · 移动、翻词与暂停"
     },
     {
       "id": "help.topic3",
       "parent": "help.tutorial",
       "title": "浏览一遍与认真记忆怎么选",
       "description": "现有离线教程主题，可从教程目录进入并跳转对应设置。",
-      "route": "",
+      "route": "设置 → 使用教程 → 浏览一遍与认真记忆怎么选",
       "rules": [],
       "related": [],
       "sources": [
@@ -2428,14 +2930,14 @@
       ],
       "keys": [],
       "status": "existing",
-      "path": "词间 1.11.0 · 实际代码结构 / 设置总入口 / 备份与帮助 / 离线教程与日语基础说明 / 九个按场景组织的教程 / 浏览一遍与认真记忆怎么选"
+      "path": "词间 · 安卓 2.0.0 / 设置总入口 / 九个按场景组织的教程 / 浏览一遍与认真记忆怎么选"
     },
     {
       "id": "help.topic4",
       "parent": "help.tutorial",
       "title": "易忘词 · 为什么会进出名单",
       "description": "现有离线教程主题，可从教程目录进入并跳转对应设置。",
-      "route": "",
+      "route": "设置 → 使用教程 → 易忘词 · 为什么会进出名单",
       "rules": [],
       "related": [],
       "sources": [
@@ -2447,14 +2949,14 @@
       ],
       "keys": [],
       "status": "existing",
-      "path": "词间 1.11.0 · 实际代码结构 / 设置总入口 / 备份与帮助 / 离线教程与日语基础说明 / 九个按场景组织的教程 / 易忘词 · 为什么会进出名单"
+      "path": "词间 · 安卓 2.0.0 / 设置总入口 / 九个按场景组织的教程 / 易忘词 · 为什么会进出名单"
     },
     {
       "id": "help.topic5",
       "parent": "help.tutorial",
       "title": "搜索、词频与分组",
       "description": "现有离线教程主题，可从教程目录进入并跳转对应设置。",
-      "route": "",
+      "route": "设置 → 使用教程 → 搜索、词频与分组",
       "rules": [],
       "related": [],
       "sources": [
@@ -2466,14 +2968,14 @@
       ],
       "keys": [],
       "status": "existing",
-      "path": "词间 1.11.0 · 实际代码结构 / 设置总入口 / 备份与帮助 / 离线教程与日语基础说明 / 九个按场景组织的教程 / 搜索、词频与分组"
+      "path": "词间 · 安卓 2.0.0 / 设置总入口 / 九个按场景组织的教程 / 搜索、词频与分组"
     },
     {
       "id": "help.topic6",
       "parent": "help.tutorial",
       "title": "朗读与没有 Google Play 的手机",
       "description": "现有离线教程主题，可从教程目录进入并跳转对应设置。",
-      "route": "",
+      "route": "设置 → 使用教程 → 朗读与没有 Google Play 的手机",
       "rules": [],
       "related": [],
       "sources": [
@@ -2485,14 +2987,14 @@
       ],
       "keys": [],
       "status": "existing",
-      "path": "词间 1.11.0 · 实际代码结构 / 设置总入口 / 备份与帮助 / 离线教程与日语基础说明 / 九个按场景组织的教程 / 朗读与没有 Google Play 的手机"
+      "path": "词间 · 安卓 2.0.0 / 设置总入口 / 九个按场景组织的教程 / 朗读与没有 Google Play 的手机"
     },
     {
       "id": "help.topic7",
       "parent": "help.tutorial",
       "title": "锁屏、后台与运行状态",
       "description": "现有离线教程主题，可从教程目录进入并跳转对应设置。",
-      "route": "",
+      "route": "设置 → 使用教程 → 锁屏、后台与运行状态",
       "rules": [],
       "related": [],
       "sources": [
@@ -2504,14 +3006,14 @@
       ],
       "keys": [],
       "status": "existing",
-      "path": "词间 1.11.0 · 实际代码结构 / 设置总入口 / 备份与帮助 / 离线教程与日语基础说明 / 九个按场景组织的教程 / 锁屏、后台与运行状态"
+      "path": "词间 · 安卓 2.0.0 / 设置总入口 / 九个按场景组织的教程 / 锁屏、后台与运行状态"
     },
     {
       "id": "help.topic8",
       "parent": "help.tutorial",
       "title": "备份、换手机与恢复",
       "description": "现有离线教程主题，可从教程目录进入并跳转对应设置。",
-      "route": "",
+      "route": "设置 → 使用教程 → 备份、换手机与恢复",
       "rules": [],
       "related": [],
       "sources": [
@@ -2523,16 +3025,21 @@
       ],
       "keys": [],
       "status": "existing",
-      "path": "词间 1.11.0 · 实际代码结构 / 设置总入口 / 备份与帮助 / 离线教程与日语基础说明 / 九个按场景组织的教程 / 备份、换手机与恢复"
+      "path": "词间 · 安卓 2.0.0 / 设置总入口 / 九个按场景组织的教程 / 备份、换手机与恢复"
     },
     {
       "id": "help.topic9",
       "parent": "help.tutorial",
-      "title": "外观与常见疑问",
-      "description": "现有离线教程主题，可从教程目录进入并跳转对应设置。",
-      "route": "",
+      "title": "语言、外观与常见疑问",
+      "description": "切换语言和主题色，分别调整 App 与悬浮窗字号。介绍位置锁、长词换行、音调入口和恢复浏览进度。",
+      "route": "设置 → 使用教程 → 语言、外观与常见疑问",
       "rules": [],
-      "related": [],
+      "related": [
+        "settings.theme",
+        "settings.appfont",
+        "settings.font",
+        "settings.progress"
+      ],
       "sources": [
         {
           "file": "app/src/main/java/com/myles/cijian/Tutorial.java",
@@ -2542,7 +3049,7 @@
       ],
       "keys": [],
       "status": "existing",
-      "path": "词间 1.11.0 · 实际代码结构 / 设置总入口 / 备份与帮助 / 离线教程与日语基础说明 / 九个按场景组织的教程 / 外观与常见疑问"
+      "path": "词间 · 安卓 2.0.0 / 设置总入口 / 九个按场景组织的教程 / 语言、外观与常见疑问"
     },
     {
       "id": "about",
@@ -2555,23 +3062,24 @@
       "sources": [
         {
           "file": "app/src/main/java/com/myles/cijian/MainActivity.java",
-          "line": 555,
+          "line": 870,
           "anchor": "private void settings6()"
         }
       ],
       "keys": [],
       "status": "existing",
-      "path": "词间 1.11.0 · 实际代码结构 / 设置总入口 / 关于词间 / 版本 / 词库版本 / 更新状态 / 来源授权"
+      "path": "词间 · 安卓 2.0.0 / 设置总入口 / 关于词间 / 版本 / 词库版本 / 更新状态 / 来源授权"
     },
     {
       "id": "settings.deck",
       "parent": "settings.about",
       "title": "词库更新",
-      "description": "默认仅手动检查。可选更新提醒，或非计费网络自动更新。",
+      "description": "默认仅手动检查，支持更新提醒、非计费网络自动下载及离线签名 ZIP 更新。",
       "route": "设置 → 关于词间 → 词库更新",
       "rules": [
-        "自动检查在打开应用时进行，间隔至少 24 小时。只向 GitHub 获取公开版本和文本词表。",
-        "学习中暂缓更新。网络中断或校验失败时继续使用本机词库。"
+        "打开应用时可检查公开版本，自动检查通常间隔至少 24 小时。提醒模式由你决定是否下载。",
+        "自动下载词表前再次确认更新偏好和非计费网络，并通过已确认的网络获取词表。检查版本和读取元数据仍可能使用流量。",
+        "学习中暂缓安装。连接中断、格式异常或校验失败时继续使用本机词库。手动下载请留意当前网络。"
       ],
       "related": [
         "data.update",
@@ -2580,13 +3088,23 @@
       "sources": [
         {
           "file": "app/src/main/java/com/myles/cijian/DeckNetwork.java",
-          "line": 21,
+          "line": 19,
           "anchor": "final class DeckNetwork"
         },
         {
           "file": "app/src/main/java/com/myles/cijian/MainActivity.java",
-          "line": 525,
+          "line": 833,
           "anchor": "private void deckControls()"
+        },
+        {
+          "file": "app/src/main/java/com/myles/cijian/DeckNetwork.java",
+          "line": 60,
+          "anchor": "static void request("
+        },
+        {
+          "file": "app/src/main/java/com/myles/cijian/DeckNetwork.java",
+          "line": 202,
+          "anchor": "private static String download("
         }
       ],
       "keys": [
@@ -2595,7 +3113,43 @@
         "deck.available"
       ],
       "status": "existing",
-      "path": "词间 1.11.0 · 实际代码结构 / 设置总入口 / 关于词间 / 词库更新"
+      "path": "词间 · 安卓 2.0.0 / 设置总入口 / 关于词间 / 词库更新"
+    },
+    {
+      "id": "settings.offlineDeck",
+      "parent": "settings.deck",
+      "title": "从文件更新词库",
+      "description": "无法访问 GitHub 时，通过系统文件选择器打开词间发布的签名 ZIP，无需解压。",
+      "route": "设置 → 关于词间 → 词库更新 → 从文件更新词库",
+      "rules": [
+        "校验签名、许可和词表摘要后显示新旧版本，确认时重新读取核对。仅允许较新的版本。",
+        "只处理词间签名的文字词库，学习备份仍在「备份与帮助」中导入。"
+      ],
+      "related": [
+        "library.archive",
+        "data.update",
+        "backup.restore"
+      ],
+      "sources": [
+        {
+          "file": "app/src/main/java/com/myles/cijian/OfflineDeck.java",
+          "line": 12,
+          "anchor": "final class OfflineDeck"
+        },
+        {
+          "file": "app/src/main/java/com/myles/cijian/DeckNetwork.java",
+          "line": 120,
+          "anchor": "static void fromFile("
+        },
+        {
+          "file": "app/src/main/java/com/myles/cijian/MainActivity.java",
+          "line": 792,
+          "anchor": "private void importDeck("
+        }
+      ],
+      "keys": [],
+      "status": "existing",
+      "path": "词间 · 安卓 2.0.0 / 设置总入口 / 关于词间 / 词库更新 / 从文件更新词库"
     },
     {
       "id": "runtime",
@@ -2609,12 +3163,12 @@
         {
           "file": "app/src/main/java/com/myles/cijian/FloatService.java",
           "line": 19,
-          "anchor": "FloatService"
+          "anchor": "class FloatService"
         }
       ],
       "keys": [],
       "status": "existing",
-      "path": "词间 1.11.0 · 实际代码结构 / 跨页面的运行规则"
+      "path": "词间 · 安卓 2.0.0 / 跨页面的运行规则"
     },
     {
       "id": "runtime.permissions",
@@ -2628,17 +3182,17 @@
         {
           "file": "app/src/main/java/com/myles/cijian/Diagnostics.java",
           "line": 10,
-          "anchor": "Diagnostics"
+          "anchor": "class Diagnostics"
         },
         {
           "file": "app/src/main/java/com/myles/cijian/BootReceiver.java",
           "line": 11,
-          "anchor": "BootReceiver"
+          "anchor": "class BootReceiver"
         }
       ],
       "keys": [],
       "status": "existing",
-      "path": "词间 1.11.0 · 实际代码结构 / 跨页面的运行规则 / 悬浮显示 / 通知 / 系统后台权限"
+      "path": "词间 · 安卓 2.0.0 / 跨页面的运行规则 / 悬浮显示 / 通知 / 系统后台权限"
     },
     {
       "id": "runtime.boot",
@@ -2648,7 +3202,8 @@
       "route": "",
       "rules": [
         "不因为收球或锁屏听词已开启就绕过暂停。",
-        "实际请求朗读时才提升后台媒体播放类型，处理 Android 15 的音频资格。"
+        "实际请求朗读时才提升后台媒体播放类型，处理 Android 15 的音频资格。",
+        "系统限制启动时，应用保存失败状态；有通知权限时可另发启动提醒。关闭自启动或下次正常进入悬浮学习后清理对应提醒。"
       ],
       "related": [
         "settings.boot",
@@ -2658,17 +3213,27 @@
         {
           "file": "app/src/main/java/com/myles/cijian/BootReceiver.java",
           "line": 11,
-          "anchor": "BootReceiver"
+          "anchor": "class BootReceiver"
         },
         {
           "file": "app/src/main/java/com/myles/cijian/FloatService.java",
-          "line": 215,
+          "line": 253,
           "anchor": "private boolean prepareAudio()"
+        },
+        {
+          "file": "app/src/main/java/com/myles/cijian/BootReceiver.java",
+          "line": 13,
+          "anchor": "static void clearReminder("
+        },
+        {
+          "file": "app/src/main/java/com/myles/cijian/FloatService.java",
+          "line": 147,
+          "anchor": "public int onStartCommand("
         }
       ],
       "keys": [],
       "status": "existing",
-      "path": "词间 1.11.0 · 实际代码结构 / 跨页面的运行规则 / 自动启动：先显示并暂停"
+      "path": "词间 · 安卓 2.0.0 / 跨页面的运行规则 / 自动启动：先显示并暂停"
     },
     {
       "id": "runtime.rules",
@@ -2688,18 +3253,23 @@
       "sources": [
         {
           "file": "app/src/main/java/com/myles/cijian/FloatService.java",
-          "line": 174,
+          "line": 206,
           "anchor": "private boolean canCycle()"
         },
         {
           "file": "app/src/main/java/com/myles/cijian/FloatService.java",
-          "line": 86,
+          "line": 93,
           "anchor": "private boolean canPresent()"
+        },
+        {
+          "file": "app/src/main/java/com/myles/cijian/FloatService.java",
+          "line": 97,
+          "anchor": "private void syncScreen()"
         }
       ],
       "keys": [],
       "status": "existing",
-      "path": "词间 1.11.0 · 实际代码结构 / 跨页面的运行规则 / 自动切词的条件交集"
+      "path": "词间 · 安卓 2.0.0 / 跨页面的运行规则 / 自动切词的条件交集"
     },
     {
       "id": "runtime.interrupt",
@@ -2707,23 +3277,30 @@
       "title": "耳机断开 / 音频抢占 / 合成失败 / 超时",
       "description": "停止当前声音并暂停轮换，保留词，手动继续；缺中文只跳过中文。切换到另一处朗读会交接声音所有权。",
       "route": "",
-      "rules": [],
+      "rules": [
+        "日语朗读报错或超时时停止本次播放。中文单段无法发声时会跳过，后续日语仍可继续。"
+      ],
       "related": [],
       "sources": [
         {
           "file": "app/src/main/java/com/myles/cijian/AudioGuard.java",
           "line": 9,
-          "anchor": "AudioGuard"
+          "anchor": "class AudioGuard"
         },
         {
           "file": "app/src/main/java/com/myles/cijian/Speech.java",
-          "line": 9,
-          "anchor": "Speech"
+          "line": 14,
+          "anchor": "class Speech"
+        },
+        {
+          "file": "app/src/main/java/com/myles/cijian/Speech.java",
+          "line": 86,
+          "anchor": "private void playbackFailed("
         }
       ],
       "keys": [],
       "status": "existing",
-      "path": "词间 1.11.0 · 实际代码结构 / 跨页面的运行规则 / 耳机断开 / 音频抢占 / 合成失败 / 超时"
+      "path": "词间 · 安卓 2.0.0 / 跨页面的运行规则 / 耳机断开 / 音频抢占 / 合成失败 / 超时"
     },
     {
       "id": "runtime.recovery",
@@ -2731,23 +3308,30 @@
       "title": "进程重建 / 解锁 / 旋转 / 用户停止",
       "description": "恢复有效的球／卡片、暂停和当前词；主动停止后不会被 sticky 恢复；旋转重建布局，复习独立保存批次。",
       "route": "",
-      "rules": [],
+      "rules": [
+        "启动悬浮服务前检查显示权限，若系统拒绝启动则停止此次服务。解锁后按当前学习模式恢复显示。"
+      ],
       "related": [],
       "sources": [
         {
           "file": "app/src/main/java/com/myles/cijian/FloatService.java",
           "line": 19,
-          "anchor": "FloatService"
+          "anchor": "class FloatService"
         },
         {
           "file": "app/src/main/java/com/myles/cijian/ReviewActivity.java",
           "line": 10,
-          "anchor": "ReviewActivity"
+          "anchor": "class ReviewActivity"
+        },
+        {
+          "file": "app/src/main/java/com/myles/cijian/FloatService.java",
+          "line": 97,
+          "anchor": "private void syncScreen()"
         }
       ],
       "keys": [],
       "status": "existing",
-      "path": "词间 1.11.0 · 实际代码结构 / 跨页面的运行规则 / 进程重建 / 解锁 / 旋转 / 用户停止"
+      "path": "词间 · 安卓 2.0.0 / 跨页面的运行规则 / 进程重建 / 解锁 / 旋转 / 用户停止"
     },
     {
       "id": "data",
@@ -2761,33 +3345,33 @@
         {
           "file": "app/src/main/java/com/myles/cijian/WordStore.java",
           "line": 14,
-          "anchor": "WordStore"
+          "anchor": "class WordStore"
         },
         {
           "file": "app/src/main/java/com/myles/cijian/Word.java",
           "line": 5,
-          "anchor": "Word"
+          "anchor": "class Word"
         },
         {
           "file": "app/src/main/java/com/myles/cijian/Prefs.java",
           "line": 6,
-          "anchor": "Prefs"
+          "anchor": "class Prefs"
         },
         {
           "file": "app/src/main/java/com/myles/cijian/Async.java",
           "line": 8,
-          "anchor": "Async"
+          "anchor": "class Async"
         }
       ],
       "keys": [],
       "status": "existing",
-      "path": "词间 1.11.0 · 实际代码结构 / 共用数据与统计口径"
+      "path": "词间 · 安卓 2.0.0 / 共用数据与统计口径"
     },
     {
       "id": "data.deck",
       "parent": "data",
       "title": "内置 SQLite 词库",
-      "description": "内置 10,654 词，N5 807、N4 757、N3 1818、N2 3214、N1 4058。包含词义、简繁、词性、音型、词频、第一条例句和备注。",
+      "description": "内置 egg rolls 26.12.22_5 的 11,055 个学习词条，N5 802、N4 758、N3 1,953、N2 3,756、N1 3,786。保留日语词、简繁释义、词性、音型、词频、第一条例句和备注。另有 221 个旧词单独存放。",
       "route": "",
       "rules": [],
       "related": [],
@@ -2795,17 +3379,17 @@
         {
           "file": "app/src/main/java/com/myles/cijian/Word.java",
           "line": 5,
-          "anchor": "Word"
+          "anchor": "class Word"
         },
         {
           "file": "app/src/main/java/com/myles/cijian/Frequency.java",
           "line": 3,
-          "anchor": "Frequency"
+          "anchor": "class Frequency"
         }
       ],
       "keys": [],
       "status": "existing",
-      "path": "词间 1.11.0 · 实际代码结构 / 共用数据与统计口径 / 内置 SQLite 词库"
+      "path": "词间 · 安卓 2.0.0 / 共用数据与统计口径 / 内置 SQLite 词库"
     },
     {
       "id": "data.evidence",
@@ -2826,18 +3410,18 @@
       "sources": [
         {
           "file": "app/src/main/java/com/myles/cijian/WordStore.java",
-          "line": 95,
+          "line": 110,
           "anchor": "synchronized void seen("
         },
         {
           "file": "app/src/main/java/com/myles/cijian/WordStore.java",
-          "line": 246,
+          "line": 264,
           "anchor": "synchronized void rate("
         }
       ],
       "keys": [],
       "status": "existing",
-      "path": "词间 1.11.0 · 实际代码结构 / 共用数据与统计口径 / 遇见、初见、正式新学和评分分别记录"
+      "path": "词间 · 安卓 2.0.0 / 共用数据与统计口径 / 遇见、初见、正式新学和评分分别记录"
     },
     {
       "id": "data.marks",
@@ -2850,20 +3434,20 @@
       "sources": [
         {
           "file": "app/src/main/java/com/myles/cijian/WordStore.java",
-          "line": 51,
-          "anchor": "mark_changes"
+          "line": 56,
+          "anchor": "CREATE TABLE IF NOT EXISTS mark_changes"
         },
         {
           "file": "app/src/main/java/com/myles/cijian/RestoreSafety.java",
           "line": 11,
-          "anchor": "RestoreSafety"
+          "anchor": "class RestoreSafety"
         }
       ],
       "keys": [
         "mark_changes"
       ],
       "status": "existing",
-      "path": "词间 1.11.0 · 实际代码结构 / 共用数据与统计口径 / 收藏 / 手动熟悉及各自修改时间"
+      "path": "词间 · 安卓 2.0.0 / 共用数据与统计口径 / 收藏 / 手动熟悉及各自修改时间"
     },
     {
       "id": "data.weak",
@@ -2877,17 +3461,17 @@
         {
           "file": "app/src/main/java/com/myles/cijian/WeakWords.java",
           "line": 6,
-          "anchor": "WeakWords"
+          "anchor": "class WeakWords"
         },
         {
           "file": "app/src/main/java/com/myles/cijian/WordStore.java",
           "line": 14,
-          "anchor": "WordStore"
+          "anchor": "class WordStore"
         }
       ],
       "keys": [],
       "status": "existing",
-      "path": "词间 1.11.0 · 实际代码结构 / 共用数据与统计口径 / 易忘词的独立跨日证据"
+      "path": "词间 · 安卓 2.0.0 / 共用数据与统计口径 / 易忘词的独立跨日证据"
     },
     {
       "id": "data.drafts",
@@ -2901,17 +3485,17 @@
         {
           "file": "app/src/main/java/com/myles/cijian/ReviewDraft.java",
           "line": 7,
-          "anchor": "ReviewDraft"
+          "anchor": "class ReviewDraft"
         },
         {
           "file": "app/src/main/java/com/myles/cijian/WordStore.java",
-          "line": 207,
+          "line": 225,
           "anchor": "saveDraft"
         }
       ],
       "keys": [],
       "status": "existing",
-      "path": "词间 1.11.0 · 实际代码结构 / 共用数据与统计口径 / 复习批次与原子评分"
+      "path": "词间 · 安卓 2.0.0 / 共用数据与统计口径 / 复习批次与原子评分"
     },
     {
       "id": "data.scope",
@@ -2925,17 +3509,17 @@
         {
           "file": "app/src/main/java/com/myles/cijian/ScopeMemory.java",
           "line": 6,
-          "anchor": "ScopeMemory"
+          "anchor": "class ScopeMemory"
         },
         {
           "file": "app/src/main/java/com/myles/cijian/ShuffleDeck.java",
           "line": 7,
-          "anchor": "ShuffleDeck"
+          "anchor": "class ShuffleDeck"
         },
         {
           "file": "app/src/main/java/com/myles/cijian/StudySession.java",
           "line": 5,
-          "anchor": "StudySession"
+          "anchor": "class StudySession"
         }
       ],
       "keys": [
@@ -2945,7 +3529,7 @@
         "currentId"
       ],
       "status": "existing",
-      "path": "词间 1.11.0 · 实际代码结构 / 共用数据与统计口径 / 按范围保存组号、顺序和随机位置"
+      "path": "词间 · 安卓 2.0.0 / 共用数据与统计口径 / 按范围保存组号、顺序和随机位置"
     },
     {
       "id": "data.session",
@@ -2954,19 +3538,20 @@
       "description": "SharedPreferences 保存外观、范围、语音、坐标与服务状态。备份只导出允许的设置，不把运行中的服务当作可迁移环境。",
       "route": "",
       "rules": [
-        "已核对偏好读取接口：learningStyle、focusNewTarget、reverseRecall、speechRate、speechGap、level、dailyNewTarget、showFirstPass、accent、customColor、theme、ballAudio、lockAudio、frequency、meaningLines、positionLocked、snapEdges、autoStart、intervalMillis、intervalLabel、width、alpha、shuffle、hideFamiliar、favoritesOnly、studyMode、effectiveHideFamiliar、groupMode、groupSize、wordRepeats、exampleRepeats、readChinese、readExample、speakOnFlip、wordSize、readingSize、meaningSize、autoSpeak、conceal、traditional。"
+        "浏览与复习共用学习范围设置，浏览位置和正式复习草稿分别保存。",
+        "语音引擎选择、词库联网更新偏好与悬浮服务运行状态留在当前设备。"
       ],
       "related": [],
       "sources": [
         {
           "file": "app/src/main/java/com/myles/cijian/Prefs.java",
           "line": 6,
-          "anchor": "Prefs"
+          "anchor": "class Prefs"
         },
         {
           "file": "app/src/main/java/com/myles/cijian/BackupSettings.java",
           "line": 7,
-          "anchor": "BackupSettings"
+          "anchor": "class BackupSettings"
         }
       ],
       "keys": [
@@ -2975,34 +3560,57 @@
         "session.collapsed"
       ],
       "status": "existing",
-      "path": "词间 1.11.0 · 实际代码结构 / 共用数据与统计口径 / 本地偏好与会话状态"
+      "path": "词间 · 安卓 2.0.0 / 共用数据与统计口径 / 本地偏好与会话状态"
     },
     {
       "id": "data.update",
       "parent": "data",
       "title": "词库校验与历史保留",
-      "description": "词间随安装包提供基础库，也支持用户主动从 egg rolls 官方发布更新。用稳定 ID 匹配，在事务中只更换词条和来源。",
+      "description": "随安装包提供基础词库，也可从 egg rolls 官方仓库更新。词间下载文本与来源信息，按稳定 ID 对应已有记录，只在校验通过后替换词条和来源。",
       "route": "",
       "rules": [
-        "拒绝未通过校验、格式未知或旧 ID 缺失的下载。学习记录不随下载覆盖。"
+        "按日期和修订号比较正式版本。检查来源、授权、摘要、字段和分级。旧 ID 保留不足 90% 或新库中旧 ID 不足一半时拒绝安装。",
+        "获取词表和安装分开进行。安装前再次检查学习状态，自动更新还会复核更新开关。"
       ],
-      "related": [],
+      "related": [
+        "settings.deck"
+      ],
       "sources": [
         {
           "file": "app/src/main/java/com/myles/cijian/DeckUpdater.java",
           "line": 10,
-          "anchor": "DeckUpdater"
+          "anchor": "class DeckUpdater"
+        },
+        {
+          "file": "app/src/main/java/com/myles/cijian/DeckNetwork.java",
+          "line": 281,
+          "anchor": "static String convert("
+        },
+        {
+          "file": "app/src/main/java/com/myles/cijian/WordStore.java",
+          "line": 163,
+          "anchor": "synchronized void installOnline("
+        },
+        {
+          "file": "app/src/main/java/com/myles/cijian/DeckUpdater.java",
+          "line": 39,
+          "anchor": "static void apply("
+        },
+        {
+          "file": "app/src/main/java/com/myles/cijian/DeckVersion.java",
+          "line": 8,
+          "anchor": "final class DeckVersion"
         }
       ],
       "keys": [],
       "status": "existing",
-      "path": "词间 1.11.0 · 实际代码结构 / 共用数据与统计口径 / 词库校验与历史保留"
+      "path": "词间 · 安卓 2.0.0 / 共用数据与统计口径 / 词库校验与历史保留"
     },
     {
       "id": "bounds",
       "parent": "app",
       "title": "当前未提供的能力",
-      "description": "把未实现边界和未来提案单列，避免把讨论过的功能误当作现有功能。",
+      "description": "以下功能不在安卓 2.0.0 中提供。",
       "route": "",
       "rules": [],
       "related": [],
@@ -3010,18 +3618,18 @@
         {
           "file": "app/src/main/java/com/myles/cijian/MainActivity.java",
           "line": 18,
-          "anchor": "MainActivity"
+          "anchor": "class MainActivity"
         }
       ],
       "keys": [],
       "status": "boundary",
-      "path": "词间 1.11.0 · 实际代码结构 / 当前未提供的能力"
+      "path": "词间 · 安卓 2.0.0 / 当前未提供的能力"
     },
     {
       "id": "bounds.import",
       "parent": "bounds",
       "title": "用户导入 CSV / TSV 自建词库",
-      "description": "在 1.7.5 当前应用源码和界面中未找到用户词库文件导入或模板入口；可编辑的自选组仍只是内置词的选择。",
+      "description": "当前没有自建词库文件导入或模板入口。自选组从已有词库勾选，学习记录恢复读取 JSON，egg rolls 更新走专门的词库更新入口。",
       "route": "",
       "rules": [],
       "related": [
@@ -3032,17 +3640,17 @@
         {
           "file": "app/src/main/java/com/myles/cijian/MainActivity.java",
           "line": 18,
-          "anchor": "MainActivity"
+          "anchor": "class MainActivity"
         },
         {
           "file": "app/src/main/java/com/myles/cijian/DeckUpdater.java",
           "line": 10,
-          "anchor": "DeckUpdater"
+          "anchor": "class DeckUpdater"
         }
       ],
       "keys": [],
       "status": "missing",
-      "path": "词间 1.11.0 · 实际代码结构 / 当前未提供的能力 / 用户导入 CSV / TSV 自建词库"
+      "path": "词间 · 安卓 2.0.0 / 当前未提供的能力 / 用户导入 CSV / TSV 自建词库"
     },
     {
       "id": "bounds.grammar",
@@ -3056,23 +3664,23 @@
         {
           "file": "app/src/main/java/com/myles/cijian/Grammar.java",
           "line": 3,
-          "anchor": "Grammar"
+          "anchor": "class Grammar"
         },
         {
           "file": "app/src/main/java/com/myles/cijian/MainActivity.java",
           "line": 18,
-          "anchor": "MainActivity"
+          "anchor": "class MainActivity"
         }
       ],
       "keys": [],
       "status": "missing",
-      "path": "词间 1.11.0 · 实际代码结构 / 当前未提供的能力 / 完整语法课程 / 活用练习"
+      "path": "词间 · 安卓 2.0.0 / 当前未提供的能力 / 完整语法课程 / 活用练习"
     },
     {
       "id": "bounds.english",
       "parent": "bounds",
       "title": "英文释义与英文学习词库",
-      "description": "1.9.5 提供英文／日文菜单和说明，词库仍为中文释义。没有恢复英文释义、英文例句或英语学习库；1.5.5 中英尝试仍独立归档。",
+      "description": "界面可选择英语或日语，词库仍为日语词条和中文释义。未提供英文释义、英文例句或英语学习库。",
       "route": "",
       "rules": [],
       "related": [],
@@ -3080,41 +3688,44 @@
         {
           "file": "app/src/main/java/com/myles/cijian/Prefs.java",
           "line": 6,
-          "anchor": "Prefs"
+          "anchor": "class Prefs"
         },
         {
           "file": "app/src/main/java/com/myles/cijian/MainActivity.java",
           "line": 18,
-          "anchor": "MainActivity"
+          "anchor": "class MainActivity"
         }
       ],
       "keys": [],
       "status": "boundary",
-      "path": "词间 1.11.0 · 实际代码结构 / 当前未提供的能力 / 英文释义与英文学习词库"
+      "path": "词间 · 安卓 2.0.0 / 当前未提供的能力 / 英文释义与英文学习词库"
     },
     {
       "id": "bounds.offline",
       "parent": "bounds",
       "title": "内置真人录音 / 离线语音包",
-      "description": "主程序没有捆绑声音模型，语音由外置 TTS 提供；文字和本机学习记录可离线。",
+      "description": "词间不附带录音或语音模型。文字与学习记录可离线使用，朗读能否离线取决于所选的日语和中文引擎及声音数据。",
       "route": "",
       "rules": [],
-      "related": [],
+      "related": [
+        "speech.engine",
+        "speech.tests"
+      ],
       "sources": [
         {
           "file": "app/src/main/java/com/myles/cijian/Speech.java",
-          "line": 9,
-          "anchor": "Speech"
+          "line": 14,
+          "anchor": "class Speech"
         },
         {
           "file": "app/src/main/java/com/myles/cijian/MainActivity.java",
           "line": 18,
-          "anchor": "MainActivity"
+          "anchor": "class MainActivity"
         }
       ],
       "keys": [],
       "status": "boundary",
-      "path": "词间 1.11.0 · 实际代码结构 / 当前未提供的能力 / 内置真人录音 / 离线语音包"
+      "path": "词间 · 安卓 2.0.0 / 当前未提供的能力 / 内置真人录音 / 离线语音包"
     },
     {
       "id": "bounds.sync",
@@ -3128,23 +3739,23 @@
         {
           "file": "app/src/main/java/com/myles/cijian/BackupFiles.java",
           "line": 11,
-          "anchor": "BackupFiles"
+          "anchor": "class BackupFiles"
         },
         {
           "file": "app/src/main/java/com/myles/cijian/MainActivity.java",
           "line": 18,
-          "anchor": "MainActivity"
+          "anchor": "class MainActivity"
         }
       ],
       "keys": [],
       "status": "boundary",
-      "path": "词间 1.11.0 · 实际代码结构 / 当前未提供的能力 / 账号 / 自动云同步 / 社区"
+      "path": "词间 · 安卓 2.0.0 / 当前未提供的能力 / 账号 / 自动云同步 / 社区"
     },
     {
       "id": "inspect",
       "parent": "app",
       "title": "需要一起审阅的结构问题",
-      "description": "以下是本次代码梳理发现的产品问题，不是已经承诺实现的新功能。",
+      "description": "这些问题用于理解功能边界与实际行为。",
       "route": "",
       "rules": [],
       "related": [],
@@ -3152,18 +3763,18 @@
         {
           "file": "app/src/main/java/com/myles/cijian/MainActivity.java",
           "line": 18,
-          "anchor": "MainActivity"
+          "anchor": "class MainActivity"
         }
       ],
       "keys": [],
       "status": "inspect",
-      "path": "词间 1.11.0 · 实际代码结构 / 需要一起审阅的结构问题"
+      "path": "词间 · 安卓 2.0.0 / 需要一起审阅的结构问题"
     },
     {
       "id": "inspect.scope",
       "parent": "inspect",
       "title": "浏览当前组与正式任务范围不一致",
-      "description": "代码明确让正式任务忽略固定组页和跳过熟悉词。这是现有规则，应决定是否符合未来两种界面的心智。",
+      "description": "正式任务按学习范围安排。固定组当前页与跳过熟悉词只限制浏览，因此两处词数可能不同。",
       "route": "",
       "rules": [],
       "related": [
@@ -3174,17 +3785,17 @@
         {
           "file": "app/src/main/java/com/myles/cijian/StudySession.java",
           "line": 5,
-          "anchor": "StudySession"
+          "anchor": "class StudySession"
         },
         {
           "file": "app/src/main/java/com/myles/cijian/StudyTasks.java",
           "line": 5,
-          "anchor": "StudyTasks"
+          "anchor": "class StudyTasks"
         }
       ],
       "keys": [],
       "status": "inspect",
-      "path": "词间 1.11.0 · 实际代码结构 / 需要一起审阅的结构问题 / 浏览当前组与正式任务范围不一致"
+      "path": "词间 · 安卓 2.0.0 / 需要一起审阅的结构问题 / 浏览当前组与正式任务范围不一致"
     },
     {
       "id": "inspect.evidence",
@@ -3201,28 +3812,28 @@
         {
           "file": "app/src/main/java/com/myles/cijian/MainActivity.java",
           "line": 18,
-          "anchor": "MainActivity"
+          "anchor": "class MainActivity"
         },
         {
           "file": "app/src/main/java/com/myles/cijian/ReviewActivity.java",
           "line": 10,
-          "anchor": "ReviewActivity"
+          "anchor": "class ReviewActivity"
         },
         {
           "file": "app/src/main/java/com/myles/cijian/FloatService.java",
           "line": 19,
-          "anchor": "FloatService"
+          "anchor": "class FloatService"
         }
       ],
       "keys": [],
       "status": "inspect",
-      "path": "词间 1.11.0 · 实际代码结构 / 需要一起审阅的结构问题 / “看过一个词”在不同入口的统计不同"
+      "path": "词间 · 安卓 2.0.0 / 需要一起审阅的结构问题 / “看过一个词”在不同入口的统计不同"
     },
     {
       "id": "inspect.import",
       "parent": "inspect",
-      "title": "历史讨论与实际交付边界需要对照",
-      "description": "曾讨论用户自建词库；1.7 未发现对应导入入口。需先确认是否列入以后需求，不能把自选组当成已完成导入。",
+      "title": "自选组和词库导入",
+      "description": "自选组用于筛选现有词条。应用暂不支持从 CSV 或 TSV 导入新词库。",
       "route": "",
       "rules": [],
       "related": [
@@ -3232,30 +3843,41 @@
         {
           "file": "app/src/main/java/com/myles/cijian/MainActivity.java",
           "line": 18,
-          "anchor": "MainActivity"
+          "anchor": "class MainActivity"
         },
         {
           "file": "app/src/main/java/com/myles/cijian/DeckUpdater.java",
           "line": 10,
-          "anchor": "DeckUpdater"
+          "anchor": "class DeckUpdater"
         }
       ],
       "keys": [],
       "status": "inspect",
-      "path": "词间 1.11.0 · 实际代码结构 / 需要一起审阅的结构问题 / 历史讨论与实际交付边界需要对照"
+      "path": "词间 · 安卓 2.0.0 / 需要一起审阅的结构问题 / 自选组和词库导入"
     },
     {
       "id": "plan",
       "parent": "app",
-      "title": "1.7.5 本轮实施",
-      "description": "1.7.5 已授权开发，具体改进及验收状态以修改清单.md 和开发与验收文档为准。",
+      "title": "学习方式与界面选择",
+      "description": "安卓 2.0.0 提供两种节奏、两种界面和独立的四选一练习。本次调整排版、图形和入口呈现，沿用原有学习证据和复习排程。",
       "route": "",
       "rules": [],
       "related": [],
-      "sources": [],
+      "sources": [
+        {
+          "file": "app/src/main/java/com/myles/cijian/MainActivity.java",
+          "line": 151,
+          "anchor": "private void home()"
+        },
+        {
+          "file": "app/src/main/java/com/myles/cijian/MainActivity.java",
+          "line": 1147,
+          "anchor": "private void reviewPage()"
+        }
+      ],
       "keys": [],
       "status": "existing",
-      "path": "词间 1.11.0 · 实际代码结构 / 1.7.5 本轮实施"
+      "path": "词间 · 安卓 2.0.0 / 学习方式与界面选择"
     },
     {
       "id": "plan.dual",
@@ -3276,48 +3898,111 @@
         "inspect.scope",
         "inspect.evidence"
       ],
-      "sources": [],
-      "keys": [],
-      "status": "existing",
-      "path": "词间 1.11.0 · 实际代码结构 / 1.7.5 本轮实施 / 两种节奏 × 两种界面"
-    },
-    {
-      "id": "data.helpers",
-      "parent": "data",
-      "title": "公共布局、基础组件与兼容实现",
-      "description": "通用选择面板、主题排版等公共组件影响多个界面；不构成独立学习模式。",
-      "route": "",
-      "rules": [],
-      "related": [],
       "sources": [
         {
-          "file": "app/src/main/java/com/myles/cijian/ChoiceSpinner.java",
-          "line": 11,
-          "anchor": "ChoiceSpinner"
+          "file": "app/src/main/java/com/myles/cijian/StudySession.java",
+          "line": 5,
+          "anchor": "class StudySession"
         },
         {
-          "file": "app/src/main/java/com/myles/cijian/Ui.java",
-          "line": 13,
-          "anchor": "Ui"
+          "file": "app/src/main/java/com/myles/cijian/ScopeMemory.java",
+          "line": 6,
+          "anchor": "class ScopeMemory"
+        },
+        {
+          "file": "app/src/main/java/com/myles/cijian/ReviewFlow.java",
+          "line": 9,
+          "anchor": "class ReviewFlow"
+        },
+        {
+          "file": "app/src/main/java/com/myles/cijian/ReviewDraft.java",
+          "line": 7,
+          "anchor": "class ReviewDraft"
         }
       ],
       "keys": [],
       "status": "existing",
-      "path": "词间 1.11.0 · 实际代码结构 / 共用数据与统计口径 / 公共布局、基础组件与兼容实现"
+      "path": "词间 · 安卓 2.0.0 / 学习方式与界面选择 / 两种节奏 × 两种界面"
+    },
+    {
+      "id": "data.helpers",
+      "parent": "data",
+      "title": "布局、图标与主题组件",
+      "description": "同一套布局、图标和主题用于主页面、学习卡与悬浮窗。组件只负责呈现，学习范围、复习批次与统计沿用各自的数据来源。",
+      "route": "",
+      "rules": [
+        "Ui 统一颜色、按钮和按压反馈。Journal 处理四页导航、筛选与列表标签，ChoiceSpinner 显示随主题变化的可滚动选项。",
+        "Folio 绘制日夜山景，Glyph 绘制操作图标。启动图标来自项目内的矢量资源。",
+        "StudyLayout 整理浏览、回忆与四选一的正文、例句和操作区域。FloatingStyle 为真实悬浮窗和静态预览提供公共样式。"
+      ],
+      "related": [
+        "settings.theme",
+        "home.preview",
+        "browse.play",
+        "review.card",
+        "review.quiz"
+      ],
+      "sources": [
+        {
+          "file": "app/src/main/java/com/myles/cijian/ChoiceSpinner.java",
+          "line": 11,
+          "anchor": "class ChoiceSpinner"
+        },
+        {
+          "file": "app/src/main/java/com/myles/cijian/Ui.java",
+          "line": 13,
+          "anchor": "class Ui"
+        },
+        {
+          "file": "app/src/main/java/com/myles/cijian/Journal.java",
+          "line": 12,
+          "anchor": "final class Journal"
+        },
+        {
+          "file": "app/src/main/java/com/myles/cijian/Folio.java",
+          "line": 8,
+          "anchor": "final class Folio"
+        },
+        {
+          "file": "app/src/main/java/com/myles/cijian/Glyph.java",
+          "line": 17,
+          "anchor": "final class Glyph"
+        },
+        {
+          "file": "app/src/main/java/com/myles/cijian/StudyLayout.java",
+          "line": 11,
+          "anchor": "final class StudyLayout"
+        },
+        {
+          "file": "app/src/main/java/com/myles/cijian/FloatingStyle.java",
+          "line": 20,
+          "anchor": "final class FloatingStyle"
+        }
+      ],
+      "keys": [],
+      "status": "existing",
+      "path": "词间 · 安卓 2.0.0 / 共用数据与统计口径 / 布局、图标与主题组件"
     },
     {
       "id": "browse.play",
       "parent": "home",
       "title": "App 内连续浏览",
       "description": "无需悬浮权限，显示词头、词性、释义与例句；上一词／下一词按钮或学习页面任意位置左右滑动、暂停、朗读、收藏熟悉及换组。Aa可就近调整App内学习字号。",
-      "route": "App 内连续浏览",
+      "route": "学习 → 浏览一遍 → App 内连续浏览",
       "rules": [
-        "顶部、收藏／熟悉及底部操作按钮留4dp间距，按钮权重和最小触摸高度保留。"
+        "顶部、收藏／熟悉及底部操作按钮留4dp间距，按钮权重和最小触摸高度保留。",
+        "词卡显示当前组、位置和等级。词头独占一行区域，长词按需要换行，读音、音型和词性在下方。",
+        "点读音行看音调说明，点释义区域隐藏或揭晓。揭晓后，有例句的词会显示日文和译文，可单独朗读或停止例句。",
+        "顶部可返回、转到悬浮窗或调整字号。底部保留上一词、播放或暂停、朗读和下一词，中间词卡可以纵向滚动。"
       ],
       "related": [
         "float",
         "data.evidence",
-        "runtime.surface"
+        "runtime.surface",
+        "browse.swipe",
+        "help.pitch",
+        "data.markhistory",
+        "settings.appfont"
       ],
       "sources": [
         {
@@ -3327,37 +4012,76 @@
         },
         {
           "file": "app/src/main/java/com/myles/cijian/Ui.java",
-          "line": 70,
+          "line": 115,
           "anchor": "static LinearLayout actionRow"
+        },
+        {
+          "file": "app/src/main/java/com/myles/cijian/BrowseActivity.java",
+          "line": 63,
+          "anchor": "private void show()"
+        },
+        {
+          "file": "app/src/main/java/com/myles/cijian/StudyLayout.java",
+          "line": 83,
+          "anchor": "static TextView head("
+        },
+        {
+          "file": "app/src/main/java/com/myles/cijian/StudyLayout.java",
+          "line": 90,
+          "anchor": "static LinearLayout example("
         }
       ],
       "keys": [],
       "status": "existing",
-      "path": "词间 1.11.0 · 实际代码结构 / 学习首页 / App 内连续浏览"
+      "path": "词间 · 安卓 2.0.0 / 学习首页 / App 内连续浏览"
     },
     {
       "id": "review.overlay",
       "parent": "review",
       "title": "悬浮窗认真记忆",
       "description": "通过 ReviewFlow 完成正式揭晓与评分；可收球、关闭或 App 内继续，锁屏时不朗读。",
-      "route": "悬浮窗认真记忆",
+      "route": "学习 → 认真记忆 → 开启悬浮学习，或从 App 内回忆页切换",
       "rules": [
-        "随开机或系统恢复时，先显示暂停提示；点开始后才创建回忆界面并恢复原批次。"
+        "随开机或系统恢复时，先显示暂停提示；点开始后才创建回忆界面并恢复原批次。",
+        "在词库修改收藏、熟悉，或调整每日新词目标后，会复核未完成的题目与剩余额度。已经评分的记录保留。",
+        "若当前题已不符合范围，换到下一题时会把答案重新隐藏。刷新复习队列不会写入浏览位置。"
       ],
       "related": [
         "review.resume",
-        "runtime.surface"
+        "runtime.surface",
+        "review.scope",
+        "library.marks"
       ],
       "sources": [
         {
           "file": "app/src/main/java/com/myles/cijian/ReviewFlow.java",
           "line": 9,
           "anchor": "class ReviewFlow"
+        },
+        {
+          "file": "app/src/main/java/com/myles/cijian/FloatService.java",
+          "line": 343,
+          "anchor": "} else if(focused){"
+        },
+        {
+          "file": "app/src/main/java/com/myles/cijian/ReviewFlow.java",
+          "line": 106,
+          "anchor": "private LinearLayout content()"
+        },
+        {
+          "file": "app/src/main/java/com/myles/cijian/ReviewFlow.java",
+          "line": 54,
+          "anchor": "void recheckEligibility()"
+        },
+        {
+          "file": "app/src/main/java/com/myles/cijian/FloatService.java",
+          "line": 186,
+          "anchor": "if(focused){if(reviewFlow!=null)reviewFlow.recheckEligibility();}"
         }
       ],
       "keys": [],
       "status": "existing",
-      "path": "词间 1.11.0 · 实际代码结构 / App 内回忆与复习 / 悬浮窗认真记忆"
+      "path": "词间 · 安卓 2.0.0 / App 内回忆与复习 / 悬浮窗认真记忆"
     },
     {
       "id": "review.batch",
@@ -3385,7 +4109,7 @@
         },
         {
           "file": "app/src/main/java/com/myles/cijian/MainActivity.java",
-          "line": 724,
+          "line": 1169,
           "anchor": "private void batchDialog()"
         }
       ],
@@ -3393,7 +4117,7 @@
         "reviewBatch"
       ],
       "status": "existing",
-      "path": "词间 1.11.0 · 实际代码结构 / App 内回忆与复习 / 每批词数"
+      "path": "词间 · 安卓 2.0.0 / App 内回忆与复习 / 每批词数"
     },
     {
       "id": "review.quiz",
@@ -3402,7 +4126,9 @@
       "description": "选项使用同等级已有释义，排除同词头／同读音及明显重复；不足四个不强凑，结果不改正式排程。",
       "route": "复习 → 其他练习 → 四选一识义练习",
       "rules": [
-        "重开一轮会更换选项，同一轮旋转屏幕时保持顺序。"
+        "重开一轮会更换选项，同一轮旋转屏幕时保持顺序。",
+        "题号与短进度条在词头上方。作答前以 A 至 D 标记选项，提交后用勾标出正确选项，误选项显示叉。",
+        "作答后可看文字反馈和已有例句，底部「下一题」继续。"
       ],
       "related": [
         "review.practice",
@@ -3411,18 +4137,28 @@
       "sources": [
         {
           "file": "app/src/main/java/com/myles/cijian/QuizActivity.java",
-          "line": 10,
+          "line": 16,
           "anchor": "class QuizActivity"
         },
         {
           "file": "app/src/main/java/com/myles/cijian/QuizOptions.java",
           "line": 6,
           "anchor": "class QuizOptions"
+        },
+        {
+          "file": "app/src/main/java/com/myles/cijian/QuizActivity.java",
+          "line": 107,
+          "anchor": "private static final class IndexMark"
+        },
+        {
+          "file": "app/src/main/java/com/myles/cijian/QuizActivity.java",
+          "line": 29,
+          "anchor": "private void show()"
         }
       ],
       "keys": [],
       "status": "existing",
-      "path": "词间 1.11.0 · 实际代码结构 / App 内回忆与复习 / 四选一识义练习"
+      "path": "词间 · 安卓 2.0.0 / App 内回忆与复习 / 四选一识义练习"
     },
     {
       "id": "speech.recall",
@@ -3443,7 +4179,7 @@
         "reviewAutoSpeak"
       ],
       "status": "existing",
-      "path": "词间 1.11.0 · 实际代码结构 / 设置总入口 / 语音与朗读 / 复习自动朗读"
+      "path": "词间 · 安卓 2.0.0 / 设置总入口 / 语音与朗读 / 复习自动朗读"
     },
     {
       "id": "runtime.surface",
@@ -3467,11 +4203,11 @@
       ],
       "keys": [],
       "status": "existing",
-      "path": "词间 1.11.0 · 实际代码结构 / 跨页面的运行规则 / 交互学习界面互斥与状态更新"
+      "path": "词间 · 安卓 2.0.0 / 跨页面的运行规则 / 交互学习界面互斥与状态更新"
     },
     {
       "id": "settings.language",
-      "parent": "settings",
+      "parent": "settings.appearance",
       "title": "界面语言",
       "description": "中文／英文／日文界面。设置标题与选项含三语标识；未明确选择时匹配系统语言，其他系统语言回退英文。只翻译界面，不翻译日语词及中文释义。",
       "route": "设置 → 语言与外观 → 界面语言",
@@ -3491,13 +4227,18 @@
           "file": "app/src/main/java/com/myles/cijian/UiLanguage.java",
           "line": 4,
           "anchor": "final class UiLanguage"
+        },
+        {
+          "file": "app/src/main/java/com/myles/cijian/MainActivity.java",
+          "line": 513,
+          "anchor": "private void settings0()"
         }
       ],
       "keys": [
         "uiLanguage"
       ],
       "status": "existing",
-      "path": "词间 1.11.0 · 实际代码结构 / 设置总入口 / 界面语言"
+      "path": "词间 · 安卓 2.0.0 / 设置总入口 / 语言与外观 / 界面语言"
     },
     {
       "id": "home.tools",
@@ -3505,18 +4246,25 @@
       "title": "学习工具折叠区",
       "description": "分组标题和子内容共享边框、背景与缩进；展开自动滚到所属区域，展开状态随页面重建和旋转保留。包含范围、换组、预览、复习、发音和五十音。",
       "route": "学习 → 学习工具",
-      "rules": [],
+      "rules": [
+        "图标和标题标明分组，箭头随展开状态变化。"
+      ],
       "related": [],
       "sources": [
         {
           "file": "app/src/main/java/com/myles/cijian/MainActivity.java",
-          "line": 109,
-          "anchor": "private void fold("
+          "line": 119,
+          "anchor": "private void fold(String label,boolean opened"
+        },
+        {
+          "file": "app/src/main/java/com/myles/cijian/Journal.java",
+          "line": 150,
+          "anchor": "static void endArrow("
         }
       ],
       "keys": [],
       "status": "existing",
-      "path": "词间 1.11.0 · 实际代码结构 / 学习首页 / 学习工具折叠区"
+      "path": "词间 · 安卓 2.0.0 / 学习首页 / 学习工具折叠区"
     },
     {
       "id": "review.sections",
@@ -3524,18 +4272,27 @@
       "title": "复习页面分层",
       "description": "今日任务为主要入口，提供复习规则直达；其他练习、学习记录、复习选项共享分组容器并缩进显示子内容。七日回顾已移除。",
       "route": "复习",
-      "rules": [],
-      "related": [],
+      "rules": [
+        "复习页标题旁可打开规则。当前范围下方是每日任务，有到期词时可先做小批复习。",
+        "其他练习包括只复习到期词、自由练习、四选一和易忘词。学习记录与复习选项各自展开。"
+      ],
+      "related": [
+        "review.task",
+        "review.quiz",
+        "review.weak",
+        "review.guide",
+        "review.batch"
+      ],
       "sources": [
         {
           "file": "app/src/main/java/com/myles/cijian/MainActivity.java",
-          "line": 702,
+          "line": 1147,
           "anchor": "private void reviewPage()"
         }
       ],
       "keys": [],
       "status": "existing",
-      "path": "词间 1.11.0 · 实际代码结构 / App 内回忆与复习 / 复习页面分层"
+      "path": "词间 · 安卓 2.0.0 / App 内回忆与复习 / 复习页面分层"
     },
     {
       "id": "browse.timer",
@@ -3544,24 +4301,35 @@
       "description": "显示暂停／朗读／保存状态和剩余秒数；暂停或朗读时进度条不自行推进。支持音调说明及独立例句朗读。",
       "route": "App 内连续浏览",
       "rules": [
-        "浏览页以简短文字显示日语语音状态；缺少可用声音时直达语音设置，单次返回学习后重检声音、保留词和暂停状态。"
+        "日语声音不可用时可进入发音设置，返回后重新检测并保持暂停。若范围、随机顺序或分组页已经变化，则读取对应位置。",
+        "进度条表示自动切词倒计时。刚做的收藏或熟悉操作可以从状态行撤销。"
       ],
       "related": [],
       "sources": [
         {
           "file": "app/src/main/java/com/myles/cijian/BrowseActivity.java",
-          "line": 32,
+          "line": 34,
           "anchor": "private void updateClock()"
         },
         {
           "file": "app/src/main/java/com/myles/cijian/Speech.java",
-          "line": 53,
+          "line": 74,
           "anchor": "String summary()"
+        },
+        {
+          "file": "app/src/main/java/com/myles/cijian/BrowseActivity.java",
+          "line": 175,
+          "anchor": "private TextView playback("
+        },
+        {
+          "file": "app/src/main/java/com/myles/cijian/BrowseActivity.java",
+          "line": 193,
+          "anchor": "@Override protected void onResume()"
         }
       ],
       "keys": [],
       "status": "existing",
-      "path": "词间 1.11.0 · 实际代码结构 / 学习首页 / App 内连续浏览 / 倒计时与内容卡片"
+      "path": "词间 · 安卓 2.0.0 / 学习首页 / App 内连续浏览 / 倒计时与内容卡片"
     },
     {
       "id": "runtime.loading",
@@ -3574,13 +4342,13 @@
       "sources": [
         {
           "file": "app/src/main/java/com/myles/cijian/FloatService.java",
-          "line": 178,
+          "line": 210,
           "anchor": "private void reload(String preferredId,boolean manualTransition)"
         }
       ],
       "keys": [],
       "status": "existing",
-      "path": "词间 1.11.0 · 实际代码结构 / 跨页面的运行规则 / 异步加载取消与重试"
+      "path": "词间 · 安卓 2.0.0 / 跨页面的运行规则 / 异步加载取消与重试"
     },
     {
       "id": "data.markhistory",
@@ -3599,7 +4367,7 @@
       ],
       "keys": [],
       "status": "existing",
-      "path": "词间 1.11.0 · 实际代码结构 / 共用数据与统计口径 / 短期连续撤销历史"
+      "path": "词间 · 安卓 2.0.0 / 共用数据与统计口径 / 短期连续撤销历史"
     },
     {
       "rules": [
@@ -3618,21 +4386,30 @@
       "parent": "review",
       "title": "复习怎么用？",
       "description": "就近说明浏览／熟悉／正式评分的区别、到期优先、新学额度、批次数、评分间隔、重见及各练习写入边界。",
-      "route": "复习 → 复习怎么用？；回忆页标题ⓘ；教程",
+      "route": "复习 → 复习怎么用？或复习选项 → 查看复习规则与评分说明，也可点回忆页的信息图标和标题",
       "sources": [
         {
           "file": "app/src/main/java/com/myles/cijian/ReviewGuide.java",
           "line": 6,
           "anchor": "final class ReviewGuide"
+        },
+        {
+          "file": "app/src/main/java/com/myles/cijian/ReviewFlow.java",
+          "line": 87,
+          "anchor": "private void frame("
         }
       ],
-      "path": "词间 1.11.0 · 实际代码结构 / App 内回忆与复习 / 复习怎么用？"
+      "path": "词间 · 安卓 2.0.0 / App 内回忆与复习 / 复习怎么用？"
     },
     {
       "rules": [
-        "初次确认元数据只保存在本机，不作为跨设备备份设置。"
+        "初次确认元数据只保存在本机，不作为跨设备备份设置。",
+        "首屏以「词间 · Cijian」山景卡开头，选中语言用单选标记、底色与字重区分。说明中明确三种界面都使用中文释义。"
       ],
-      "related": [],
+      "related": [
+        "settings.language",
+        "bounds.english"
+      ],
       "keys": [],
       "status": "existing",
       "id": "settings.onboarding",
@@ -3643,16 +4420,21 @@
       "sources": [
         {
           "file": "app/src/main/java/com/myles/cijian/MainActivity.java",
-          "line": 826,
+          "line": 1337,
           "anchor": "private void prepareLanguagePrompt()"
         },
         {
           "file": "app/src/main/java/com/myles/cijian/MainActivity.java",
-          "line": 831,
+          "line": 1342,
           "anchor": "private void showLanguagePrompt()"
+        },
+        {
+          "file": "app/src/main/java/com/myles/cijian/Folio.java",
+          "line": 17,
+          "anchor": "Folio(Context c,boolean review)"
         }
       ],
-      "path": "词间 1.11.0 · 实际代码结构 / 设置总入口 / 界面语言 / 新用户首次选择语言"
+      "path": "词间 · 安卓 2.0.0 / 设置总入口 / 语言与外观 / 界面语言 / 新用户首次选择语言"
     },
     {
       "id": "settings.appfont",
@@ -3679,7 +4461,7 @@
         },
         {
           "file": "app/src/main/java/com/myles/cijian/Prefs.java",
-          "line": 65,
+          "line": 66,
           "anchor": "int appWordSize()"
         }
       ],
@@ -3689,7 +4471,7 @@
         "appMeaningSize"
       ],
       "status": "existing",
-      "path": "词间 1.11.0 · 实际代码结构 / 设置总入口 / 语言与外观 / App 内学习字号"
+      "path": "词间 · 安卓 2.0.0 / 设置总入口 / 语言与外观 / App 内学习字号"
     },
     {
       "id": "settings.detailHeight",
@@ -3707,12 +4489,12 @@
       "sources": [
         {
           "file": "app/src/main/java/com/myles/cijian/Prefs.java",
-          "line": 69,
+          "line": 70,
           "anchor": "int detailHeight()"
         },
         {
           "file": "app/src/main/java/com/myles/cijian/FloatService.java",
-          "line": 371,
+          "line": 422,
           "anchor": "d(prefs.detailHeight())"
         }
       ],
@@ -3720,14 +4502,14 @@
         "detailHeight"
       ],
       "status": "existing",
-      "path": "词间 1.11.0 · 实际代码结构 / 设置总入口 / 悬浮窗 / 详情内容高度"
+      "path": "词间 · 安卓 2.0.0 / 设置总入口 / 悬浮窗 / 详情内容高度"
     },
     {
       "id": "browse.swipe",
       "parent": "browse.play",
       "title": "整页左右滑动翻词",
       "description": "App连续浏览的顶部、正文／留白及底部区域均可横滑翻词；左滑下一词、右滑上一词，仍使用原队列与翻词语音选项。",
-      "route": "App 内连续浏览 → 单词卡片",
+      "route": "学习 → 浏览一遍 → App 内连续浏览 → 在页面左右滑动",
       "rules": [
         "普通点击保留按钮功能；明确纵向滚动不被横滑抢走。",
         "两指从早期加入即取消子控件点击及翻词；取消和短距离移动不推进。",
@@ -3745,13 +4527,13 @@
         },
         {
           "file": "app/src/main/java/com/myles/cijian/BrowseActivity.java",
-          "line": 26,
+          "line": 28,
           "anchor": "new SwipeCardLayout"
         }
       ],
       "keys": [],
       "status": "existing",
-      "path": "词间 1.11.0 · 实际代码结构 / 学习首页 / App 内连续浏览 / 整页左右滑动翻词"
+      "path": "词间 · 安卓 2.0.0 / 学习首页 / App 内连续浏览 / 整页左右滑动翻词"
     }
   ],
   "edges": [
@@ -3834,6 +4616,36 @@
       "review",
       "review.sections",
       "任务、练习、记录与选项"
+    ],
+    [
+      "library.marks",
+      "review.overlay",
+      "修改标记后复核悬浮复习的待答题目"
+    ],
+    [
+      "speech.engine",
+      "speech.sequence",
+      "中日双语按同一队列轮流朗读"
+    ],
+    [
+      "settings.deck",
+      "data.update",
+      "下载前检查网络，安装前再核对学习状态"
+    ],
+    [
+      "backup.restore",
+      "backup.undo",
+      "导入成功后才替换撤回点"
+    ],
+    [
+      "settings.offlineDeck",
+      "data.update",
+      "签名校验后复用更新逻辑"
+    ],
+    [
+      "data.update",
+      "library.archive",
+      "按原编号保留移出的词"
     ]
   ],
   "matrix": [
@@ -3865,5 +4677,6 @@
       "id": "review.overlay",
       "text": "同一批次的揭晓、评分与推进；可转回 App。"
     }
-  ]
+  ],
+  "stage": "安卓 2.0.0"
 }

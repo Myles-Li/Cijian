@@ -41,4 +41,12 @@
     <instrumentation android:name="com.myles.cijian.Feature1105Tests" android:targetPackage="com.myles.cijian" android:label="1.10.5 full-page navigation and voice recovery" />
     <instrumentation android:name="com.myles.cijian.Feature1105Layouts" android:targetPackage="com.myles.cijian" android:label="1.10.5 measured browse layouts" />
     <instrumentation android:name="com.myles.cijian.DeckNetworkTests" android:targetPackage="com.myles.cijian" />
+    <instrumentation android:name="com.myles.cijian.Feature112Ui" android:targetPackage="com.myles.cijian" android:label="2.0 visual and interaction checks" />
+    <instrumentation android:name="com.myles.cijian.Feature200Data" android:targetPackage="com.myles.cijian" android:label="2.0 data and recovery checks" />
+    <instrumentation android:name="com.myles.cijian.Feature200Controls" android:targetPackage="com.myles.cijian" android:label="2.0 Controls checks" />
+    <instrumentation android:name="com.myles.cijian.Feature200Overlay" android:targetPackage="com.myles.cijian" android:label="2.0 Overlay checks" />
+    <instrumentation android:name="com.myles.cijian.Feature200Speech" android:targetPackage="com.myles.cijian" android:label="2.0 Speech checks" />
+    <instrumentation android:name="com.myles.cijian.ThemeGallery" android:targetPackage="com.myles.cijian" android:label="Theme gallery" />
+    <instrumentation android:name="com.myles.cijian.RetiredWordTests" android:targetPackage="com.myles.cijian" android:label="Retired vocabulary and backup checks" />
+    <instrumentation android:name="com.myles.cijian.OfflineDeckTests" android:targetPackage="com.myles.cijian" android:label="Offline signed vocabulary checks" />
 </manifest>

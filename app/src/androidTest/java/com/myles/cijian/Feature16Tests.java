@@ -17,9 +17,10 @@ final class Feature16Tests {
         try{
             Prefs p=new Prefs(isolated);check(p.speakOnFlip()&&!p.autoSpeak(),"Manual flip audio defaults on independently from automatic audio");
             check(store.words("ALL","TABERU","all",false,false,100).stream().anyMatch(w->w.word.equals("食べる")),"Actual romaji search finds 食べる");
-            check(store.words("ALL","すーぱーこんぴゅーたー","all",false,false,100).stream().anyMatch(w->w.word.equals("スーパーコンピューター")),"Actual hiragana search finds a katakana headword");
-            check(store.words("ALL","ｽｰﾊﾟｰｺﾝﾋﾟｭｰﾀｰ","all",false,false,100).stream().anyMatch(w->w.word.equals("スーパーコンピューター")),"Half-width kana are normalized");
-            check(store.words("N5","すーぱーこんぴゅーたー","all",false,false,100).isEmpty(),"Normalized search still respects the selected level");
+            check(store.words("ALL","こんぴゅーたー","all",false,false,100).stream().anyMatch(w->w.word.equals("コンピューター")),"Actual hiragana search finds a katakana headword");
+            check(store.words("ALL","ｺﾝﾋﾟｭｰﾀｰ","all",false,false,100).stream().anyMatch(w->w.word.equals("コンピューター")),"Half-width kana are normalized");
+            check(store.words("N5","こんぴゅーたー","all",false,false,100).isEmpty(),"Normalized search still respects the selected level");
+            check(store.archiveWords("ALL","ALL","すーぱーこんぴゅーたー","all",100).stream().anyMatch(w->w.word.equals("スーパーコンピューター")),"Retired search still normalizes kana");
             Word a=store.words("N5","","all",false,false,1).get(0);List<Word> range=Collections.singletonList(a);long start=LocalDate.now().minusDays(10).atTime(12,0).atZone(ZoneId.systemDefault()).toInstant().toEpochMilli(),day=ReviewPlan.DAY;
             store.rate(a,0,start);store.rate(a,0,start+1000);check(store.weak(range,5).isEmpty(),"Repeated forgetting on one date never labels a word weak");
             store.rate(a,0,start+day);check(store.weak(range,5).equals(Collections.singletonList(a.id)),"Forgetting on two dates enters the weak list");

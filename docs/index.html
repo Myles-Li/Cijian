@@ -4,18 +4,152 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="color-scheme" content="light dark">
-  <meta name="description" content="词间 · Cijian — 47秒安卓悬浮学习实录。A 47-second demonstration of floating Japanese study on Android.">
-  <title>词间 · Cijian — 悬浮学习演示</title>
+  <meta name="description" content="词间 · Cijian 2.0.0 在 Android 上的悬浮学习演示。Watch the floating vocabulary card in action on Android.">
+  <meta property="og:title" content="词间 · Cijian 2.0.0">
+  <meta property="og:image" content="https://myles-li.github.io/Cijian/screenshots/floating.png?v=2.0.0">
+  <title>词间 · Cijian 2.0.0 — 悬浮学习演示</title>
   <style>
-    :root{color-scheme:light dark;--bg:#faf9f6;--ink:#202124;--muted:#686967;--line:#dcdcd6;--panel:#fff;--button:#202124;--button-text:#fff}
-    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}a{color:inherit;text-underline-offset:4px}button{font:inherit}a:focus-visible,button:focus-visible,video:focus-visible{outline:3px solid #497ec2;outline-offset:5px}header,main,footer{width:min(1100px,calc(100% - 48px));margin:auto}header{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:26px 0;border-bottom:1px solid var(--line)}.brand{display:flex;align-items:center;gap:12px;text-decoration:none;font-size:18px;font-weight:650}.mark{display:grid;place-items:center;width:42px;height:42px;background:var(--button);color:var(--button-text);border-radius:14px;font-size:25px;font-weight:400}.languages{display:flex;gap:3px;flex-wrap:wrap;justify-content:flex-end}.languages button{border:1px solid transparent;border-radius:8px;padding:6px 12px;background:transparent;color:var(--muted);cursor:pointer}.languages button[aria-pressed=true]{border-color:var(--line);background:var(--panel);color:var(--ink);font-weight:600}.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,350px);gap:60px;align-items:center;padding:52px 0}.eyebrow{font-size:13px;font-weight:600;letter-spacing:.1em;color:var(--muted);margin:0 0 18px}h1{font-size:clamp(34px,4.6vw,57px);line-height:1.2;letter-spacing:-.035em;font-weight:650;margin:0 0 22px;max-width:650px}.intro{font-size:19px;color:var(--muted);max-width:560px;margin:0 0 28px}.facts{display:flex;gap:10px;flex-wrap:wrap;color:var(--muted);font-size:13px}.facts span{border:1px solid var(--line);border-radius:20px;padding:3px 12px}.features{margin:30px 0;padding:0;list-style:none}.features li{margin:11px 0;padding-left:20px;position:relative}.features li:before{content:"·";position:absolute;left:0;font-weight:bold}.actions{display:flex;gap:18px;flex-wrap:wrap;align-items:center;margin-top:32px}.primary{background:var(--button);color:var(--button-text);border-radius:12px;padding:11px 21px;text-decoration:none;font-weight:600}.secondary{font-size:15px}.video-wrap{display:flex;flex-direction:column;align-items:center;gap:12px;margin:0}.video-shell{width:100%;max-width:350px;background:#171717;border-radius:24px;overflow:hidden;border:1px solid var(--line)}video{display:block;width:100%;max-height:76vh;aspect-ratio:1280/2772;object-fit:contain;background:#171717}figcaption{font-size:13px;color:var(--muted);text-align:center}.note{margin:0 0 38px;border-top:1px solid var(--line);padding-top:24px;color:var(--muted);font-size:14px;max-width:880px}.note p{margin:0 0 12px}footer{border-top:1px solid var(--line);padding:20px 0 32px;display:flex;gap:20px;justify-content:space-between;color:var(--muted);font-size:13px}#playback-error{color:var(--ink);margin:8px 0}[hidden]{display:none!important}
-    @media(prefers-color-scheme:dark){:root{--bg:#151618;--ink:#f1f0ec;--muted:#a3a4a0;--line:#343638;--panel:#222427;--button:#f1f0ec;--button-text:#202124}}
-    @media(max-width:700px){header,main,footer{width:calc(100% - 32px)}header{align-items:flex-start;gap:12px;padding:20px 0}.brand{font-size:16px;gap:8px;white-space:nowrap}.mark{width:34px;height:34px;border-radius:11px;font-size:22px}.languages button{padding:4px 7px;font-size:13px}.hero{grid-template-columns:1fr;gap:32px;padding:34px 0}.intro{font-size:17px}.features{margin:24px 0}.video-shell{max-width:320px}video{max-height:72vh}footer{flex-direction:column;gap:8px}.actions{margin-top:24px}}
+    :root {
+      color-scheme: light dark;
+      --page:#f7f9ff; --ink:#141f39; --muted:#526079; --accent:#244ddd; --paper:#fff;
+      --soft:#e5ecff; --line:#d7dfef; --cta:#1647d9; --on-cta:#fff; --focus:#2551d7;
+      --sky:#e4ecff; --mist:#fffdf4; --sun:#f87855; --mountain:#658bc6; --shade:#385991;
+      --ridge:#506db0; --pine:#142e62; --lake:#abc2f6; --shadow:rgba(24,61,53,.18);
+      --measure:min(1130px, 100% - clamp(32px, 10vw, 132px));
+    }
+    @media(prefers-color-scheme:dark){
+      :root {
+        --page:#0e1422; --ink:#eef4ff; --muted:#b4c4de; --accent:#a4c5ff; --paper:#1c273e;
+        --soft:#253657; --line:#324667; --cta:#a7c8ff; --on-cta:#0e275d; --focus:#8bbaff;
+        --sky:#1e3741; --mist:#cfdfdf; --sun:#ffda9f; --mountain:#446782; --shade:#2e4963;
+        --ridge:#27535a; --pine:#102c35; --lake:#2c5361; --shadow:rgba(0,0,0,.34);
+      }
+    }
+    *{box-sizing:border-box}
+    body{background:var(--page);color:var(--ink);margin:0;font:16px/1.66 system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-text-size-adjust:100%}
+    button,a{font:inherit;color:inherit;touch-action:manipulation}
+    a{text-underline-offset:4px;text-decoration-thickness:1px}
+    button{cursor:pointer}
+    a:focus-visible,button:focus-visible,video:focus-visible{outline:3px solid var(--focus);outline-offset:4px}
+    h1,h2,p,figure{margin:0}
+    header,main,footer{width:var(--measure);margin:auto}
+    header,footer,.brand,.languages,.links,.action,.caption,.text-link,.pick{display:flex;align-items:center}
+    header,footer{justify-content:space-between;gap:12px;flex-wrap:wrap}
+    header{padding:19px 0;border-bottom:1px solid var(--line)}
+    .brand{text-decoration:none;gap:12px;line-height:1.2;font-size:21px;font-weight:720;letter-spacing:.04em}
+    .brand svg{width:42px;height:42px}
+    .brand small{font-weight:520;color:var(--muted);font-size:16px;letter-spacing:.01em}
+    .languages{padding:3px;background:var(--soft);border-radius:15px;gap:2px}
+    .languages button{border:0;background:none;border-radius:12px;padding:5px 16px;color:var(--muted);min-height:38px;font-size:14px}
+    .languages button[aria-pressed=true]{background:var(--paper);color:var(--accent);font-weight:700;box-shadow:0 1px 3px #152f2419}
+    .hero{display:grid;grid-template-columns:1fr minmax(0, .94fr);grid-template-areas:"intro recording" "more recording";column-gap:6%;padding:clamp(26px,4vw,52px) 0}
+    .intro{grid-area:intro;align-self:end;min-width:0}
+    .more{grid-area:more;align-self:start}
+    .eyebrow{display:flex;gap:10px;align-items:center;font-size:13px;font-weight:670;color:var(--accent);letter-spacing:.07em}
+    .eyebrow:before{content:"";background:var(--sun);width:10px;height:10px;border-radius:50%}
+    h1{font-size:clamp(38px,4.75vw,66px);font-weight:740;line-height:1.24;letter-spacing:-.035em;margin:20px 0;text-wrap:balance}
+    h1 span{display:block}
+    h1 span:last-child{color:var(--accent)}
+    :lang(en) h1{font-size:clamp(36px,4.35vw,59px);line-height:1.12;letter-spacing:-.045em}
+    :lang(ja) h1{font-size:clamp(31px,3.9vw,52px)}
+    .lead{font-size:clamp(16px,1.5vw,19px);line-height:1.75;max-width:27em;color:var(--muted);text-wrap:pretty}
+    .links{gap:22px;flex-wrap:wrap;margin:26px 0}
+    .action,.text-link{gap:10px;text-decoration:none;font-weight:620}
+    .action{background:var(--cta);color:var(--on-cta);padding:13px 21px;border-radius:16px;justify-content:center}
+    .text-link{color:var(--accent);padding-block:9px}
+    .icon{width:20px;height:20px;flex-shrink:0;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round}
+    .note{max-width:34em;color:var(--muted);font-size:14px;border-left:3px solid var(--line);padding-left:15px;line-height:1.75}
+    .audio{max-width:34em;color:var(--muted);font-size:14px;margin-top:18px;line-height:1.75}
+    .recording{isolation:isolate;grid-area:recording;position:relative;display:grid;justify-items:center;align-self:center}
+    .scene{position:absolute;overflow:hidden;inset:5% 0 10%;background:var(--sky);border-radius:48% 48% 28px 28px / 35% 35% 28px 28px;z-index:-1}
+    .scene:before{content:"";position:absolute;top:20%;right:9%;width:16%;aspect-ratio:1;border-radius:50%;background:var(--sun);box-shadow:0 0 0 9px color-mix(in srgb,var(--sun) 16%,transparent)}
+    .scene svg{display:block;width:100%;height:100%;position:relative}
+    .frame{width:min(74%,clamp(235px,32vh,320px));box-sizing:content-box;aspect-ratio:1280/2772;box-shadow:0 18px 36px var(--shadow);background:#111617;border:4px solid #192122;border-radius:23px;position:relative;overflow:hidden}
+    video{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#111617}
+    video:focus-visible{outline-offset:-4px}
+    .play{position:absolute;inset:0;background:linear-gradient(transparent 42%,#00191616 100%);color:white;border:0;display:grid;place-items:center;padding:0}
+    .play:focus-visible{outline-offset:-5px}
+    .play svg{background:#1549dff5;border:1px solid #ffffff94;box-shadow:0 4px 18px #00191444;border-radius:50%;width:66px;height:66px;padding:18px;fill:currentColor}
+    .caption{justify-content:center;gap:8px 14px;flex-wrap:wrap;font-size:13px;margin-top:18px;line-height:1.6;color:var(--muted)}
+    .caption a{color:var(--accent)}
+    #playback-error{padding:12px;font-size:14px}
+    .gallery{display:grid;grid-template-columns:1fr 1.15fr;align-items:center;gap:8%;padding:44px 0;border-top:1px solid var(--line)}
+    .gallery-content{order:1;min-width:0}
+    h2{font-size:clamp(27px,3vw,38px);letter-spacing:-.025em;line-height:1.33;margin-bottom:10px;text-wrap:balance}
+    .scope{color:var(--muted);font-size:15px;margin-bottom:18px;max-width:30em}
+    .list{display:flex;flex-direction:column;gap:2px}
+    .pick{gap:15px;min-height:49px;padding:9px 16px;color:var(--muted);border-radius:14px;text-decoration:none;line-height:1.4}
+    .pick b{font-variant-numeric:tabular-nums;font-size:13px;letter-spacing:.06em;font-weight:530}
+    .pick[aria-current=true]{color:var(--accent);font-weight:680;background:var(--soft)}
+    .pick[aria-current=true]:after{content:"";border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(-45deg);width:7px;height:7px;margin-left:auto;flex-shrink:0}
+    .shot{display:grid;justify-items:center;align-self:stretch;align-content:center;border-radius:26px;background:var(--soft);padding:30px 14px 22px;text-decoration:none;color:var(--accent);font-size:14px}
+    .shot img{width:min(100%,244px);height:auto;border-radius:18px;box-shadow:0 7px 25px var(--shadow);object-fit:contain}
+    .shot span{padding-top:16px}
+    footer{color:var(--muted);font-size:14px;padding:25px 0 38px;border-top:1px solid var(--line)}
+    footer a{padding-block:8px}
+    [hidden]{display:none!important}
+    @media(hover:hover){
+      .action:hover{filter:brightness(1.1)}
+      .pick:hover,.languages button:hover{color:var(--accent);background:var(--paper)}
+      .play:hover svg{background:#335bdd}
+      .text-link:hover,.shot:hover span{text-decoration:underline}
+    }
+    @media(max-width:760px){
+      :root{--measure:min(540px,100% - 36px)}
+      header{padding:14px 0}
+      .brand{font-size:18px;gap:7px}
+      .brand svg{width:34px;height:34px}
+      .brand small{display:none}
+      .languages button{font-size:13px;padding:4px 10px;min-height:36px}
+      .hero{grid-template-columns:minmax(0,1fr);grid-template-areas:"intro" "recording" "more";gap:22px;padding:24px 0 32px}
+      .eyebrow{font-size:12px}
+      h1,:lang(en) h1,:lang(ja) h1{font-size:clamp(28px,8vw,38px);margin:10px 0 12px}
+      :lang(zh-CN) h1 span,:lang(ja) h1 span{display:inline-block}
+      :lang(ja) h1{font-size:clamp(23px,6.3vw,33px)}
+      .lead{font-size:15px;line-height:1.6}
+      .scene{inset:5% 0 12%}
+      .frame{width:min(76%,clamp(218px,31vh,300px))}
+      .links{margin:20px 0 18px;gap:12px 20px;justify-content:center}
+      .audio{margin-top:0}
+      .action,.text-link{font-size:15px}
+      .gallery{grid-template-columns:1fr;gap:20px;padding:30px 0}
+      .gallery-content{order:0}
+      .list{flex-flow:row wrap;gap:4px;justify-content:flex-start}
+      .pick{min-height:41px;font-size:14px;padding:7px 11px}
+      .pick b,.pick[aria-current=true]:after{display:none}
+      .shot{padding:24px 12px 15px}
+      footer{padding:16px 0 24px;gap:5px 18px}
+    }
+    @media(max-width:365px){
+      .languages button{padding-inline:7px}
+      .brand span{display:none}
+    }
+    @media(prefers-reduced-motion:no-preference){
+      .action,.pick,.play svg{transition:background .16s,color .16s,filter .16s}
+    }
+    .chapters{display:flex;gap:7px 14px;flex-wrap:wrap;margin-top:18px;max-width:32rem}
+    .chapters[hidden]{display:none}
+    .chapters button{font:inherit;font-size:14px;font-weight:600;line-height:1.4;border:0;border-radius:10px;min-height:40px;padding:7px 10px;color:var(--accent);background:var(--soft)}
+    .chapters time{font-size:12px;letter-spacing:.02em;font-weight:500;font-variant-numeric:tabular-nums;margin-right:7px}
+    .chapters button[aria-current],.chapters button:hover{background:var(--cta);color:var(--on-cta)}
+    @media(max-width:760px){.chapters{justify-content:center;margin:0 auto 16px}}
   </style>
+  <noscript><style>.languages{display:none}</style></noscript>
+  <link rel="icon" type="image/svg+xml" href="cijian.svg?v=2.0.0">
 </head>
 <body>
   <header>
-    <a class="brand" href="https://github.com/Myles-Li/Cijian"><span class="mark" aria-hidden="true">词</span><span>词间 · Cijian</span></a>
+    <a class="brand" href="https://github.com/Myles-Li/Cijian" aria-label="词间 · Cijian">
+      <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 108 108">
+  <path fill="#191918" fill-rule="evenodd" d="M31 0H77C98 0 108 10 108 31V77C108 98 98 108 77 108H31C10 108 0 98 0 77V31C0 10 10 0 31 0Z"/>
+  <path fill="#F9F7F0" fill-rule="evenodd" d="M12 41H36V71L43 66V75L23 91L17 82L24 77V50H12Z"/>
+  <path fill="#F9F7F0" fill-rule="evenodd" d="M43 18H86L94 26V84L87 91H66V81H82V28H43Z"/>
+  <path fill="#F9F7F0" fill-rule="evenodd" d="M43 36H75L73 45H43Z"/>
+  <path fill="#F9F7F0" fill-rule="evenodd" d="M45 52H74V73H45ZM55 60V65H64V60Z"/>
+  <path fill="#FF633C" fill-rule="evenodd" d="M18 17H34V35L26 30L18 35Z"/>
+</svg>
+      <span>词间</span><small>Cijian</small>
+    </a>
     <nav class="languages" aria-label="Language">
       <button type="button" data-language="zh" lang="zh-CN" aria-pressed="true">中文</button>
       <button type="button" data-language="en" lang="en" aria-pressed="false">English</button>
@@ -23,35 +157,95 @@
     </nav>
   </header>
   <main>
-    <section class="hero">
-      <div>
-        <p class="eyebrow" data-text="eyebrow">ANDROID · 悬浮学习实录</p>
-        <h1 data-text="title">把日语放进日常。</h1>
-        <p class="intro" data-text="intro">47 秒，看看悬浮窗怎样翻词、听词、看例句，以及收起再展开。</p>
-        <div class="facts"><span data-text="phone">作者手机实录</span><span data-text="audio">保留原音频</span><span data-text="length">47 秒</span></div>
-        <ul class="features">
-          <li data-text="feature1">单词、读音、词性和释义，在小窗口里一起看。</li>
-          <li data-text="feature2">翻词、朗读、收藏、展开例句，随手操作。</li>
-          <li data-text="feature3">拖到顺手的位置，锁定或收成小球。</li>
-        </ul>
-        <div class="actions">
-          <a class="primary" href="https://github.com/Myles-Li/Cijian/releases/latest" data-text="download">下载安卓 APK</a>
-          <a class="secondary" href="https://github.com/Myles-Li/Cijian#readme" data-text="github">在 GitHub 阅读项目介绍 ↗</a>
-        </div>
+    <section class="hero" aria-labelledby="demo-title">
+      <div class="intro">
+        <p class="eyebrow">CIJIAN 2.0.0 &nbsp; / &nbsp; ANDROID 8.0+</p>
+        <h1 id="demo-title"><span data-text="title">不用切换应用，</span> <span data-text="titleEnd">也能学日语。</span></h1>
+        <p class="lead" data-text="intro">从词间主页打开一张半透明词卡，拖到顺手的位置。听完例句，收成小球。想仔细看一个词，再回到 App 里接着学。</p>
       </div>
-      <figure class="video-wrap">
-        <div class="video-shell"><video controls playsinline preload="metadata" aria-label="词间安卓悬浮学习实录" id="demo-video"><source src="videos/floating-study.mp4" type="video/mp4"><a href="videos/floating-study.mp4">Download MP4</a></video></div>
-        <figcaption><a href="videos/floating-study.mp4" download="cijian-floating-study.mp4" data-text="save">保存视频 · 4.8 MiB</a></figcaption>
-        <p id="playback-error" role="status" hidden data-text="playbackError">暂时无法播放，请用上面的保存入口下载视频。</p>
+      <figure class="recording">
+        <div class="scene" aria-hidden="true">
+          <svg viewBox="0 0 500 560" preserveAspectRatio="none">
+            <defs>
+              <path id="pine" d="M0 0l-7 15h4l-8 13h6l-10 15h30L5 28h6L3 15h4Z"/>
+            </defs>
+            <path stroke="var(--mist)" stroke-width="4" stroke-linecap="round" d="M424 161h64M465 172h42M12 214h95M-2 222h41"/>
+            <path stroke="var(--shade)" stroke-width="2.3" fill="none" stroke-linecap="round" d="M28 153q9 0 14 6q4-8 13-11M63 136q7 0 10 4q4-6 9-7"/>
+            <path fill="var(--mountain)" d="M-10 310Q35 286 74 233H87Q127 278 182 301L305 316Q382 289 436 223H450Q477 262 522 280V370H-10Z"/>
+            <path fill="var(--shade)" d="M441 226L450 223Q477 262 522 280V322L467 276L473 294L442 251L424 270Z"/>
+            <path fill="var(--mist)" d="M412 250L436 223L440 224L450 222Q458 235 474 250L452 239L455 247L443 237L436 250L437 239Z M54 258L74 233H87L111 257L85 246L78 254L75 245Z"/>
+            <path fill="var(--ridge)" d="M0 309L36 312L86 301L177 316L416 309L482 291L500 293V370H0Z"/>
+            <path fill="var(--lake)" d="M0 332H500V560H0Z"/>
+            <path stroke="var(--mist)" opacity=".6" stroke-width="3" stroke-linecap="round" d="M1 343h156M22 363h58M8 402h122M53 385h90M380 350h64M460 360h36M366 409h110M450 393h42M62 425h53"/>
+            <path fill="var(--pine)" d="M0 379L58 405L107 444L353 441L411 400L500 372V560H0Z"/>
+            <g fill="var(--pine)">
+              <use href="#pine" transform="translate(11 311) scale(2)"/><use href="#pine" transform="translate(48 341) scale(1.5)"/>
+              <use href="#pine" transform="translate(79 375) scale(1.35)"/><use href="#pine" transform="translate(482 286) scale(2.35)"/>
+              <use href="#pine" transform="translate(449 340) scale(1.5)"/><use href="#pine" transform="translate(421 359) scale(1.2)"/>
+            </g>
+          </svg>
+        </div>
+        <div class="frame">
+          <video id="demo-video" controls playsinline preload="metadata" poster="screenshots/floating.png?v=2.0.0" aria-label="词间 2.0.0 安卓悬浮学习演示" aria-describedby="audio-source">
+            <source src="videos/floating-study.mp4?v=2.0.0" type="video/mp4">
+            <a href="videos/floating-study.mp4?v=2.0.0" data-text="save">下载 MP4</a>
+          </video>
+          <button class="play" id="play" type="button" hidden aria-label="播放演示">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4Q6 2 8 3L22 11Q24 12 22 13L8 21Q6 22 6 20Z"/></svg>
+          </button>
+        </div>
+        <figcaption class="caption"><span data-text="recording">词间 2.0.0 · 43.5 秒 · 60 帧/秒</span><a href="videos/floating-study.mp4?v=2.0.0" download="cijian-floating-study.mp4" data-text="save">下载 MP4</a></figcaption>
+        <p id="playback-error" role="status" hidden data-text="error">视频暂时无法播放，请下载 MP4 或查看下方截图。</p>
       </figure>
+      <div class="more">
+        <div class="chapters" hidden>
+          <button type="button" data-start="0"><time datetime="PT0S">0:00</time><span data-text="jumpmove">拖动词卡</span></button>
+          <button type="button" data-start="7"><time datetime="PT7S">0:07</time><span data-text="jumpexample">听例句</span></button>
+          <button type="button" data-start="20"><time datetime="PT20S">0:20</time><span data-text="jumpfavorite">收藏与翻词</span></button>
+          <button type="button" data-start="27"><time datetime="PT27S">0:27</time><span data-text="jumpbubble">收成小球</span></button>
+          <button type="button" data-start="32"><time datetime="PT32S">0:32</time><span data-text="jumpundo">标熟与撤销</span></button>
+          <button type="button" data-start="38"><time datetime="PT38S">0:38</time><span data-text="jumphandoff">回到应用</span></button>
+        </div>
+        <p class="audio" id="audio-source" data-text="audio">使用 2.0.0 真实界面和示例记录分层重现操作。日中朗读取自作者之前手机录屏中的相同词句，音色随设备而异。</p>
+        <div class="links">
+          <a class="action" href="https://github.com/Myles-Li/Cijian/releases/download/v2.0.0/cijian-2.0.0.apk">
+            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v3q0 3 3 3h10q3 0 3-3v-3"/></svg>
+            <span data-text="download">下载安卓 APK</span>
+          </a>
+          <a class="text-link" id="project" href="https://github.com/Myles-Li/Cijian#readme">
+            <span data-text="github">项目介绍</span>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg>
+          </a>
+        </div>
+        <p class="note" data-text="note">作者近期较忙，亲自在真机上测试 2.0.0 的时间有限。升级前请先导出学习记录，在手机之外保存一份 JSON 备份。</p>
+      </div>
     </section>
-    <aside class="note">
-      <p data-text="scope">视频录自安卓手机，背景主要是词间主页。跨其他应用显示的效果可在 GitHub 的最新版截图中查看；这不是 iOS 演示。词库释义与例句译文为中文，界面支持中英日三语。</p>
-      <p data-text="recording">原视频完整保留，没有剪辑、添加字幕或配乐。仅转换为兼容浏览器的 H.264 格式，原音频保持不变。视频不会自动播放。</p>
-    </aside>
-    <noscript><p>中文内容及视频无需 JavaScript 即可使用。English / 日本語: <a href="https://github.com/Myles-Li/Cijian#readme">README</a></p></noscript>
+    <section class="gallery" aria-labelledby="screens-title">
+      <div class="gallery-content">
+        <h2 id="screens-title" data-text="screens">看看词间的其他界面</h2>
+        <p class="scope" data-text="scope">点选下方项目查看截图，点图片可放大。界面可选中、英、日三种语言，词义和例句译文均为中文。</p>
+        <nav class="list" aria-label="截图" id="screens">
+          <a href="screenshots/floating-details.png?v=2.0.0" class="pick" aria-current="true"><b>01</b><span data-text="detail">悬浮窗里的例句</span></a>
+          <a href="screenshots/home.png?v=2.0.0" class="pick"><b>02</b><span data-text="home">学习范围与进度</span></a>
+          <a href="screenshots/browse.png?v=2.0.0" class="pick"><b>03</b><span data-text="browse">App 内连续浏览</span></a>
+          <a href="screenshots/review.png?v=2.0.0" class="pick"><b>04</b><span data-text="review">回忆与评分</span></a>
+          <a href="screenshots/settings.png?v=2.0.0" class="pick"><b>05</b><span data-text="settings">朗读设置</span></a>
+          <a href="screenshots/palette.png?v=2.0.0" class="pick"><b>06</b><span data-text="palette">主题配色</span></a>
+          <a href="screenshots/floating.png?v=2.0.0" class="pick"><b>07</b><span data-text="float">悬浮词卡</span></a>
+        </nav>
+      </div>
+      <a class="shot" id="shot" href="screenshots/floating-details.png?v=2.0.0">
+        <img src="screenshots/floating-details.png?v=2.0.0" alt="悬浮窗里的例句" loading="lazy">
+        <span data-text="expand">查看原图 ↗</span>
+      </a>
+    </section>
+    <noscript><p><a href="https://github.com/Myles-Li/Cijian/blob/main/docs/demo.md">中文 / English / 日本語</a></p></noscript>
   </main>
-  <footer><span data-text="footer">词间 · Cijian — 持续更新中</span><a href="https://github.com/Myles-Li/Cijian/blob/main/docs/demo.md" data-text="notes">录屏说明与来源</a></footer>
-  <script src="demo.js" defer></script>
+  <footer>
+    <span>词间 · Cijian 2.0.0</span>
+    <a href="https://github.com/Myles-Li/Cijian/blob/main/docs/demo.md" data-text="notes">演示说明</a>
+    <a href="https://github.com/Myles-Li/Cijian/releases/tag/v2.0.0" data-text="release">发布记录与校验文件</a>
+  </footer>
+  <script src="demo.js?v=2.0.0" defer></script>
 </body>
 </html>

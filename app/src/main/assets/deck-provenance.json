@@ -1,17 +1,20 @@
 {
   "repository": "https://github.com/5mdld/anki-jlpt-decks",
-  "commit": "bfcaf2f3829b6aef38bf4eff967f974bf32b2dc2",
+  "commit": "2daa35b4464277b07983223653277524095f8d0c",
   "author": "egg rolls",
   "license": "CC BY-NC 4.0",
+  "release": "26.12.22_5",
   "format_revision": 2,
   "counts": {
-    "N1": 4058,
-    "N2": 3214,
-    "N3": 1818,
-    "N4": 757,
-    "N5": 807
+    "N1": 3786,
+    "N2": 3756,
+    "N3": 1953,
+    "N4": 758,
+    "N5": 802
   },
-  "total": 10654,
-  "source_sha256": "17c32c97428cdae022174928c7440a41b22cbb9e28c2ffbe53b7c61783132435",
-  "changes": "Converted Anki fields to SQLite, removed inline kana annotations from headwords, stripped display HTML and sound markers; uses system Japanese TTS instead of deck audio; keeps first example."
+  "total": 11055,
+  "source_sha256": "7237ce4079a9d5d2f380c1f58fd60ccdd6892387ea5220fc9e113ff14f999b5a",
+  "retired_total": 221,
+  "retired_sha256": "9b58f50551299dbb631f682f2917200a1ccd4180ffe3b6e0710c83e281f15b56",
+  "changes": "Converted Anki fields to SQLite, removed inline kana annotations from headwords, stripped display HTML and sound markers; uses system Japanese TTS instead of deck audio; keeps first example. Archived retired IDs separately for restoring older records."
 }

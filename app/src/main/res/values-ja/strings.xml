@@ -3,11 +3,16 @@
   <string name="app_name">词间</string>
   <string name="selected_words">選択済み %1$d 語</string>
   <string name="task_summary">今の復習 %1$d 語 · 今日の正式新出 %2$d / %3$d\n短期再学習待ち %4$d 語。期限になったら戻ってください。</string>
-  <string name="task_dashboard">復習 %1$d 語 · 今日の正式新出 %2$d / %3$d\n今日の復習 %4$d 語</string>
-  <string name="first_pass_total">/ %1$d 語に出会いました</string>
   <string name="first_pass_today">この範囲で今日出会った語：%1$d\n今日の初見：%2$d / %3$d 語</string>
   <string name="first_pass_estimate">%1$s1日の目標では、あと約 %2$d 学習日</string>
   <string name="word_count">%1$d 語</string>
   <string name="deck_limit">1～%1$d の整数を入力してください</string>
-  <string name="recall_days">約%1$d日後</string>
+  <plurals name="recall_days">
+    <item quantity="other">約%1$d日後</item>
+  </plurals>
+  <string name="task_due_label">復習待ち</string>
+  <string name="task_goal_status">今日の新出 %1$d / %2$d   ·   復習済み %3$d 語</string>
+  <string name="library_window">%1$d～%2$d 語目</string>
+  <string name="progress_count">%1$d / %2$d</string>
+  <string name="progress_caption">出会った単語</string>
 </resources>

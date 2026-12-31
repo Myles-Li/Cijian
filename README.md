@@ -2,23 +2,28 @@
 
 **简体中文** | [English](README.en.md) | [日本語](README.ja.md)
 
-一个轻量的安卓日语学习应用：既能在 App 内专注学习，也能用悬浮窗利用碎片时间反复遇见单词。
+**在其他应用里，也能顺手背日语单词。** 词间是一款用中文学日语的轻量安卓应用。点「开启悬浮学习」，就能在当前应用上方翻词、听发音、看例句或收藏单词。想专心学习时，回到词间就能接着学。[▶ 看悬浮学习演示](https://myles-li.github.io/Cijian/)
 
-**当前版本：1.11.0 / 构建18 · Android 8.0+ · Java 原生界面 · 持续更新中**
+**词间 2.0.0 · 构建 19 · Android 8.0+ · 原生 Java 界面 · 持续更新中**
 
-词间在 **Codex** 辅助下开发，累计开发投入 **25 小时+**（作者估算）。开发过程中主要使用 **GPT-6.1 Sol**。项目作者负责确定需求、收集使用反馈并持续改进应用。[开发记录](docs/开发记录.md)
+**2.0.0 的变化**
 
-**1.11.0 更新于 2026-12-14**。
+- **悬浮词卡**　打开「设置 → 悬浮窗 → 窗口不透明度」，拖动滑杆就能实时看到变化。半透明时，点在卡片上仍会操作词间。想点下方的应用，先把词卡拖开或收成小球。
+- **日中朗读**　在「设置 → 语音与朗读 → 高级发音设置」里，日语和中文可以分别选用已安装的语音引擎，不限于 Google TTS。点「安装或管理语音数据」可前往引擎的语音管理页，若不支持则尝试打开系统语音设置。
+- **学习首页**　可直接调整学习范围。「浏览一遍」显示范围进度，「认真记忆」显示待复习词数。复习间隔沿用 1.11.0，收藏范围或新学额度改变后会重新核对剩余题目。
 
-Native Android app for learning Japanese through Chinese meanings. The interface supports 简体中文 / English / 日本語. Interface language changes do not translate the dictionary.
+界面支持简体中文、英语和日语。切换语言后，单词释义和例句译文仍为中文。
 
-正式发布目前仅提供安卓版本；[iOS 可行性验证](https://github.com/Myles-Li/Cijian/tree/ios/feasibility/ios-proof)在独立实验分支进行，尚未发布完整 iOS 版。
+目前仅正式发布安卓版本。[iOS 可行性验证](https://github.com/Myles-Li/Cijian/tree/ios/feasibility/ios-proof)在独立实验分支进行。
 
 ## 下载
 
-**[下载最新 APK](https://github.com/Myles-Li/Cijian/releases/latest)** · [全部版本更新说明](CHANGELOG.md)
+> [!IMPORTANT]
+> 作者最近较忙，亲自在真机上测试 2.0.0 的时间有限。**建议升级前先导出学习记录，并在手机之外保留一份 JSON 备份。** [自动化测试和模拟器验证](docs/验证与测试.md)无法覆盖所有机型。
 
-**已使用官方 1.10.1 或 1.10.5，可直接覆盖安装 1.11.0，无需先卸载。** 1.10.0 或更早版本请先导出 JSON，恢复核对后再移除旧版。[升级与迁移](docs/从旧版迁移.md)
+**[下载 2.0.0 APK](https://github.com/Myles-Li/Cijian/releases/download/v2.0.0/cijian-2.0.0.apk)** · [SHA-256 校验文件](https://github.com/Myles-Li/Cijian/releases/download/v2.0.0/cijian-2.0.0.apk.sha256) · [最新发布页](https://github.com/Myles-Li/Cijian/releases/latest) · [更新日志](CHANGELOG.md)
+
+使用官方 1.10.1、1.10.5 或 1.11.0 的用户可直接覆盖安装，无需卸载。1.10.0 及更早版本请先导出 JSON，在新版恢复并核对记录后再删除旧版。[升级与迁移](docs/从旧版迁移.md)
 
 ## 主要功能
 
@@ -27,10 +32,12 @@ Native Android app for learning Japanese through Chinese meanings. The interface
 | 浏览一遍 | 连续浏览、每日初见目标与范围进度 | 自动轮换、手动翻词、小球及可选锁屏继续听 |
 | 认真记忆 | 每日任务、到期优先、先回忆再揭晓评分 | 共用正式批次、揭晓状态、评分和中断续接 |
 
-- 内置 egg rolls 的10,654词，保留原日语、中文释义、词性、音型、简繁释义与首条例句。
+- 内置 egg rolls 的 11,055 个词条，保留日语原文、简繁中文释义、词性、音型与首条例句。
+- **词库变动**　内置 [egg rolls v4](https://github.com/5mdld/anki-jlpt-decks/releases/tag/26.12.22_5)。另有 221 个移出的词可在「词库 → 旧版词条」查阅，保留原有收藏和学习记录。等级与词频调整后，首页数字可能改变。
+- **离线更新**　连不上 GitHub 时，可在「设置 → 关于词间 → 词库更新 → 从文件更新词库」选择词间签名的新版 ZIP。无需解压，核对版本后再确认。JSON 备份仍在「备份与帮助」中恢复。
 - 等级与词频筛选、整轮随机、收藏／熟悉、固定组和自选组。
 - 主动回忆、自由练习、易忘词和独立四选一；各自写入记录的边界有明确说明。
-- 日中单词／例句连读，次数、语速和停顿可调；使用用户安装的Android TTS引擎。
+- 单词和例句都可以先读日语、再读中文。朗读次数、语速和停顿可调。
 - 本地记录，JSON备份可分享或保存；恢复预览、冲突规则和最近一次导入撤回。
 - 浅色／深色／跟随系统、预设主题色及自定义色号、三语界面、教程与五十音说明。
 
@@ -38,21 +45,23 @@ Native Android app for learning Japanese through Chinese meanings. The interface
 
 ## 演示视频
 
-https://github.com/user-attachments/assets/3560994a-93fb-4f57-abd5-515734313e35
+**[▶ 观看 2.0.0 悬浮学习演示](https://myles-li.github.io/Cijian/)** · [下载 MP4](https://raw.githubusercontent.com/Myles-Li/Cijian/main/docs/videos/floating-study.mp4?v=2.0.0) · [演示说明](docs/demo.md)
 
-**[观看 47 秒悬浮学习演示](https://myles-li.github.io/Cijian/)** · [录屏说明](docs/demo.md)
+从主页打开悬浮词卡，听「だが」的例句。再试着把「はず」标为熟悉、撤销，最后转到 App 内接着学。
 
-作者在安卓手机上录制，展示悬浮窗翻词、朗读、详情及收起再展开；完整保留原声。
+演示用词间 2.0.0 在安卓模拟器上的真实页面和悬浮窗分层制作，使用示例学习记录。拖动与点击按实际操作重现，日中朗读取自作者此前手机录屏中的相同词句。实际音色取决于设备的语音引擎。
+
+[<img src="docs/screenshots/floating.png" alt="点击观看 2.0.0 悬浮学习演示" width="280">](https://myles-li.github.io/Cijian/)
 
 ## 界面与结构
 
-以下为 1.11.0 正式 APK 在 Android 模拟器中的真实界面，使用演示数据。悬浮词卡显示在时钟应用上方。
+以下截图来自 2.0.0，在 Android 模拟器中使用演示数据拍摄。
 
 <img src="docs/screenshots/home.png" alt="学习主页" width="280"> <img src="docs/screenshots/browse.png" alt="App内连续浏览" width="280">
 
-<img src="docs/screenshots/floating.png" alt="跨应用悬浮学习" width="280"> <img src="docs/screenshots/floating-details.png" alt="展开详情" width="280">
+<img src="docs/screenshots/floating-details.png" alt="悬浮窗详情" width="280"> <img src="docs/screenshots/review.png" alt="正式回忆" width="280">
 
-<img src="docs/screenshots/review.png" alt="正式回忆" width="280"> <img src="docs/screenshots/palette.png" alt="主题配色" width="280">
+<img src="docs/screenshots/settings.png" alt="设置" width="280"> <img src="docs/screenshots/palette.png" alt="主题配色" width="280">
 
 [离线互动完整结构图](docs/词间-完整结构图.html) · [结构与统计口径](docs/结构审阅.md) · [复习怎样运作](docs/复习怎样运作.md)
 
@@ -62,6 +71,7 @@ https://github.com/user-attachments/assets/3560994a-93fb-4f57-abd5-515734313e35
 
 | 版本 | 主要变化 |
 |---|---|
+| 2.0.0 | 重设首页、悬浮词卡和练习界面，实时调整悬浮窗不透明度，日中可分别选择语音引擎并跳转管理语音数据 |
 | 1.11.0 | 词库可选更新，修复跨入口重复评分，优化首页、复习卡和分组操作 |
 | 1.10.5 | 整页横滑翻词、并排按钮留白、简短语音状态与设置往返、说明行距及新版展示截图 |
 | 1.10.1 | 完整更换为Cijian安装标识、源码与新备份命名；旧JSON仍可导入，新旧应用独立并存 |
@@ -94,13 +104,13 @@ macOS / Linux: sh ./gradlew :app:assembleDebug
 Logic checks:  python tools/test_logic.py
 ```
 
-源码采用普通debug开发签名，不含作者发布签名；自行构建的包与官方APK签名不同，建议使用专用模拟器开发。[验证与测试](docs/验证与测试.md) · [1.11.0最终验证记录](docs/VALIDATION.md)
+公开源码使用本地调试签名，未包含作者的发布签名。自行构建的 APK 与官方版签名不同，建议在专用模拟器上开发。[构建与测试范围](docs/验证与测试.md)
 
 原词库TSV、来源和转换工具随项目保留，可用 `python tools/prepare_deck.py` 重建仓库词库资产。该操作针对项目文件，不操作手机记录；转换会重建词条表。
 
 ## 名称、许可与数据来源
 
-当前统一名称为 **词间 · Cijian**。1.10.1源码包、目录与安装标识均为 `com.myles.cijian`，数据库和新备份名称使用Cijian；旧JSON备份v1/v2仍可导入。1.11.0沿用此标识，可覆盖1.10.1；从1.10.0及更早安装标识迁移才需手动导入记录，详见[名称与迁移标识](docs/命名与兼容.md)。
+**词间 · Cijian** 自 1.10.1 起统一使用 `com.myles.cijian` 作为源码包名和安卓安装标识。2.0.0 沿用这一标识，仍支持导入旧版 v1/v2 JSON 备份。[名称与迁移标识](docs/命名与兼容.md)
 
 **应用代码暂不授予开源许可，仅公开展示。** 查看和fork遵循GitHub服务条款；其他代码使用、修改或分发授权请联系作者。见 [代码许可状态](COPYRIGHT.md)。
 

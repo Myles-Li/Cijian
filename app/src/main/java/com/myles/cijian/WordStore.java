@@ -13,6 +13,10 @@ import java.util.List;
 
 final class WordStore {
     private static WordStore instance;
+    volatile boolean recoveryRequired;
+    private void requireWritable(){
+        if(recoveryRequired)throw new IllegalStateException("恢复尚未完成，请重新打开应用");
+    }
     private final SQLiteDatabase db;
     private final java.util.Map<String,String> searchIndex=new java.util.HashMap<>();
     private final android.content.SharedPreferences settings;
@@ -20,6 +24,7 @@ final class WordStore {
 
     static synchronized WordStore get(Context context) {
         if (instance == null) instance = new WordStore(context.getApplicationContext());
+        else if(instance.recoveryRequired)RestoreSafety.recover(context.getApplicationContext(),instance);
         return instance;
     }
 
@@ -50,18 +55,26 @@ final class WordStore {
         db.execSQL("CREATE TABLE IF NOT EXISTS weak_words(id TEXT PRIMARY KEY,misses INTEGER NOT NULL,wins INTEGER NOT NULL,missed TEXT NOT NULL,won TEXT NOT NULL,updated_at INTEGER NOT NULL)");
         db.execSQL("CREATE TABLE IF NOT EXISTS mark_changes(id TEXT NOT NULL,field TEXT NOT NULL,value INTEGER NOT NULL,changed_at INTEGER NOT NULL,PRIMARY KEY(id,field))");
         db.execSQL("CREATE TABLE IF NOT EXISTS review_drafts(mode TEXT PRIMARY KEY,state TEXT NOT NULL)");
+        RetiredWords.ensure(db);
         RestoreSafety.recover(context,this);
         // Repair contradictory totals produced by merging old, independently graded backups.
         db.execSQL("UPDATE review_days SET attempts=remembered+forgotten WHERE attempts<remembered+forgotten");
-        DeckUpdater.install(context,db);
+        if(!recoveryRequired)DeckUpdater.install(context,db);
     }
 
     synchronized List<Word> words(String level, String query, String mode, boolean hideFamiliar, boolean shuffle, int limit) {
         return words(level,"ALL",query,mode,hideFamiliar,shuffle,limit);
     }
     synchronized List<Word> words(String level, String frequency, String query, String mode, boolean hideFamiliar, boolean shuffle, int limit) {
+        return queryWords(false,level,frequency,query,mode,hideFamiliar,shuffle,limit);
+    }
+    synchronized List<Word> archiveWords(String level,String frequency,String query,String mode,int limit){
+        return queryWords(true,level,frequency,query,mode,false,false,limit);
+    }
+    private List<Word> queryWords(boolean archive,String level,String frequency,String query,String mode,
+                                  boolean hideFamiliar,boolean shuffle,int limit) {
         ArrayList<String> args = new ArrayList<>();
-        StringBuilder sql = new StringBuilder(SELECT).append(" WHERE 1=1");
+        StringBuilder sql = new StringBuilder(archive?SELECT.replace("FROM words w","FROM retired_words w"):SELECT).append(" WHERE 1=1");
         if (!"ALL".equals(level)) { sql.append(" AND w.level=?"); args.add(level); }
         String selectedFrequency=Frequency.effective(level,frequency);
         switch(selectedFrequency) {
@@ -77,7 +90,9 @@ final class WordStore {
         if ("favorites".equals(mode)) sql.append(" AND p.favorite=1");
         if ("familiar".equals(mode)) sql.append(" AND p.familiar=1");
         boolean searching=query!=null&&!query.trim().isEmpty();TextSearch.Query search=searching?new TextSearch.Query(query):null;
-        sql.append(shuffle ? " ORDER BY RANDOM()" : " ORDER BY w.level DESC,w.rank,w.id");
+        // The archive is separate from all study queues. Show the user's marked words first.
+        if(archive)sql.append(" ORDER BY COALESCE(p.favorite,0) DESC,COALESCE(p.familiar,0) DESC,COALESCE(p.seen,0) DESC,w.level DESC,w.rank,w.id");
+        else sql.append(shuffle ? " ORDER BY RANDOM()" : " ORDER BY w.level DESC,w.rank,w.id");
         if (!searching&&limit > 0) { sql.append(" LIMIT ?"); args.add(Integer.toString(limit)); }
         ArrayList<Word> words = new ArrayList<>();
         try (Cursor cursor = db.rawQuery(sql.toString(), args.toArray(new String[0]))) {
@@ -93,6 +108,7 @@ final class WordStore {
     }
 
     synchronized void seen(Word word) {
+        if(recoveryRequired)return;
         String day=LocalDate.now().toString();
         db.beginTransaction();
         try {
@@ -106,7 +122,7 @@ final class WordStore {
 
     synchronized void favorite(Word word, boolean value) { update(word.id, "favorite", value); word.favorite = value; }
     synchronized void familiar(Word word, boolean value) { update(word.id, "familiar", value); word.familiar = value; }
-    private void update(String id,String field,boolean value){
+    private void update(String id,String field,boolean value){requireWritable();
         if(!field.equals("favorite")&&!field.equals("familiar"))throw new IllegalArgumentException("field");
         db.beginTransaction();try{
             db.execSQL("INSERT OR IGNORE INTO progress(id) VALUES (?)",new Object[]{id});
@@ -120,7 +136,7 @@ final class WordStore {
     }
     synchronized int[] stats() {return stats(LocalDate.now().toString());}
     private int[] stats(String day) {
-        return new int[]{scalar("SELECT count(*) FROM encounters WHERE day=?", day),
+        return new int[]{scalar("SELECT count(*) FROM encounters WHERE day=? AND id IN (SELECT id FROM words)", day),
             scalar("SELECT count(*) FROM progress WHERE familiar=1 AND id IN (SELECT id FROM words)"), scalar("SELECT count(*) FROM progress WHERE favorite=1 AND id IN (SELECT id FROM words)"),
             scalar("SELECT count(*) FROM words")};
     }
@@ -144,9 +160,9 @@ final class WordStore {
         int encountered=0,marked=0;for(Word word:range){if(seen.contains(word.id))encountered++;if(word.familiar)marked++;}
         return new int[]{encountered,marked,tasks(range,now).stable};
     }
-    synchronized void installOnline(File incoming,String meta)throws Exception{
+    synchronized void installOnline(File incoming,String meta)throws Exception{requireWritable();
         String next=new org.json.JSONObject(meta).getString("release");
-        if(!DeckNetwork.validTag(next)||next.compareTo(DeckNetwork.installed(this))<=0)
+        if(!DeckNetwork.validTag(next)||DeckVersion.compare(next,DeckNetwork.installed(this))<=0)
             throw new IllegalArgumentException("版本未更新");
         DeckUpdater.apply(db,incoming,meta);
         searchIndex.clear();
@@ -175,7 +191,9 @@ final class WordStore {
         ReviewDraft saved=draft(mode);
         if(saved==null||!saved.compatible(scope,mode,prefs.reverseRecall())||
            !LocalDate.now().toString().equals(saved.day)||saved.session.current()==null)return null;
-        List<Word> range=StudySession.range(this,prefs);
+        StudySession.Selection selected=new StudySession.Selection(prefs);
+        if(!saved.compatible(selected.reviewScope(),mode,selected.reverse))return null;
+        List<Word> range=StudySession.range(this,selected);
         java.util.Set<String> eligible=new java.util.HashSet<>();
         if(mode.equals("WEAK"))eligible.addAll(weak(range,0));
         else if(mode.equals("PRACTICE"))for(Word w:range)eligible.add(w.id);
@@ -203,8 +221,8 @@ final class WordStore {
             if(other!=null&&other.prune(next->!id.equals(next)))startDraft(other);
         }
     }
-    synchronized void startDraft(ReviewDraft d){db.execSQL("INSERT OR REPLACE INTO review_drafts VALUES (?,?)",new Object[]{d.mode,d.json()});}
-    synchronized ReviewDraft saveDraft(ReviewDraft before,ReviewDraft after,Word word,int rating){
+    synchronized void startDraft(ReviewDraft d){requireWritable();db.execSQL("INSERT OR REPLACE INTO review_drafts VALUES (?,?)",new Object[]{d.mode,d.json()});}
+    synchronized ReviewDraft saveDraft(ReviewDraft before,ReviewDraft after,Word word,int rating){requireWritable();
         db.beginTransaction();try{
             ReviewDraft actual=draft(before.mode);
             if(actual==null||!actual.token.equals(before.token)||actual.revision!=before.revision){db.setTransactionSuccessful();return actual;}
@@ -230,7 +248,7 @@ final class WordStore {
     }
     private WeakWords.State weakState(String id){try(Cursor c=db.rawQuery("SELECT misses,wins,missed,won,updated_at FROM weak_words WHERE id=?",new String[]{id})){return c.moveToFirst()?new WeakWords.State(c.getInt(0),c.getInt(1),c.getString(2),c.getString(3),c.getLong(4)):null;}}
     private void rateWeak(String id,int rating,long now){String day=java.time.Instant.ofEpochMilli(now).atZone(java.time.ZoneId.systemDefault()).toLocalDate().toString();WeakWords.State next=WeakWords.rate(weakState(id),rating,day,now);db.execSQL("INSERT OR REPLACE INTO weak_words VALUES (?,?,?,?,?,?)",new Object[]{id,next.misses,next.wins,next.missed,next.won,next.updated});}
-    synchronized void rateWeak(Word word,int rating,long now){db.beginTransaction();try{rateWeak(word.id,rating,now);db.setTransactionSuccessful();}finally{db.endTransaction();}}
+    synchronized void rateWeak(Word word,int rating,long now){requireWritable();db.beginTransaction();try{rateWeak(word.id,rating,now);db.setTransactionSuccessful();}finally{db.endTransaction();}}
     synchronized List<String> weak(List<Word> range,int limit){
         java.util.Set<String> ids=new java.util.HashSet<>();for(Word w:range)ids.add(w.id);List<String> out=new ArrayList<>();
         try(Cursor c=db.rawQuery("SELECT id FROM weak_words WHERE misses>=2 ORDER BY misses DESC,updated_at ASC,id",null)){while(c.moveToNext())if(ids.contains(c.getString(0))){out.add(c.getString(0));if(limit>0&&out.size()>=limit)break;}}return out;
@@ -243,7 +261,7 @@ final class WordStore {
             return ReviewPlan.scheduledDelay(next,2);
         }
     }
-    synchronized void rate(Word word,int rating,long now){
+    synchronized void rate(Word word,int rating,long now){requireWritable();
         if(rating<0||rating>2)throw new IllegalArgumentException("rating");
         db.beginTransaction();try{
             int stage=0,previousRating=-1;long previous=0;try(Cursor c=db.rawQuery("SELECT stage,reviewed_at,rating FROM reviews WHERE id=?",new String[]{word.id})){if(c.moveToFirst()){stage=c.getInt(0);previous=c.getLong(1);previousRating=c.getInt(2);}}
@@ -286,10 +304,12 @@ final class WordStore {
         result.put("review_started",started).put("review_days",days);
         org.json.JSONArray marks=new org.json.JSONArray();try(Cursor c=db.rawQuery("SELECT id,field,value,changed_at FROM mark_changes ORDER BY id,field",null)){while(c.moveToNext())marks.put(new org.json.JSONObject().put("id",c.getString(0)).put("field",c.getString(1)).put("value",c.getInt(2)).put("changed_at",c.getLong(3)));}result.put("mark_changes",marks);
         org.json.JSONArray weak=new org.json.JSONArray();try(Cursor c=db.rawQuery("SELECT id,misses,wins,missed,won,updated_at FROM weak_words",null)){while(c.moveToNext())weak.put(new org.json.JSONObject().put("id",c.getString(0)).put("misses",c.getInt(1)).put("wins",c.getInt(2)).put("missed",c.getString(3)).put("won",c.getString(4)).put("updated_at",c.getLong(5)));}result.put("weak_words",weak);
+        result.put("retired_words",RetiredWords.export(db));
         return result.put("progress",progress).put("encounters",encounters).put("exposures",exposures).put("reviews",reviews).put("preferences",BackupSettings.export(settings)).put("deck",new org.json.JSONObject(provenance())).toString();
     }
     synchronized void restore(String json) throws Exception {restore(json,true,false);}
     synchronized void restore(String json,boolean includeSettings,boolean keepLegacyLocal) throws Exception {
+        if(!db.inTransaction())requireWritable(); // exactRestore owns the enclosing transaction.
         BackupPreview.inspect(json);
         org.json.JSONObject result = new org.json.JSONObject(json);
         if (!BackupFormat.supported(result.getString("format"))) throw new IllegalArgumentException("这不是词间的备份文件");
@@ -301,6 +321,7 @@ final class WordStore {
         org.json.JSONArray incomingMarks=result.optJSONArray("mark_changes");java.util.Set<String> timed=new java.util.HashSet<>();if(incomingMarks!=null)for(int k=0;k<incomingMarks.length();k++){org.json.JSONObject m=incomingMarks.getJSONObject(k);timed.add(m.getString("id")+"|"+m.getString("field"));}
         db.beginTransaction();
         try {
+            RetiredWords.restore(db,result);
             for (int i=0; i<progress.length(); i++) {
                 org.json.JSONObject p = progress.getJSONObject(i);
                 String id = p.getString("id");
@@ -342,6 +363,7 @@ final class WordStore {
             db.execSQL("INSERT OR IGNORE INTO review_started(id,day) SELECT id,date(reviewed_at/1000,'unixepoch','localtime') FROM reviews");
             db.setTransactionSuccessful();
         } finally { db.endTransaction(); }
+        searchIndex.clear();
         if(includeSettings&&preferences!=null)BackupSettings.restore(settings,preferences);
     }
     synchronized String localSnapshot()throws Exception{
@@ -364,9 +386,15 @@ final class WordStore {
     synchronized void exactRestore(String snapshot)throws Exception{
         org.json.JSONObject root=new org.json.JSONObject(snapshot);String backup=root.getJSONObject("backup").toString();BackupPreview.inspect(backup);org.json.JSONObject prefs=root.getJSONObject("preferences");RestoreSafety.validatePreferences(prefs);org.json.JSONArray drafts=root.getJSONArray("drafts");
         for(int i=0;i<drafts.length();i++)ReviewDraft.parse(drafts.getJSONObject(i).getString("state"));
-        db.beginTransaction();try{for(String table:new String[]{"mark_changes","progress","encounters","exposures","reviews","review_started","review_days","weak_words","review_drafts"})db.delete(table,null,null);restore(backup,false,false);for(int i=0;i<drafts.length();i++){org.json.JSONObject d=drafts.getJSONObject(i);db.execSQL("INSERT INTO review_drafts VALUES (?,?)",new Object[]{d.getString("mode"),d.getString("state")});}db.setTransactionSuccessful();}finally{db.endTransaction();}
+        db.beginTransaction();try{
+            // Undo changes study records. Never discard words archived by a later deck update.
+            org.json.JSONObject saved=root.getJSONObject("backup");
+            org.json.JSONObject prior=saved.optJSONObject("deck");
+            if(saved.has("retired_words")&&prior!=null&&DeckUpdater.stamp(prior.toString()).equals(DeckUpdater.stamp(provenance())))
+                db.delete("retired_words",null,null);
+            for(String table:new String[]{"mark_changes","progress","encounters","exposures","reviews","review_started","review_days","weak_words","review_drafts"})db.delete(table,null,null);restore(backup,false,false);for(int i=0;i<drafts.length();i++){org.json.JSONObject d=drafts.getJSONObject(i);db.execSQL("INSERT INTO review_drafts VALUES (?,?)",new Object[]{d.getString("mode"),d.getString("state")});}db.setTransactionSuccessful();}finally{db.endTransaction();}
         RestoreSafety.restorePreferences(settings,prefs);
     }
-    synchronized void discardDrafts(){db.delete("review_drafts",null,null);}
+    synchronized void discardDrafts(){requireWritable();db.delete("review_drafts",null,null);}
     static void validId(String id){if(id.isEmpty()||id.length()>256)throw new IllegalArgumentException("词条标识无效");}
 }

@@ -9,5 +9,6 @@ final class StudySurface {
     static void forget(Runnable observer){observers.remove(observer);}
     static void changed(){for(Runnable observer:new java.util.ArrayList<>(observers))observer.run();}
     static void claim(Runnable next){Runnable old=release;release=next;if(old!=null&&old!=next)old.run();}
+    static void release(){claim(null);}
     static void leave(Runnable current){if(release==current)release=null;}
 }

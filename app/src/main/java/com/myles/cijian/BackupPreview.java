@@ -12,6 +12,7 @@ final class BackupPreview {
     static BackupPreview inspect(String json)throws JSONException {
         JSONObject o=new JSONObject(json);String format=o.getString("format");
         if(!BackupFormat.supported(format))throw new IllegalArgumentException("这不是词间的备份文件");
+        RetiredWords.validate(o);
         JSONArray progress=o.getJSONArray("progress"),encounters=o.getJSONArray("encounters");limit(progress,50000);limit(encounters,1000000);
         Set<String> favorites=new HashSet<>(),familiar=new HashSet<>(),seen=new HashSet<>(),reviewed=new HashSet<>(),days=new HashSet<>();
         for(int i=0;i<progress.length();i++){JSONObject p=progress.getJSONObject(i);String id=id(p);if(p.getInt("favorite")==1)favorites.add(id);if(p.getInt("familiar")==1)familiar.add(id);if(p.getInt("seen")>0)seen.add(id);p.getLong("last_seen");}

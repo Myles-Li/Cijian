@@ -11,7 +11,7 @@ final class Accent {
         {"725294","CBB1EA","F8F6FA","1A1522","2B2237","EEE5F6","423252"},
         {"985518","EDBD85","FBF7F2","211910","33271B","F7E9D9","4E3925"},
         {"A04368","EBB0C7","FBF6F7","211519","34232A","F7E3EB","52313F"},
-        {"202124","D4D7DB","F6F6F6","101010","242424","E8E8E8","343434"},
+        {"1B1B1B","F1F1F1","F6F6F6","101010","1E1E1E","E9E9E9","303030"},
         {"586471","C0CAD5","F6F7F8","15191E","252D36","E8EDF1","36424F"},
         {"4C56A2","B6BEFA","F6F6FC","151727","242843","E7E9FA","343C60"},
         {"83611A","E5CC85","FBF9F1","1F1B0E","322D1A","F5EDD5","4B4125"},
@@ -25,7 +25,16 @@ final class Accent {
     static double luminance(int c){double[] v={(c>>16)&255,(c>>8)&255,c&255};for(int i=0;i<3;i++){v[i]/=255;v[i]=v[i]<=.04045?v[i]/12.92:Math.pow((v[i]+.055)/1.055,2.4);}return .2126*v[0]+.7152*v[1]+.0722*v[2];}
     static double contrast(int a,int b){double x=luminance(a),y=luminance(b);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05);}
     static int readable(int color,boolean dark){int text=dark?0xff15202b:0xffffffff;for(int i=0;i<=40;i++){int c=mix(color,dark?0xffffffff:0xff000000,i/40.0);if(contrast(c,text)>=4.5)return c;}return dark?0xffffffff:0xff000000;}
-    static int nearest(String id,String custom){int n=index(id);if(n<PALETTES.length)return n;int c;try{c=parse(custom);}catch(IllegalArgumentException bad){return 0;}int best=0;long distance=Long.MAX_VALUE;for(int i=0;i<PALETTES.length;i++){int p=parse(PALETTES[i][0]);long d=0;for(int shift:new int[]{0,8,16}){long v=((c>>shift)&255)-((p>>shift)&255);d+=v*v;}if(d<distance){best=i;distance=d;}}return best;}
+    // A custom neutral uses neutral system widgets as well as neutral app surfaces.
+    static boolean monochrome(String id,String custom){
+        if("BLACK".equals(id))return true;
+        if(!"CUSTOM".equals(id))return false;
+        try{
+            int rgb=parse(custom)&0xffffff;
+            return rgb==(rgb&255)*0x010101;
+        }catch(IllegalArgumentException bad){return false;}
+    }
+    static int nearest(String id,String custom){if(monochrome(id,custom))return index("BLACK");int n=index(id);if(n<PALETTES.length)return n;int c;try{c=parse(custom);}catch(IllegalArgumentException bad){return 0;}int best=0;long distance=Long.MAX_VALUE;for(int i=0;i<PALETTES.length;i++){int p=parse(PALETTES[i][0]);long d=0;for(int shift:new int[]{0,8,16}){long v=((c>>shift)&255)-((p>>shift)&255);d+=v*v;}if(d<distance){best=i;distance=d;}}return best;}
     static int[] palette(String id,String custom,boolean dark){
         int i=index(id);if(i<PALETTES.length){String[] p=PALETTES[i];return new int[]{parse(p[dark?1:0]),parse(p[dark?3:2]),dark?parse(p[4]):0xffffffff,parse(p[dark?6:5])};}
         int color;try{color=parse(custom);}catch(IllegalArgumentException bad){color=parse("32715F");}

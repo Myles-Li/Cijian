@@ -1,8 +1,9 @@
 {
-  "baseline": "1.11.0 / build 18",
+  "baseline": "2.0.0 / build 19",
+  "stage": "安卓 2.0.0",
   "nextVersion": "待定",
-  "structure_nodes": 146,
-  "java_components": 60,
+  "structure_nodes": 148,
+  "java_components": 70,
   "uncovered_java_components": [],
   "settings_search_entries": 46,
   "settings_entry_to_node": {
@@ -55,9 +56,10 @@
   },
   "backup_preference_keys": 56,
   "uncovered_backup_keys": [],
+  "source_location_count": 353,
   "source_locations_valid": true,
   "production_sources_indexed": true,
-  "historical_release_files_unchanged": 860,
+  "historical_release_files_unchanged": 886,
   "application_version_matches": true,
   "scope": "Source-based documentation coverage; runtime tests and historical browser checks are recorded separately."
 }

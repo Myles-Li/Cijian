@@ -48,9 +48,10 @@ final class Prefs {
     boolean effectiveHideFamiliar() { return !studyMode().equals("familiar")&&hideFamiliar(); }
     String groupMode() { return data.getString("groupMode","OFF"); }
     int groupSize() { return Math.max(1,Math.min(50000,data.getInt("groupSize",20))); }
-    java.util.List<String> customWords() {
+    java.util.List<String> customWords() {return parseCustomWords(data.getString("customWords",""));}
+    static java.util.List<String> parseCustomWords(String raw) {
         java.util.LinkedHashSet<String> ids=new java.util.LinkedHashSet<>();
-        for(String id:data.getString("customWords","").split("\n"))if(!id.isEmpty())ids.add(id);
+        for(String id:raw.split("\n"))if(!id.isEmpty())ids.add(id);
         return new java.util.ArrayList<>(ids);
     }
     int wordRepeats() { return SpeechPlan.clamp(data.getInt("wordRepeats",1)); }

@@ -11,7 +11,8 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 
 final class Ui {
-    static int BG,INK,MUTED,GREEN,PALE,SURFACE,ON_GREEN;
+    static int BG,INK,MUTED,GREEN,PALE,SURFACE,ON_GREEN,LINE,SOFT,ACCENT;
+    static boolean DARK, MONO;
     static { palette(false); }
     static boolean night(Context c){
         String selected=new Prefs(c).theme();
@@ -27,13 +28,56 @@ final class Ui {
     private static void palette(boolean dark){palette(dark,"BLACK","#32715F");}
     private static void palette(boolean dark,String accent,String custom){
         int[] p=Accent.palette(accent,custom,dark);GREEN=p[0];BG=p[1];SURFACE=p[2];PALE=p[3];
-        boolean neutral=accent.equals("BLACK");INK=Color.parseColor(dark?(neutral?"#E7E7E7":"#E6EFE9"):(neutral?"#202124":"#20302A"));MUTED=Color.parseColor(dark?(neutral?"#AEAEAE":"#A0B3A7"):(neutral?"#6E6E6E":"#707E73"));ON_GREEN=Color.parseColor(dark?(neutral?"#161616":"#15202B"):"#FFFFFF");
+        DARK=dark;
+        MONO=Accent.monochrome(accent,custom);
+        INK=MONO?(dark?0xfff4f4f4:0xff181818):Accent.mix(dark?0xfff4f6f8:0xff151c23,GREEN,.12);
+        ON_GREEN=dark?(MONO?0xff151515:0xff15202b):0xffffffff;
+        MUTED=legible(Accent.mix(INK,SURFACE,dark?.34:.36));
+        LINE=Accent.mix(SURFACE,INK,dark?.14:.10);
+        SOFT=Accent.mix(SURFACE,PALE,.51);
+        ACCENT=legible(GREEN);
     }
+    static int brandIcon(){return MONO?R.drawable.ic_word_neutral:R.drawable.ic_launcher;}
+    static int sky(){
+        return MONO?(DARK?0xff282828:0xffeeeeee):Accent.mix(SURFACE,PALE,DARK?.42:.68);
+    }
+
+    // Text drawn on tinted cards must remain readable, even for a user-supplied accent.
+    private static int legible(int color){
+        for(int i=0;i<16;i++){
+            int candidate=Accent.mix(color,INK,i/16d);
+            if(Accent.contrast(candidate,BG)>=4.5&&Accent.contrast(candidate,SURFACE)>=4.5&&
+                    Accent.contrast(candidate,PALE)>=4.5&&
+                    Accent.contrast(candidate,sky())>=4.5)return candidate;
+        }
+        return INK;
+    }
+    static GradientDrawable panel(Context c,int radiusDp){
+        GradientDrawable surface=shape(SURFACE,radiusDp,c);
+        surface.setStroke(Math.max(dp(c,.6f),1),LINE);
+        return surface;
+    }
+    static void feedback(View v,int radius){
+        Context c=v.getContext();
+        v.setForeground(new android.graphics.drawable.RippleDrawable(
+                android.content.res.ColorStateList.valueOf((INK&0xffffff)|0x23000000),
+                null,shape(Color.WHITE,radius,c)));
+        v.setFocusable(true);
+    }
+
     static void tint(View v){
         android.content.res.ColorStateList color=android.content.res.ColorStateList.valueOf(GREEN);
         if(v instanceof android.widget.CompoundButton)((android.widget.CompoundButton)v).setButtonTintList(color);
-        if(v instanceof android.widget.Switch){((android.widget.Switch)v).setThumbTintList(new android.content.res.ColorStateList(new int[][]{new int[]{android.R.attr.state_checked},new int[]{}},new int[]{GREEN,MUTED}));}
-        if(v instanceof android.widget.ProgressBar){((android.widget.ProgressBar)v).setProgressTintList(color);if(v instanceof android.widget.SeekBar)((android.widget.SeekBar)v).setThumbTintList(color);}
+        if(v instanceof android.widget.Switch){
+            android.widget.Switch sw=(android.widget.Switch)v;
+            int[][] states={{android.R.attr.state_checked},{}};
+            sw.setThumbTintList(new android.content.res.ColorStateList(states,new int[]{ACCENT,MUTED}));
+            sw.setTrackTintList(new android.content.res.ColorStateList(states,new int[]{Accent.mix(ACCENT,SURFACE,.64),LINE}));
+        }
+        if(v instanceof android.widget.ProgressBar){
+            ((android.widget.ProgressBar)v).setProgressTintList(android.content.res.ColorStateList.valueOf(ACCENT));
+            if(v instanceof android.widget.SeekBar)((android.widget.SeekBar)v).setThumbTintList(android.content.res.ColorStateList.valueOf(ACCENT));
+        }
         if(v instanceof android.widget.EditText){
             android.widget.EditText input=(android.widget.EditText)v;input.setTextColor(INK);input.setHintTextColor(MUTED);input.setHighlightColor(PALE);
             if(input.getBackground() instanceof GradientDrawable)input.setBackgroundTintList(null);else input.setBackgroundTintList(color);
@@ -42,7 +86,7 @@ final class Ui {
     }
     static void dialogWindow(android.app.AlertDialog dialog,Context c){
         android.view.Window window=dialog.getWindow();if(window==null)return;
-        window.setBackgroundDrawable(shape(SURFACE,20,c));
+        window.setBackgroundDrawable(shape(SURFACE,24,c));
         window.setLayout(Math.min(dp(c,480),c.getResources().getDisplayMetrics().widthPixels-dp(c,32)),android.view.ViewGroup.LayoutParams.WRAP_CONTENT);
     }
     static String version(Context c){try{return c.getPackageManager().getPackageInfo(c.getPackageName(),0).versionName;}catch(android.content.pm.PackageManager.NameNotFoundException ignored){return L.t("未知版本");}}
@@ -54,7 +98,8 @@ final class Ui {
     static TextView bold(Context c,String value,float size,int color){TextView t=text(c,value,size,color);t.setTypeface(Typeface.create("sans-serif-medium",Typeface.NORMAL));return t;}
     static TextView button(Context c,String value,boolean primary,View.OnClickListener click){
         TextView t=bold(c,value,14,primary?ON_GREEN:GREEN);t.setGravity(Gravity.CENTER);t.setPadding(dp(c,12),dp(c,10),dp(c,12),dp(c,10));
-        t.setBackground(shape(primary?GREEN:PALE,14,c));t.setMinHeight(dp(c,48));t.setOnClickListener(click);t.setFocusable(true);return t;
+        t.setBackground(shape(primary?GREEN:PALE,15,c));
+        t.setMinHeight(dp(c,48));t.setOnClickListener(click);feedback(t,15);return t;
     }
     // 例句操作使用内容宽度，保持44dp触控高度。 / Content-width example action retains a 44dp touch target.
     static TextView exampleAction(Context c,java.util.function.BooleanSupplier speaking,View.OnClickListener click){
@@ -73,6 +118,26 @@ final class Ui {
     // 输入框随文字增高，最小高度保留触摸区域。 / Grow inputs with their text while retaining a minimum touch area.
     static android.widget.LinearLayout.LayoutParams inputSize(android.widget.EditText input,int minimumDp){input.setMinHeight(dp(input.getContext(),minimumDp));return new android.widget.LinearLayout.LayoutParams(-1,-2);}
     static void pad(View v,int n){int d=dp(v.getContext(),n);v.setPadding(d,d,d,d);}
+    // Keep short forms near the word. Long usage notes follow the example.
+    static void wordNote(LinearLayout parent,Word w,boolean revealed,float size,boolean afterExample) {
+        if(w.note==null || (w.note.length()>16)!=afterExample)return;
+        String label;
+        switch(WordNote.classify(w.word,w.reading,w.note,revealed)) {
+            case KANJI: label=L.t("汉字写法 · ");break;
+            case SPELLING: label=L.t("其他写法 · ");break;
+            case READING: label=L.t("其他读音 · ");break;
+            case SHORT_FORM: label=L.t("简称 · ");break;
+            case NOTE: label=L.t("词库备注 · ");break;
+            default:return;
+        }
+        gap(parent,8);
+        TextView line=prose(parent.getContext(),"",size,MUTED);
+        android.text.SpannableString localized=new android.text.SpannableString(label+w.note.trim());
+        localized.setSpan(new android.text.style.LocaleSpan(java.util.Locale.JAPAN),label.length(),localized.length(),android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+        line.setText(localized);
+        parent.addView(line);
+    }
+    static String badge(Word w){return w.level+("NONE".equals(w.frequency)?"":" · "+L.t(Frequency.label(w.frequency)));}
     static String reading(Word w){return Pronunciation.origin(w.reading)?L.t("词源：")+w.reading:w.reading;}
     static String meaning(Word w,Prefs p){return p.traditional()&&!w.traditional.isEmpty()?w.traditional:w.meaning;}
     static String grammar(Word w){return w.pos.isEmpty()?L.t("词性未标注"):w.pos;}

@@ -1,6 +1,7 @@
 {
   "repository": "https://github.com/5mdld/anki-jlpt-decks",
-  "commit": "bfcaf2f3829b6aef38bf4eff967f974bf32b2dc2",
+  "commit": "2daa35b4464277b07983223653277524095f8d0c",
   "author": "egg rolls",
-  "license": "CC BY-NC 4.0"
+  "license": "CC BY-NC 4.0",
+  "release": "26.12.22_5"
 }

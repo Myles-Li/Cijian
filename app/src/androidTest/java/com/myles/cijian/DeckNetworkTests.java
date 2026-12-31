@@ -41,13 +41,13 @@ public final class DeckNetworkTests extends Instrumentation {
             SQLiteDatabase db=(SQLiteDatabase)field.get(store);
             try{
                 JSONObject original=new JSONObject(store.provenance());
-                byte[] bytes=Files.readAllBytes(new File(app.getCacheDir(),"egg-notes.tsv").toPath());
+                byte[] bytes=Files.readAllBytes(new File(app.getExternalFilesDir(null),"egg-notes.tsv").toPath());
                 check(DeckNetwork.digest(bytes,false).equals(original.getString("source_sha256")),"Pinned TSV digest");
                 check(DeckNetwork.validTag("26.11.20")&&!DeckNetwork.validTag("26.02.29")&&!DeckNetwork.validTag("latest"),"Reject unsupported tags");
                 check(!DeckNetwork.busy(),"Idle before default-policy check");
                 DeckNetwork.request(app,store,true,null,(code,tag)->{throw new AssertionError("Unexpected request");});
                 check(!DeckNetwork.busy(),"Default launch stays offline");
-                String tag="29.01.01";
+                String tag="29.01.01_9";
                 String meta=DeckNetwork.convert(bytes,tag,original.getString("commit"),tmp);
                 db.execSQL("ATTACH DATABASE ? AS comparison",new Object[]{tmp.getAbsolutePath()});
                 check(store.scalar("SELECT COUNT(*) FROM (SELECT * FROM words EXCEPT SELECT * FROM comparison.words)")==0,"Every Android-converted row matches the shipped Python conversion");
@@ -55,7 +55,8 @@ public final class DeckNetworkTests extends Instrumentation {
                 Word w=store.words("N5","","all",false,false,1).get(0);
                 store.seen(w);store.favorite(w,true);store.rate(w,2,System.currentTimeMillis());
                 if(live){
-                    check(request(app,store,false,null).equals("current"),"Live upstream metadata matches bundled version");
+                    String actual=request(app,store,false,null);
+                    check(actual.equals("current"),"Live upstream metadata matches bundled version ("+actual+")");
                     db.execSQL("UPDATE meta SET value=? WHERE key='provenance'",new Object[]{original.put("release","26.09.06").toString()});
                     check(request(app,store,false,null).equals("available"),"An older fixture prompts rather than updating automatically");
                     check(request(app,store,false,DeckNetwork.PIN).equals("updated"),"Manual download installed after blob, license and ID checks");
@@ -74,10 +75,25 @@ public final class DeckNetworkTests extends Instrumentation {
                 check(store.byId(w.id).favorite&&store.scalar("SELECT count(*) FROM reviews")==1&&store.scalar("SELECT count(*) FROM encounters")==1,"Records survive online update");
                 try{store.installOnline(tmp,meta);throw new AssertionError("Duplicate release accepted");}catch(IllegalArgumentException expected){}
                 SQLiteDatabase foreign=SQLiteDatabase.openDatabase(tmp.getPath(),null,SQLiteDatabase.OPEN_READWRITE);
-                String next=new JSONObject(meta).put("release","29.01.02").toString();
+                String next=new JSONObject(meta).put("release","29.01.01_10").toString();
                 foreign.execSQL("DELETE FROM words WHERE id=?",new Object[]{w.id});foreign.execSQL("UPDATE meta SET value=?",new Object[]{next});foreign.close();
                 try{store.installOnline(tmp,next);throw new AssertionError("Missing ID accepted");}catch(IOException expected){}
-                check(store.byId(w.id).favorite&&DeckNetwork.installed(store).equals(tag),"Removed ID blocks entire update");
+                check(store.byId(w.id).favorite&&DeckNetwork.installed(store).equals(tag),"A truncated download cannot silently remove a word");
+                JSONObject smaller=new JSONObject(next);
+                smaller.put("total",smaller.getInt("total")-1);
+                JSONObject counts=smaller.getJSONObject("counts");counts.put("N5",counts.getInt("N5")-1);
+                try(SQLiteDatabase edited=SQLiteDatabase.openDatabase(tmp.getPath(),null,SQLiteDatabase.OPEN_READWRITE)){
+                    edited.execSQL("UPDATE meta SET value=? WHERE key='provenance'",new Object[]{smaller.toString()});
+                }
+                store.installOnline(tmp,smaller.toString());
+                check(store.byId(w.id)==null&&store.archiveWords("ALL","ALL","","favorites",3).get(0).id.equals(w.id),"Validated removal moves the favorite to the archive");
+                check(store.scalar("SELECT count(*) FROM reviews")==1&&store.scalar("SELECT count(*) FROM encounters")==1,"Removal preserves schedule and history");
+                SQLiteDatabase.deleteDatabase(tmp);
+                tag="29.01.01_11";
+                String returned=DeckNetwork.convert(bytes,tag,original.getString("commit"),tmp);
+                store.installOnline(tmp,returned);
+                check(store.byId(w.id).favorite&&store.scalar("SELECT COUNT(*) FROM retired_words WHERE id=?",w.id)==0,"A returning ID regains its favorite without a duplicate");
+                check(store.scalar("SELECT count(*) FROM reviews")==1&&store.scalar("SELECT count(*) FROM encounters")==1,"Reactivation preserves the original reviews and history");
                 SQLiteDatabase.deleteDatabase(tmp);
                 try{DeckNetwork.convert(new byte[]{65,66},tag,"broken",tmp);throw new AssertionError("Malformed file accepted");}catch(IllegalArgumentException expected){}
                 check(DeckNetwork.installed(store).equals(tag),"Malformed download leaves original database unchanged");

@@ -10,20 +10,75 @@ import org.json.*;
 /** 导入前保存私有快照，以恢复日志协调数据库与设置提交。 / A private pre-import snapshot and recovery journal across database/preferences commits. */
 final class RestoreSafety {
     private static File file(Context c,String part){return new File(c.getFilesDir(),"restore-"+Integer.toHexString(c.getDatabasePath("cijian.db").getAbsolutePath().hashCode())+"-"+part+".json");}
-    private static void write(File f,String data)throws IOException{AtomicFile a=new AtomicFile(f);FileOutputStream out=null;try{out=a.startWrite();out.write(data.getBytes(StandardCharsets.UTF_8));a.finishWrite(out);if(!new String(a.readFully(),StandardCharsets.UTF_8).equals(data))throw new IOException("恢复快照未能完整保存");}catch(IOException|RuntimeException e){if(out!=null)a.failWrite(out);throw e;}}
+    private static void replace(File source,File destination)throws IOException{
+        java.nio.file.Files.move(source.toPath(),destination.toPath(),
+                java.nio.file.StandardCopyOption.ATOMIC_MOVE,java.nio.file.StandardCopyOption.REPLACE_EXISTING);
+    }
+    private static void prepare(Context c,String snapshot)throws IOException{
+        // A failed first write must never look like a pending rollback on next startup.
+        File staging=file(c,"staging");
+        try{
+            try(FileOutputStream out=new FileOutputStream(staging)){
+                out.write(snapshot.getBytes(StandardCharsets.UTF_8));
+                out.getFD().sync();
+            }
+            if(!read(staging).equals(snapshot))throw new IOException("恢复快照未能完整保存");
+            replace(staging,file(c,"pending"));
+        }finally{if(staging.exists())new AtomicFile(staging).delete();}
+    }
     private static String read(File f)throws IOException{if(f.length()>64L*1024*1024)throw new IOException("快照过大");return new String(new AtomicFile(f).readFully(),StandardCharsets.UTF_8);}
     private static void clearPending(Context c)throws IOException{File f=file(c,"pending");new AtomicFile(f).delete();if(f.exists())throw new IOException("恢复日志未能安全清除");}
     static boolean available(Context c){return file(c,"snapshot").exists();}
-    static synchronized void recover(Context c,WordStore store){File pending=file(c,"pending");if(!pending.exists())return;try{store.exactRestore(read(file(c,"snapshot")));clearPending(c);}catch(Exception e){throw new IllegalStateException("上次恢复尚未安全完成；已保留本机恢复快照，请保留应用数据后重试",e);}}
-    static synchronized void apply(Context c,WordStore store,String json,boolean settings,boolean keepLocal)throws Exception{
-        BackupPreview.inspect(json);recover(c,store);String snapshot=store.localSnapshot();
-        if(snapshot.getBytes(StandardCharsets.UTF_8).length>64L*1024*1024)throw new IOException("快照过大");
-        WordStore.validateSnapshot(snapshot);
-        write(file(c,"snapshot"),snapshot);write(file(c,"pending"),"{}");
-        try{store.restore(json,settings,keepLocal);store.discardDrafts();clearPending(c);}
-        catch(Exception failure){try{store.exactRestore(read(file(c,"snapshot")));clearPending(c);}catch(Exception rollback){failure.addSuppressed(rollback);}throw failure;}
+    static boolean needsRecovery(Context c){return file(c,"pending").exists();}
+    // A pending import carries its own pre-image. The previous successful undo point stays
+    // untouched until the final same-directory atomic rename. Older journals used "{}".
+    static synchronized void recover(Context c,WordStore store){
+        synchronized(store){
+            File journal=file(c,"pending");
+            if(!journal.exists()){
+                if(store.recoveryRequired)throw new IllegalStateException("恢复日志不可用");
+                return;
+            }
+            try{
+                String data=read(journal);
+                String snapshot="{}".equals(data.trim())?read(file(c,"snapshot")):data;
+                store.exactRestore(snapshot);
+                clearPending(c);
+                store.recoveryRequired=false;
+            }catch(Exception e){
+                store.recoveryRequired=true;
+                throw new IllegalStateException("上次恢复尚未安全完成；已保留本机恢复快照，请保留应用数据后重试",e);
+            }
+        }
     }
-    static synchronized void undo(Context c,WordStore store)throws Exception{String snapshot=read(file(c,"snapshot"));WordStore.validateSnapshot(snapshot);write(file(c,"pending"),"{}");store.exactRestore(snapshot);clearPending(c);new AtomicFile(file(c,"snapshot")).delete();}
+    static synchronized void apply(Context c,WordStore store,String json,boolean settings,boolean keepLocal)throws Exception{
+        BackupPreview.inspect(json);
+        synchronized(store){
+            recover(c,store);
+            String snapshot=store.localSnapshot();
+            if(snapshot.getBytes(StandardCharsets.UTF_8).length>64L*1024*1024)throw new IOException("快照过大");
+            WordStore.validateSnapshot(snapshot);
+            File journal=file(c,"pending");
+            prepare(c,snapshot);
+            try{
+                store.restore(json,settings,keepLocal);
+                store.discardDrafts();
+                replace(journal,file(c,"snapshot"));
+            }catch(Exception failure){
+                try{recover(c,store);}catch(Exception rollback){failure.addSuppressed(rollback);}
+                throw failure;
+            }
+        }
+    }
+    static synchronized void undo(Context c,WordStore store)throws Exception{
+        synchronized(store){
+            recover(c,store);
+            File snapshot=file(c,"snapshot");
+            WordStore.validateSnapshot(read(snapshot));
+            replace(snapshot,file(c,"pending"));
+            recover(c,store);
+        }
+    }
     static JSONObject encodePreferences(SharedPreferences prefs)throws JSONException{
         JSONObject all=new JSONObject();for(Map.Entry<String,?> e:prefs.getAll().entrySet()){Object value=e.getValue();String kind=value instanceof Boolean?"b":value instanceof Integer?"i":value instanceof Long?"l":value instanceof Float?"f":value instanceof Set?"set":"s";all.put(e.getKey(),new JSONObject().put("type",kind).put("value",value instanceof Set?new JSONArray((Set<?>)value):value));}return all;
     }
