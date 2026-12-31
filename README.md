@@ -45,13 +45,15 @@
 
 ## 演示视频
 
+https://github.com/user-attachments/assets/e9e7be6e-f439-42d5-903c-da2e0f90169e
+
+点击播放器的音量图标可听到日语和中文朗读。
+
 **[▶ 观看 2.0.0 悬浮学习演示](https://myles-li.github.io/Cijian/)** · [下载 MP4](https://raw.githubusercontent.com/Myles-Li/Cijian/main/docs/videos/floating-study.mp4?v=2.0.0) · [演示说明](docs/demo.md)
 
 从主页打开悬浮词卡，听「だが」的例句。再试着把「はず」标为熟悉、撤销，最后转到 App 内接着学。
 
 演示用词间 2.0.0 在安卓模拟器上的真实页面和悬浮窗分层制作，使用示例学习记录。拖动与点击按实际操作重现，日中朗读取自作者此前手机录屏中的相同词句。实际音色取决于设备的语音引擎。
-
-[<img src="docs/screenshots/floating.png" alt="点击观看 2.0.0 悬浮学习演示" width="280">](https://myles-li.github.io/Cijian/)
 
 ## 界面与结构
 
@@ -59,7 +61,9 @@
 
 <img src="docs/screenshots/home.png" alt="学习主页" width="280"> <img src="docs/screenshots/browse.png" alt="App内连续浏览" width="280">
 
-<img src="docs/screenshots/floating-details.png" alt="悬浮窗详情" width="280"> <img src="docs/screenshots/review.png" alt="正式回忆" width="280">
+<img src="docs/screenshots/floating.png" alt="悬浮学习" width="280"> <img src="docs/screenshots/floating-details.png" alt="悬浮窗详情" width="280">
+
+<img src="docs/screenshots/review.png" alt="正式回忆" width="280">
 
 <img src="docs/screenshots/settings.png" alt="设置" width="280"> <img src="docs/screenshots/palette.png" alt="主题配色" width="280">
 

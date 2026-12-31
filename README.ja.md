@@ -45,13 +45,15 @@
 
 ## デモ動画
 
+https://github.com/user-attachments/assets/e9e7be6e-f439-42d5-903c-da2e0f90169e
+
+プレーヤーのミュートを解除すると、日本語と中国語の読み上げが聞こえます。
+
 **[▶ 2.0.0 のフローティング学習デモを見る](https://myles-li.github.io/Cijian/)** · [MP4 をダウンロード](https://raw.githubusercontent.com/Myles-Li/Cijian/main/docs/videos/floating-study.mp4?v=2.0.0) · [デモについて](docs/demo.md)
 
 ホーム画面から単語カードを開き、「だが」の例文を聞きます。「はず」を覚えた単語として登録し、取り消した後、アプリ内で同じ単語の学習を続けます。
 
 Android エミュレーター上の「词间」2.0.0 で取得した画面と単語カードを重ね、実際のタップやドラッグを再現したデモです。学習記録はサンプルです。日本語と中国語の音声は、作者が以前スマートフォンで録画した同じ単語と例文の読み上げを映像に合わせたものです。音声は端末や読み上げエンジンによって異なります。
-
-[<img src="docs/screenshots/floating.png" alt="2.0.0 のフローティング学習デモを再生" width="280">](https://myles-li.github.io/Cijian/)
 
 ## 画面と構造
 
@@ -59,7 +61,9 @@ Android エミュレーター上の「词间」2.0.0 で取得した画面と単
 
 <img src="docs/screenshots/home.png" alt="学習ホーム" width="280"> <img src="docs/screenshots/browse.png" alt="アプリ内の連続閲覧" width="280">
 
-<img src="docs/screenshots/floating-details.png" alt="単語カードの詳細" width="280"> <img src="docs/screenshots/review.png" alt="復習と自己評価" width="280">
+<img src="docs/screenshots/floating.png" alt="フローティング学習" width="280"> <img src="docs/screenshots/floating-details.png" alt="単語カードの詳細" width="280">
+
+<img src="docs/screenshots/review.png" alt="復習と自己評価" width="280">
 
 <img src="docs/screenshots/settings.png" alt="設定" width="280"> <img src="docs/screenshots/palette.png" alt="テーマカラー" width="280">
 

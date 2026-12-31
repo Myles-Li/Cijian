@@ -45,13 +45,15 @@ Study, search and records work offline. Updates are manual by default. Under Set
 
 ## Demo
 
+https://github.com/user-attachments/assets/e9e7be6e-f439-42d5-903c-da2e0f90169e
+
+Unmute the player to hear the Japanese and Chinese readings.
+
 **[▶ Watch the 2.0.0 floating window demo](https://myles-li.github.io/Cijian/)** · [Download MP4](https://raw.githubusercontent.com/Myles-Li/Cijian/main/docs/videos/floating-study.mp4?v=2.0.0) · [Demo notes](docs/demo.md)
 
 Open the floating card and listen to an example with だが. Mark はず as familiar, undo the change, then continue with the same word in the app.
 
 The demo uses screens and floating cards captured from Cijian 2.0.0 on an Android emulator with sample data. Taps and drags were recreated from the original actions. Japanese and Chinese readings were synced from the author’s earlier phone recording of the same words and example. Voices vary by device and speech engine.
-
-[<img src="docs/screenshots/floating.png" alt="Watch the 2.0.0 floating window demo" width="280">](https://myles-li.github.io/Cijian/)
 
 ## Screens and structure
 
@@ -59,7 +61,9 @@ These screenshots show Cijian 2.0.0 running on an Android emulator with sample s
 
 <img src="docs/screenshots/home.png" alt="Study home" width="280"> <img src="docs/screenshots/browse.png" alt="In-app browsing" width="280">
 
-<img src="docs/screenshots/floating-details.png" alt="Expanded floating card" width="280"> <img src="docs/screenshots/review.png" alt="Active recall" width="280">
+<img src="docs/screenshots/floating.png" alt="Floating study" width="280"> <img src="docs/screenshots/floating-details.png" alt="Expanded floating card" width="280">
+
+<img src="docs/screenshots/review.png" alt="Active recall" width="280">
 
 <img src="docs/screenshots/settings.png" alt="Settings" width="280"> <img src="docs/screenshots/palette.png" alt="Theme palette" width="280">
 
